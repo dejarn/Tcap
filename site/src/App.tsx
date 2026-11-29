@@ -500,7 +500,7 @@ function Infos() {
           </Carte>
         </div>
         <div>
-          {faq.map((f) => (
+          {faq.filter((f) => !f.appSeulement).map((f) => (
             <details key={f.q} className="border-t border-ligne py-5">
               <summary className="cursor-pointer text-lg font-bold">{f.q}</summary>
               <p className="mt-3 leading-relaxed">{f.r}</p>

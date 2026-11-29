@@ -35,8 +35,9 @@ export const locations = [
 
 export const parking = { prix: 10, prixSurPlace: 12 }
 
-export const faq = [
-  { q: 'Faut-il réserver sa date ?', r: 'Oui, les billets sont datés. Vous pouvez changer de date une fois gratuitement.' },
+/** Questions des parents. `appSeulement` : réponse qui suppose le parc ouvert, masquée sur le site de pré-lancement. */
+export const faq: { q: string; r: string; appSeulement?: boolean }[] = [
+  { q: 'Faut-il réserver sa date ?', r: 'Oui, les billets sont datés. Vous pouvez changer de date une fois gratuitement.', appSeulement: true },
   { q: 'Mon enfant n’ose pas, que se passe-t-il ?', r: 'Rien du tout ! Chacun choisit son cran, et on peut revenir plus tard. Regarder, c’est déjà un premier pas.' },
   { q: 'Peut-on pique-niquer ?', r: 'Oui, un espace pique-nique est prévu près de la Cantine de Capy.' },
   { q: 'Les animaux sont-ils acceptés ?', r: 'Seuls les chiens d’assistance sont acceptés.' },
