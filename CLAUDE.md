@@ -55,6 +55,8 @@ Tcap/
 ## Déploiement
 - Deux projets Vercel sur le même dépôt : *Root Directory* `site` et `app`, chacun avec un `vercel.json` qui réécrit toutes les routes vers `index.html`.
 - Le bouton « Réserver » du site pointe vers l'URL de l'app (`VITE_URL_APP`, par défaut `http://localhost:5174`).
+- Projets Vercel (compte `dejarn`) : `tcap-site` → https://tcap-site-six.vercel.app (`VITE_URL_APP` = URL de l'app) et `tcap-app` → https://tcap-app-eight.vercel.app.
+- Pas de déploiement automatique au push : on déploie depuis la **racine** du dépôt (pour que `commun/` soit envoyé), avec `VERCEL_ORG_ID` et `VERCEL_PROJECT_ID` du projet visé, puis `vercel deploy --prod`. `.vercelignore` exclut `node_modules`, les `dist` et `docs/da/capi.html`.
 
 ## Git
 - Dépôt public : https://github.com/dejarn/Tcap (branche `main`).

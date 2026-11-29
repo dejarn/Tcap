@@ -21,7 +21,6 @@ import {
   Zap,
   type LucideIcon,
 } from 'lucide-react'
-import logo from '@commun/assets/logo-paulo.svg'
 import { attractions } from '@commun/donnees/attractions'
 import { acces, accessibilite, faq, horaires } from '@commun/donnees/infos'
 import { avantagesPass, formules } from '@commun/donnees/pass'
@@ -86,8 +85,7 @@ function EnTete() {
     <header className="sticky top-0 z-20 border-b border-ligne bg-fond/95 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-3">
         <a href="#haut" className="flex items-center gap-2" aria-label="Tcap, retour en haut">
-          <img src={logo} alt="" className="h-7 md:h-9" />
-          <span className="font-titre text-lg font-black tracking-tighter md:text-2xl">Land</span>
+          <span className="font-titre text-2xl font-black tracking-tighter md:text-3xl">Tcap</span>
         </a>
         <nav aria-label="Sections" className="hidden gap-6 text-sm font-bold md:flex">
           {NAV.map((n) => (
