@@ -208,7 +208,7 @@ export function Confirmation() {
       <div className="-mx-4 -mt-5 flex flex-col items-center gap-3 bg-gradient-to-b from-degrade-debut via-degrade-milieu to-degrade-fin px-4 pb-6 pt-8 text-center">
         <div className="relative">
           <Mascotte pose="reussite" taille="l" />
-          <Autocollant taille="s" className="absolute -right-12 top-0">{billets ? 'À très vite !' : 'C’est noté !'}</Autocollant>
+          <Autocollant taille="s" className="absolute -right-12 top-0">{billets ? 'À vite !' : 'C’est noté !'}</Autocollant>
         </div>
         <h2 className="font-affiche text-3xl font-bold">{billets ? 'C’est réservé !' : 'Commande confirmée'}</h2>
         {billets && <Manuscrit className="text-3xl">Cap ou pas cap ?</Manuscrit>}

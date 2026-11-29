@@ -41,7 +41,53 @@ export default function CarteParc() {
   }
 
   return (
-    <Ecran titre="Carte du parc">
+    // La fiche du lieu choisi est épinglée en bas de l'écran (au-dessus des onglets) pour rester visible
+    // dès qu'on touche un repère, avec le plan et l'itinéraire toujours au-dessus.
+    <Ecran
+      titre="Carte du parc"
+      pied={
+        lieu && (
+          <section aria-live="polite" aria-label={`Lieu sélectionné : ${lieu.nom}`} className="flex flex-col gap-2">
+            <div className="flex items-start justify-between gap-2">
+              <div className="min-w-0">
+                <p className="truncate font-titre font-semibold">{lieu.nom}</p>
+                <p className="text-sm text-texte-doux">
+                  {LIBELLES_CATEGORIE[lieu.categorie]}
+                  {lieu.categorie === 'attraction' && ` · ${attentes[lieu.id]} min d’attente`}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  setSelection(null)
+                  setItineraire(false)
+                }}
+                aria-label="Fermer la fiche du lieu"
+                className="-mr-1 -mt-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-pastille text-texte-doux"
+              >
+                <X size={20} aria-hidden />
+              </button>
+            </div>
+            {itineraire && etat.position && (
+              <p className="flex items-center gap-2 rounded-petit bg-info-clair px-3 py-2 text-sm text-info">
+                <Footprints size={18} aria-hidden />
+                {minutesAPied(etat.position, lieu.plan)} min à pied · suivez les pointillés
+              </p>
+            )}
+            <div className="flex gap-2">
+              <Bouton onClick={guider}>
+                <Navigation size={18} aria-hidden /> Y aller
+              </Bouton>
+              {lieu.vers && (
+                <Bouton vers={lieu.vers} variante="secondaire">
+                  Voir la fiche
+                </Bouton>
+              )}
+            </div>
+          </section>
+        )
+      }
+    >
       <div className="relative">
         <Search size={18} aria-hidden className="absolute left-3 top-1/2 -translate-y-1/2 text-texte-doux" />
         <input
@@ -87,39 +133,7 @@ export default function CarteParc() {
         </button>
       </div>
 
-      {lieu ? (
-        <Carte className="flex flex-col gap-3">
-          <div className="flex items-start justify-between gap-2">
-            <div>
-              <p className="font-semibold">{lieu.nom}</p>
-              <p className="text-sm text-texte-doux">
-                {LIBELLES_CATEGORIE[lieu.categorie]}
-                {lieu.categorie === 'attraction' && ` · ${attentes[lieu.id]} min d’attente`}
-              </p>
-            </div>
-            <button type="button" onClick={() => setSelection(null)} aria-label="Fermer" className="-m-2 flex h-11 w-11 items-center justify-center">
-              <X size={20} aria-hidden />
-            </button>
-          </div>
-          {itineraire && etat.position && (
-            <p className="flex items-center gap-2 rounded-petit bg-info-clair p-3 text-sm text-info">
-              <Footprints size={18} aria-hidden />
-              {minutesAPied(etat.position, lieu.plan)} min à pied · suivez les pointillés
-            </p>
-          )}
-          <div className="flex gap-2">
-            <Bouton onClick={guider} pleineLargeur>
-              <Navigation size={18} aria-hidden /> Y aller
-            </Bouton>
-            {lieu.vers && (
-              <Bouton vers={lieu.vers} variante="secondaire">
-                Voir la fiche
-              </Bouton>
-            )}
-          </div>
-        </Carte>
-      ) : (
-        <Carte className="flex flex-col divide-y divide-ligne py-1">
+      <Carte className="flex flex-col divide-y divide-ligne py-1">
           {visibles.slice(0, 30).map((l) => {
             const Icone = ICONES_CATEGORIE[l.categorie]
             return (
@@ -139,8 +153,7 @@ export default function CarteParc() {
             )
           })}
           {visibles.length === 0 && <p className="py-3 text-sm text-texte-doux">Aucun lieu ne correspond à votre recherche.</p>}
-        </Carte>
-      )}
+      </Carte>
 
       <Link to="/attente" className="text-center text-sm font-medium text-primaire underline underline-offset-2">
         Voir tous les temps d’attente
