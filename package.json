@@ -1,10 +1,14 @@
 {
-  "name": "paulo-land",
+  "name": "tcap",
   "private": true,
   "version": "0.1.0",
-  "workspaces": ["app"],
+  "workspaces": [
+    "site",
+    "app"
+  ],
   "scripts": {
+    "dev:site": "npm run dev -w site",
     "dev:app": "npm run dev -w app",
-    "build": "npm run build -w app"
+    "build": "npm run build -w site && npm run build -w app"
   }
 }

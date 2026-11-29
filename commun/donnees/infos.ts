@@ -6,7 +6,7 @@ export const horaires = {
 }
 
 export const presentation = {
-  titre: 'Paulo-Land',
+  titre: 'Tcap',
   texte:
     'Un parc où chaque attraction est un défi à oser, à son niveau. Trois zones par âge, une échelle de confiance de + à +++, et Paulo le capybara pour encourager chaque petit pas.',
   adresse: '1 allée du Capybara, 69000 Lyon (adresse fictive)',
@@ -15,7 +15,7 @@ export const presentation = {
 export const acces = [
   { mode: 'Voiture', texte: 'Sortie 12 de l’A42, parking de 800 places sur place.' },
   { mode: 'Train', texte: 'Gare de Lyon Part-Dieu, puis navette gratuite toutes les 20 min.' },
-  { mode: 'Bus', texte: 'Ligne 47, arrêt « Paulo-Land ».' },
+  { mode: 'Bus', texte: 'Ligne 47, arrêt « Tcap ».' },
   { mode: 'Vélo', texte: 'Piste cyclable depuis le centre-ville, abri vélos à l’entrée.' },
 ]
 
@@ -44,7 +44,7 @@ export const faq = [
 ]
 
 export const reponsesAssistance = [
-  'Bonjour, je suis Léo de l’équipe Paulo-Land. Comment puis-je vous aider ?',
+  'Bonjour, je suis Léo de l’équipe Tcap. Comment puis-je vous aider ?',
   'Merci pour votre message ! Un membre de l’équipe vous répond en moins de 5 minutes pendant les heures d’ouverture.',
   'C’est noté. Vous pouvez aussi vous présenter à l’accueil, près de l’entrée.',
 ]

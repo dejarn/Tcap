@@ -1,7 +1,38 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "app", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev:app"], "port": 5174 },
-    { "name": "app-apercu", "runtimeExecutable": "npx", "runtimeArgs": ["vite", "app", "--port", "5180", "--strictPort"], "port": 5180 }
+    {
+      "name": "app",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev:app"
+      ],
+      "port": 5174
+    },
+    {
+      "name": "app-apercu",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "vite",
+        "app",
+        "--port",
+        "5180",
+        "--strictPort"
+      ],
+      "port": 5180
+    },
+    {
+      "name": "site-apercu",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "vite",
+        "site",
+        "--port",
+        "5181",
+        "--strictPort"
+      ],
+      "port": 5181
+    }
   ]
 }

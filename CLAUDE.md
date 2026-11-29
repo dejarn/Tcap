@@ -1,13 +1,13 @@
-# Paulo-Land : parc d'attraction de la confiance en soi (Startup Weekend)
+# Tcap : parc d'attraction de la confiance en soi (Startup Weekend)
 
-Paulo-Land est un **parc d'attraction physique pour les familles** où chaque attraction est un petit défi à oser. La marque reste **Paulo**, la mascotte reste **le capybara**.
+Tcap est un **parc d'attraction physique pour les familles** où chaque attraction est un petit défi à oser. La marque reste **Paulo**, la mascotte reste **le capybara**.
 Pour le jury, on livre deux maquettes **front uniquement, sans back-end, avec des données 100 % fictives** :
-- `site/` : le **site vitrine** (landing page) du parc ;
+- `site/` : le **site vitrine**, une landing page unique qui présente la proposition et renvoie vers l'app pour réserver ;
 - `app/` : l'**application mobile visiteur** maquette (compte, billetterie, carte, files d'attente, programme, restauration, services, compagnon de visite avec défis et badges, abonnement premium). Les espaces Admin et Employé sont *(hors démo)*.
 
 **Liste des fonctionnalités** : le Google Doc « Fonctionnalités Pauloland » (https://docs.google.com/document/d/1EgZcIpyuQdT_2M2dzqIozpSeZbJuIZIK4PRMGf06aII) fait foi pour le périmètre visiteur, sauf sa partie back-end (tout est simulé côté front). Il est reporté dans docs/frontend.md §5.
 
-Les docs de conception font foi : [docs/vision.md](docs/vision.md) (produit, modèle économique, scénario de démo), [docs/frontend.md](docs/frontend.md) (écrans, modèle de données, routes ; les §x cités dans le code y renvoient) et [docs/design.md](docs/design.md) (charte UI, **en attente du designer**).
+Les docs de conception font foi : [docs/vision.md](docs/vision.md) (produit, modèle économique, scénario de démo), [docs/frontend.md](docs/frontend.md) (écrans, modèle de données, routes ; les §x cités dans le code y renvoient) et [docs/design.md](docs/design.md) (direction artistique provisoire d'après `docs/da/capi.html`, charte définitive **en attente du designer**).
 
 > Projet distinct de `../Educare` (Paulo, suivi du harcèlement scolaire) et de `../Paulo-landing` (sa page de test). On ne modifie pas ces dossiers. On n'en reprend que le logo et les poses du capybara.
 
@@ -21,31 +21,31 @@ npm run build          # tsc --noEmit + vite build des deux apps : sert de véri
 - Prérequis : Node.js 20 LTS ou plus récent.
 - Stack (identique à Educare) : React 18, Vite 5, TypeScript, Tailwind 3, react-router-dom 6, lucide-react, date-fns.
 
-## Architecture (cible, à créer)
+## Architecture
 ```
-Paulo-Land/
-├─ package.json        # workspaces ["site", "app", "commun"], scripts dev:site / dev:app / build
+Tcap/
+├─ package.json        # workspaces ["site", "app"], scripts dev:site / dev:app / build
 ├─ commun/             # partagé par les deux apps (alias Vite `@commun`)
 │  ├─ assets/          # logo-paulo*.svg + mascotte/*.webp (provisoires, repris d'Educare)
 │  ├─ donnees/         # attractions, tarifs, Paulo Pass, horaires : une seule source pour le site et l'app
 │  ├─ types.ts         # modèle (docs/frontend.md §3)
 │  └─ theme.ts         # jetons de charte provisoires, branchés dans les deux tailwind.config
-├─ site/               # site vitrine : une page par route dans src/pages/
+├─ site/               # landing page : src/App.tsx (sections), src/ui.tsx (briques de la DA)
 └─ app/                # application : src/pages/, src/store/, src/components/
 ```
 - **Données partagées** : les attractions, tarifs et avantages du Paulo Pass ne sont définis qu'**une fois**, dans `commun/donnees/`. Le site et l'app affichent donc les mêmes prix et les mêmes noms.
-- **Store de l'app** : Context + reducer persisté dans `localStorage` (`paulo-land-v1` : changer la version si la forme des données change). Toute mutation passe par une action du reducer (docs/frontend.md §3) : connexion, panier et paiement, souscription au Paulo Pass, réservation (coupe-file, créneau, table, parking), défi validé, badge gagné, favori, notification.
+- **Store de l'app** : Context + reducer persisté dans `localStorage` (`tcap-v1` : changer la version si la forme des données change). Toute mutation passe par une action du reducer (docs/frontend.md §3) : connexion, panier et paiement, souscription au Paulo Pass, réservation (coupe-file, créneau, table, parking), défi validé, badge gagné, favori, notification.
 - Les dates fictives sont relatives (`ilYA`, `dans`) pour que la démo reste juste quel que soit le jour.
 
 ## Règles à respecter
-- **Ton et vocabulaire** : positif, encourageant, centré sur l'effort (« tu as osé », « courage », « petit pas »). On ne colle jamais d'étiquette sur un enfant (« timide », « peureux », « faible ») et on ne parle pas de « thérapie » : Paulo-Land est un loisir, pas un soin.
+- **Ton et vocabulaire** : positif, encourageant, centré sur l'effort (« tu as osé », « courage », « petit pas »). On ne colle jamais d'étiquette sur un enfant (« timide », « peureux », « faible ») et on ne parle pas de « thérapie » : Tcap est un loisir, pas un soin.
 - **Pas de compétition** : pas de classement, pas de score comparé entre enfants ni entre familles. Les badges récompensent le fait d'avoir osé, pas la performance. Le niveau *+* vaut autant que *+++*.
 - **Échelle de confiance** (*+*, *++*, *+++*, libellés « Confiance + » etc.) : toujours affichée avec un libellé **et** une icône, jamais avec la couleur seule. Idem pour les zones.
-- **Harcèlement scolaire en toile de fond** : c'est la motivation du projet (pitch, page « Notre mission » du site), pas le cœur de l'expérience. **Rien sur le harcèlement dans l'app.** Sur le site, uniquement dans la page mission, avec le vocabulaire de l'Éducation nationale (« élève ciblé », jamais « victime » ni « harceleur ») et le numéro 3018.
+- **Harcèlement scolaire en toile de fond** : c'est la motivation du projet (pitch, page « Notre mission » du site), pas le cœur de l'expérience. **Rien sur le harcèlement dans l'app.** Sur le site, uniquement dans la section « Notre mission », avec le vocabulaire de l'Éducation nationale (« élève ciblé », jamais « victime » ni « harceleur ») et le numéro 3018.
 - **Paiement fictif** : aucun vrai champ de carte bancaire, aucun service de paiement branché. L'écran de paiement affiche un bouton « Payer (démo) ». Les prix sont des hypothèses (docs/vision.md §5).
 - **Zones du parc** : trois zones par âge, *primaire*, *collège* et *lycée* (docs/vision.md §3). Le plan et les listes se construisent **à partir des données** (`commun/donnees/zones.ts`, `attractions.ts`, `lieux.ts`), jamais codés en dur dans les écrans.
 - **Simulations** : connexion (les boutons Google / Apple / Facebook connectent la famille de démo), géolocalisation, temps d'attente « en direct », notifications push (toasts) et PDF (impression du navigateur) sont simulés côté front, sans service externe.
-- **Charte en attente** : ne pas inventer de charte définitive. Toutes les couleurs, polices et rayons passent par les jetons de `commun/theme.ts`, jamais par des valeurs en dur dans les composants. Ainsi on bascule sur la charte du designer en modifiant un seul fichier.
+- **Direction artistique provisoire** : celle de la maquette de référence `docs/da/capi.html` (encre marine, bleu vif, crème, jaune, orange ; titres Arial Black très gras ; boutons pilules ; cartes à contour encre), détaillée dans docs/design.md §2. On n'en reprend ni le nom, ni les textes, ni les photos. Toutes les couleurs, polices et rayons passent par les jetons de `commun/theme.ts`, jamais par des valeurs en dur dans les composants : la charte définitive du designer remplacera ce seul fichier.
 - **Mascotte** : toujours décorative (`alt=""`, `aria-hidden`). Les poses et leurs placements sont dans docs/design.md §3.
 - **Tailwind** : pas de classes construites dynamiquement (`bg-${x}`), utiliser des tables de classes complètes (`const STYLES_NIVEAU = { plus: '…', plusplus: '…', plusplusplus: '…' }`).
 - **Périmètre maquette** : seul le scénario de démo (docs/frontend.md §6) est entièrement cliquable. Le reste est navigable avec des données fictives réalistes (formulaires simulés, toasts de confirmation). Ce qui est marqué *(hors démo)* n'est pas à construire, et aucun écran « en construction » ne doit apparaître devant le jury.
@@ -57,4 +57,4 @@ Paulo-Land/
 - Le bouton « Réserver » du site pointe vers l'URL de l'app (`VITE_URL_APP`, par défaut `http://localhost:5174`).
 
 ## Git
-- Dépôt à créer (pas encore de dépôt distant).
+- Dépôt public : https://github.com/dejarn/Tcap (branche `main`).

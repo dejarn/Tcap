@@ -6,6 +6,31 @@ body {
   @apply bg-fond font-texte text-texte antialiased;
 }
 
+/* Titres de la DA : très gras et serrés */
+h1,
+h2,
+h3 {
+  @apply tracking-tight;
+}
+
 :focus-visible {
   @apply outline outline-2 outline-offset-2 outline-primaire;
+}
+
+/* Billet en PDF : seule la version imprimable sort à l'impression */
+@media print {
+  #root {
+    display: none;
+  }
+  .zone-impression {
+    display: block !important;
+  }
+}
+
+/* Rangées défilantes horizontales (puces, suggestions) : pas de barre visible, on défile au doigt */
+.overflow-x-auto {
+  scrollbar-width: none;
+}
+.overflow-x-auto::-webkit-scrollbar {
+  display: none;
 }

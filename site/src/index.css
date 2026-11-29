@@ -1,0 +1,26 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-fond font-texte text-texte antialiased;
+}
+
+h1,
+h2,
+h3 {
+  @apply font-titre font-black tracking-tight;
+}
+
+:focus-visible {
+  @apply outline outline-2 outline-offset-2 outline-primaire;
+}
+
+/* Ancres : on laisse la place de l'en-tête collant */
+section[id] {
+  scroll-margin-top: 5rem;
+}

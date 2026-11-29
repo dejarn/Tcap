@@ -1,42 +1,53 @@
-// Jetons de charte PROVISOIRES (docs/design.md §2) : palette neutre en attendant le designer.
-// C'est le seul fichier à modifier quand la charte arrive.
+// Jetons de la direction artistique PROVISOIRE (docs/design.md §2), reprise de la maquette
+// de référence docs/da/capi.html : encre marine, bleu vif, crème, jaune soleil, orange.
+// C'est le seul fichier à modifier quand la charte définitive arrive.
+const encre = '#17254B'
+
 export const couleurs = {
-  primaire: { DEFAULT: '#3F3A36', clair: '#E9E4DF' },
-  secondaire: { DEFAULT: '#7A6F66', clair: '#F2EEEA' },
-  fond: '#F7F5F3',
+  // Action principale (boutons pilule, liens, onglet actif)
+  primaire: { DEFAULT: '#263ED8', clair: '#DCE1FF' },
+  // Jaune soleil : bandeaux, encarts, pastilles d'icônes
+  secondaire: { DEFAULT: '#FFE179', clair: '#FFF3C4' },
+  // Orange : autocollants, mises en avant (texte en encre dessus, jamais en blanc)
+  accent: { DEFAULT: '#FF7849', clair: '#FFC9B4' },
+  fond: '#FFF9ED',
   surface: '#FFFFFF',
-  texte: { DEFAULT: '#26221F', doux: '#5E5650' },
-  ligne: '#DDD6CF',
-  succes: { DEFAULT: '#2F6B4A', clair: '#E1F0E7' },
-  // Blocs gris des maquettes en fil de fer
-  placeholder: { DEFAULT: '#E6E1DC', fonce: '#CFC7BF' },
+  texte: { DEFAULT: encre, doux: '#4A5577' },
+  // Filets légers (séparateurs) ; les cartes ont un contour encre plein (ombre `carte`)
+  ligne: '#D5D3CF',
+  contour: encre,
+  succes: { DEFAULT: '#1D6B45', clair: '#DDF3E6' },
+  placeholder: { DEFAULT: '#F1EADA', fonce: '#CFC5AE' },
   // Échelle de confiance et zones : toujours avec libellé et icône (CLAUDE.md)
   niveau: {
-    plus: '#2F6B4A', 'plus-clair': '#E1F0E7',
-    plusplus: '#8A5A12', 'plusplus-clair': '#F6EBD9',
-    plusplusplus: '#8E2F3C', 'plusplusplus-clair': '#F6E1E4',
+    plus: '#1D6B45', 'plus-clair': '#DDF3E6',
+    plusplus: '#9A3B12', 'plusplus-clair': '#FFE2D6',
+    plusplusplus: '#263ED8', 'plusplusplus-clair': '#DCE1FF',
   },
   zone: {
-    primaire: '#2C6A8A', 'primaire-clair': '#DDEEF6',
-    college: '#6A4C93', 'college-clair': '#ECE4F6',
-    lycee: '#9A4E1C', 'lycee-clair': '#F7E6DA',
+    primaire: '#7A5700', 'primaire-clair': '#FFF0B8',
+    college: '#263ED8', 'college-clair': '#DCE1FF',
+    lycee: '#A23A10', 'lycee-clair': '#FFD9C9',
   },
   // Plan du parc
-  plan: { sol: '#EFEAE4', allee: '#FFFFFF', eau: '#CFE3EC', vous: '#1F5FBF' },
-  alerte: { DEFAULT: '#A3342B', clair: '#F8E1DE' },
-  info: { DEFAULT: '#1F5FBF', clair: '#E2ECFA' },
+  plan: { sol: '#FFF3D6', allee: '#FFFFFF', eau: '#BFD4FF', vous: '#FF7849' },
+  alerte: { DEFAULT: '#B3261E', clair: '#FDE2DE' },
+  info: { DEFAULT: '#263ED8', clair: '#DCE1FF' },
 }
 
+// Typo de la maquette : Arial / Helvetica, titres très gras et serrés.
 export const polices = {
-  titre: ['system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
-  texte: ['system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+  titre: ['"Arial Black"', 'Arial', 'Helvetica', 'sans-serif'],
+  texte: ['Arial', 'Helvetica', 'sans-serif'],
 }
 
-export const rayons = { carte: '1rem', bouton: '0.75rem', pastille: '9999px' }
+export const rayons = { carte: '1.25rem', bouton: '9999px', petit: '0.75rem', pastille: '9999px' }
 
 export const ombres = {
-  carte: '0 1px 3px rgba(38, 34, 31, 0.08)',
-  telephone: '0 20px 60px rgba(38, 34, 31, 0.25)',
+  // Pas d'ombre portée : un contour encre de 1 px, comme les cartes de la maquette
+  carte: `0 0 0 1px ${encre}`,
+  autocollant: `0 0 0 3px ${encre}`,
+  telephone: '0 20px 60px rgba(23, 37, 75, 0.3)',
 }
 
 // Cadre de téléphone de la démo sur desktop (docs/frontend.md §1)

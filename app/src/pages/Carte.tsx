@@ -1,0 +1,168 @@
+import { useMemo, useState } from 'react'
+import { Link, useSearchParams } from 'react-router-dom'
+import { Footprints, LocateFixed, Navigation, Search, X } from 'lucide-react'
+import { lieux, LIBELLES_CATEGORIE } from '@commun/donnees/lieux'
+import type { CategorieLieu } from '@commun/types'
+import Ecran from '../components/Ecran'
+import PlanParc, { ICONES_CATEGORIE } from '../components/PlanParc'
+import { Bouton, Carte, LigneLien, Modale, Puces } from '../components/ui'
+import { minutesAPied } from '../store/calculs'
+import { useStore } from '../store/Store'
+import { useTempsAttente } from '../store/simulations'
+
+type Filtre = CategorieLieu | 'tout'
+const CATEGORIES = Object.keys(LIBELLES_CATEGORIE) as CategorieLieu[]
+
+export default function CarteParc() {
+  const { etat, dispatch } = useStore()
+  const [params] = useSearchParams()
+  const [filtre, setFiltre] = useState<Filtre>((params.get('categorie') as CategorieLieu) ?? 'tout')
+  const [recherche, setRecherche] = useState('')
+  const [selection, setSelection] = useState<string | null>(params.get('lieu'))
+  const [itineraire, setItineraire] = useState(false)
+  const [autorisation, setAutorisation] = useState(false)
+  const attentes = useTempsAttente()
+
+  const visibles = useMemo(
+    () =>
+      lieux.filter(
+        (l) => (filtre === 'tout' || l.categorie === filtre) && l.nom.toLowerCase().includes(recherche.trim().toLowerCase()),
+      ),
+    [filtre, recherche],
+  )
+  const lieu = lieux.find((l) => l.id === selection) ?? null
+
+  const guider = () => {
+    if (!etat.position) {
+      setAutorisation(true)
+      return
+    }
+    setItineraire(true)
+  }
+
+  return (
+    <Ecran titre="Carte du parc">
+      <div className="relative">
+        <Search size={18} aria-hidden className="absolute left-3 top-1/2 -translate-y-1/2 text-texte-doux" />
+        <input
+          type="search"
+          value={recherche}
+          onChange={(e) => setRecherche(e.target.value)}
+          placeholder="Rechercher un lieu"
+          aria-label="Rechercher un lieu"
+          className="min-h-12 w-full rounded-bouton border border-ligne bg-surface pl-10 pr-3"
+        />
+      </div>
+      <Puces<Filtre>
+        libelle="Catégorie"
+        valeur={filtre}
+        onChange={setFiltre}
+        options={[
+          { id: 'tout', libelle: 'Tout' },
+          ...CATEGORIES.map((c) => {
+            const Icone = ICONES_CATEGORIE[c]
+            return { id: c, libelle: <><Icone size={16} aria-hidden /> {LIBELLES_CATEGORIE[c]}</> }
+          }),
+        ]}
+      />
+
+      <div className="relative">
+        <PlanParc
+          lieux={visibles}
+          selection={selection}
+          onSelection={(id) => {
+            setSelection(id)
+            setItineraire(false)
+          }}
+          position={etat.position}
+          destination={itineraire && lieu ? lieu.plan : null}
+        />
+        <button
+          type="button"
+          onClick={() => (etat.position ? null : setAutorisation(true))}
+          aria-label={etat.position ? 'Position affichée' : 'Me localiser'}
+          className="absolute bottom-3 right-3 flex h-12 w-12 items-center justify-center rounded-pastille bg-surface shadow-carte"
+        >
+          <LocateFixed size={22} aria-hidden className={etat.position ? 'text-plan-vous' : 'text-texte'} />
+        </button>
+      </div>
+
+      {lieu ? (
+        <Carte className="flex flex-col gap-3">
+          <div className="flex items-start justify-between gap-2">
+            <div>
+              <p className="font-semibold">{lieu.nom}</p>
+              <p className="text-sm text-texte-doux">
+                {LIBELLES_CATEGORIE[lieu.categorie]}
+                {lieu.categorie === 'attraction' && ` · ${attentes[lieu.id]} min d’attente`}
+              </p>
+            </div>
+            <button type="button" onClick={() => setSelection(null)} aria-label="Fermer" className="-m-2 flex h-11 w-11 items-center justify-center">
+              <X size={20} aria-hidden />
+            </button>
+          </div>
+          {itineraire && etat.position && (
+            <p className="flex items-center gap-2 rounded-petit bg-info-clair p-3 text-sm text-info">
+              <Footprints size={18} aria-hidden />
+              {minutesAPied(etat.position, lieu.plan)} min à pied · suivez les pointillés
+            </p>
+          )}
+          <div className="flex gap-2">
+            <Bouton onClick={guider} pleineLargeur>
+              <Navigation size={18} aria-hidden /> Y aller
+            </Bouton>
+            {lieu.vers && (
+              <Bouton vers={lieu.vers} variante="secondaire">
+                Voir la fiche
+              </Bouton>
+            )}
+          </div>
+        </Carte>
+      ) : (
+        <Carte className="flex flex-col divide-y divide-ligne py-1">
+          {visibles.slice(0, 30).map((l) => {
+            const Icone = ICONES_CATEGORIE[l.categorie]
+            return (
+              <LigneLien
+                key={l.id}
+                icone={<Icone size={20} aria-hidden />}
+                titre={l.nom}
+                detail={
+                  l.categorie === 'attraction'
+                    ? `${attentes[l.id]} min d’attente`
+                    : etat.position
+                      ? `${minutesAPied(etat.position, l.plan)} min à pied`
+                      : LIBELLES_CATEGORIE[l.categorie]
+                }
+                onClick={() => setSelection(l.id)}
+              />
+            )
+          })}
+          {visibles.length === 0 && <p className="py-3 text-sm text-texte-doux">Aucun lieu ne correspond à votre recherche.</p>}
+        </Carte>
+      )}
+
+      <Link to="/attente" className="text-center text-sm font-medium text-primaire underline underline-offset-2">
+        Voir tous les temps d’attente
+      </Link>
+
+      <Modale titre="Autoriser la localisation ?" ouverte={autorisation} onFermer={() => setAutorisation(false)}>
+        <p className="text-sm">
+          Tcap utilise votre position uniquement pendant la visite, pour vous guider dans le parc. Elle n’est ni stockée ni partagée.
+        </p>
+        <Bouton
+          onClick={() => {
+            dispatch({ type: 'LOCALISER' })
+            setAutorisation(false)
+            if (lieu) setItineraire(true)
+          }}
+        >
+          Autoriser (démo)
+        </Bouton>
+        <Bouton variante="secondaire" onClick={() => setAutorisation(false)}>
+          Plus tard
+        </Bouton>
+      </Modale>
+    </Ecran>
+  )
+}

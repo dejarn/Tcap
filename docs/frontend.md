@@ -30,21 +30,28 @@ Le périmètre fonctionnel de l'app vient du Google Doc « Fonctionnalités Paul
 ## 3. Modèle (`commun/types.ts`)
 Types principaux : `Niveau = 'plus' | 'plusplus' | 'plusplusplus'`, `ZoneId = 'primaire' | 'college' | 'lycee'`, `Attraction`, `Lieu`, `Spectacle`, `Restaurant`, `Produit`, `TypeBillet`, `Membre`, `Billet`, `Commande`, `ArticlePanier`, `Reservation`, `DefiReleve`, `Badge`, `Notification`. Le fichier fait foi pour le détail des champs.
 
-**État de l'app** (store, `localStorage` `paulo-land-v1`) : `connecte`, `utilisateur`, `famille`, `membreActif`, `preferences`, `moyensPaiement`, `billets[]`, `commandes[]`, `panier`, `abonnement`, `defis[]`, `badgesGagnes[]`, `reservations[]`, `favoris[]`, `notifications[]`, `jourJ`, `position`.
+**État de l'app** (store, `localStorage` `tcap-v1`) : `connecte`, `utilisateur`, `famille`, `membreActif`, `preferences`, `moyensPaiement`, `billets[]`, `commandes[]`, `panier`, `abonnement`, `defis[]`, `badgesGagnes[]`, `reservations[]`, `favoris[]`, `notifications[]`, `jourJ`, `position`.
 
 Actions du reducer : `CONNEXION`, `DECONNEXION`, `MAJ_PROFIL`, `MAJ_PREFERENCES`, `AJOUTER_MEMBRE`, `RETIRER_MEMBRE`, `AJOUTER_MOYEN_PAIEMENT`, `AJOUTER_AU_PANIER`, `RETIRER_DU_PANIER`, `VIDER_PANIER`, `PAYER`, `ANNULER_BILLET`, `SOUSCRIRE_PASS`, `RESERVER`, `ANNULER_RESERVATION`, `RELEVER_DEFI` (attribue les badges), `CHOISIR_MEMBRE`, `BASCULER_FAVORI`, `POUSSER_NOTIFICATION`, `LIRE_NOTIFICATIONS`, `PASSER_JOUR_J`, `LOCALISER`, `REINITIALISER_DEMO`.
 
 ## 4. Site vitrine (`site/`)
-| Route | Écran | Contenu |
-|---|---|---|
-| `/` | Accueil | Hero avec Paulo, promesse (« Ici, chaque enfant ose à sa façon »), l'échelle de confiance, les 3 zones, un aperçu de l'app, CTA « Réserver » |
-| `/attractions` | Les attractions | Cartes issues de `attractions.ts` par zone, avec les trois crans de chaque attraction, plan schématique |
-| `/tarifs` | Tarifs et Paulo Pass | Grille des billets, comparatif « Billet seul » et « Avec Paulo Pass », CTA vers l'app |
-| `/mission` | Notre mission | Pourquoi la confiance en soi, origine du projet (harcèlement scolaire en toile de fond, vocabulaire du CLAUDE.md), encart 3018 |
-| `/infos` | Infos pratiques | Horaires, accès, FAQ, sécurité et encadrement |
-| *(hors démo)* | Groupes et écoles, espace presse, recrutement | |
+Une **landing page** unique (`/`), desktop d'abord et responsive (bascule à 900 px). Elle présente la proposition et renvoie vers l'app pour réserver. Sections, dans l'ordre (ancres de la navigation) :
 
-Le pied de page reprend les liens, l'app à télécharger (boutons fictifs) et les mentions « Maquette : données fictives ».
+| Ancre | Section | Contenu |
+|---|---|---|
+| `#haut` | Héros (jaune) | Promesse « Ici, chacun ose à sa façon. », Paulo, autocollant, CTA « Réserver une journée » et « Découvrir le concept », puis bandeau « Oser ✳ Grandir ✳ Ensemble » |
+| `#concept` | Le concept | L'échelle de confiance (+, ++, +++) en trois tuiles, pilules « pas de classement » |
+| `#zones` | Les zones | Les 3 zones et leurs attractions, depuis `zones.ts` et `attractions.ts` |
+| `#defis` | Comment ça marche (jaune) | Choisir son cran → oser → scanner → badge ; moments en famille |
+| `#app` | L'app compagnon (bleu) | Fonctions de l'app, aperçu de téléphone, lien vers l'app |
+| — | Programme | Spectacles et ateliers du jour (`spectacles.ts`) |
+| `#tarifs` | Tarifs et Paulo Pass | Billets (`tarifs.ts`), encart Paulo Pass (`pass.ts`), CTA vers `/pass` de l'app |
+| `#mission` | Notre mission (jaune) | Pourquoi la confiance en soi, origine du projet (harcèlement scolaire en toile de fond, vocabulaire du CLAUDE.md), encart 3018 |
+| `#infos` | Bon à savoir | Horaires, accès, accessibilité, FAQ (`infos.ts`) |
+| — | Prêts à oser ? (orange) | CTA « Réserver » et formulaire e-mail de démonstration (rien n'est envoyé) |
+
+Pied de page : liens, boutons d'app fictifs, mention « Maquette : données fictives ». Tous les boutons « Réserver » mènent à `VITE_URL_APP/billets/acheter`.
+*(hors démo)* : groupes et écoles, espace presse, recrutement.
 
 ## 5. Application (`app/`)
 Onglets du bas : **Accueil · Carte · Billets · Programme · Plus**. En-tête : cloche des notifications (pastille de non-lus) et profil.
@@ -85,7 +92,7 @@ La démo s'ouvre connectée sur la famille Moreau. « Se déconnecter » mène �
 ## 6. Scénario de démo cliquable
 État de départ : famille Moreau connectée, sans billet ni abonnement. **Réinitialiser la démo** (`/plus`) remet cet état.
 
-1. **Site** `/` → `/mission` → `/tarifs` → clic sur « Réserver » : ouverture de l'app sur `/billets/acheter`.
+1. **Site** : héros → section « Notre mission » → « Tarifs et Paulo Pass » → clic sur « Réserver » : ouverture de l'app sur `/billets/acheter`.
 2. **App** : choisir une date (dans 7 jours), puis 1 adulte et 2 enfants, code promo `PAULO10`. Le récapitulatif propose le Paulo Pass : on souscrit (`/pass`) et la remise s'applique.
 3. Panier → paiement fictif → confirmation → billets avec QR visibles dans `/billets`, PDF.
 4. Réserver l'atelier « Petits comédiens » en accès prioritaire (`/programme`).
@@ -96,4 +103,4 @@ La démo s'ouvre connectée sur la famille Moreau. « Se déconnecter » mène �
 9. `/visite/fin` : récapitulatif, puis `/badges`.
 
 ## 7. Composants
-`CadreTelephone`, `BarreOnglets`, `EnTete`, `Ecran`, `Mascotte`, `NiveauBadge` (libellé et icône), `ZoneBadge`, `CarteAttraction`, `PlanParc`, `BadgeGagne` (plein écran), `EncartPass`, `QrFictif`, `Bouton` (table `STYLES_BOUTON`), `Modale`, `Toast`, `Champ`, `Interrupteur`, `Compteur`, `Carte`.
+`CadreTelephone`, `BarreOnglets`, `EnTete`, `Ecran`, `Mascotte`, `NiveauBadge` (libellé et icône), `ZoneBadge`, `CarteAttraction`, `PlanParc`, `BadgeGagne` (plein écran), `EncartPass`, `QrFictif`, `Bouton` (table `STYLES_BOUTON`), `Modale`, `Toast`, `Champ`, `Interrupteur`, `Compteur`, `Carte`, `Surtitre`, `Autocollant`, `Bandeau` (docs/design.md §2.3).

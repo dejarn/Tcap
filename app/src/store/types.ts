@@ -63,7 +63,7 @@ export type Action =
   | { type: 'AJOUTER_MEMBRE'; membre: Omit<Membre, 'id'> }
   | { type: 'RETIRER_MEMBRE'; id: string }
   | { type: 'AJOUTER_MOYEN_PAIEMENT' }
-  | { type: 'AJOUTER_AU_PANIER'; article: Omit<ArticlePanier, 'id'> }
+  | { type: 'AJOUTER_AU_PANIER'; articles: Omit<ArticlePanier, 'id'>[] }
   | { type: 'CHANGER_QUANTITE'; id: string; quantite: number }
   | { type: 'VIDER_PANIER' }
   | { type: 'APPLIQUER_CODE'; code: string | null }
