@@ -78,7 +78,7 @@ Tous les jetons sont dans `commun/theme.ts`, importé dans les deux `tailwind.co
 Les poses du capybara datent du projet harcèlement. Le designer dira s'il faut des poses propres au parc : capybara sur la tyrolienne, au micro, sur un radeau.
 
 ## 4. Règles indépendantes de la charte
-- **Échelle de confiance** : *+*, *++* et *+++* (« Confiance + », « Confiance ++ », « Confiance +++ ») ont chacun un libellé, une icône (lucide : `Sprout`, `Footprints`, `Rocket`, à valider) et une couleur. Jamais la couleur seule. Les zones (*primaire*, *collège*, *lycée*) aussi : libellé, icône (`Backpack`, `BookOpen`, `GraduationCap`) et couleur.
+- **Échelle de confiance** : *+*, *++* et *+++* (« Confiance + », « Confiance ++ », « Confiance +++ ») ont chacun un libellé, une icône (lucide : `Sprout`, `Footprints`, `Rocket`, à valider) et une couleur. Jamais la couleur seule. Les zones (*primaire*, *collège*) aussi : libellé, icône (`Backpack`, `BookOpen`) et couleur.
 - **Badges** : visuellement célébrés (plein écran, mascotte) mais sans hiérarchie entre niveaux. Un badge *+* n'est ni plus petit ni plus terne qu'un badge *+++*.
 - **Contraste** AA minimum, **cibles tactiles** ≥ 44 px, focus visible.
 - **App** : mobile 375 px. Sur desktop, l'app s'affiche dans un cadre de téléphone (docs/frontend.md §1).

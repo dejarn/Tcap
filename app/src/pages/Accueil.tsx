@@ -129,11 +129,11 @@ export default function Accueil() {
         <>
           <div className="-mx-4 -mt-5 flex flex-col">
             <div className="relative flex flex-col gap-3 bg-secondaire px-4 pb-6 pt-6">
-              <Surtitre>4–18 ans · et leurs parents</Surtitre>
+              <Surtitre>4–14 ans · et leurs parents</Surtitre>
               <p className="max-w-56 font-titre text-4xl font-black leading-none tracking-tighter">
                 Chacun ose à sa façon<span className="text-primaire">.</span>
               </p>
-              <p className="max-w-56 text-sm">Trois zones, trois crans de confiance, et Paulo pour encourager chaque petit pas.</p>
+              <p className="max-w-56 text-sm">Deux zones, trois crans de confiance, et Paulo pour encourager chaque petit pas.</p>
               <Mascotte pose="accueil" taille="m" className="absolute bottom-2 right-2" />
             </div>
             <Bandeau mots={['Oser', 'Grandir', 'Ensemble']} />

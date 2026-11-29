@@ -13,8 +13,8 @@ Le périmètre fonctionnel de l'app vient du Google Doc « Fonctionnalités Paul
 ## 2. Données fictives (`commun/donnees/`)
 | Fichier | Contenu |
 |---|---|
-| `zones.ts` | les 3 zones (primaire, collège, lycée) : âges, description, rectangle sur le plan |
-| `attractions.ts` | 9 attractions (docs/vision.md §3) : zone, description, défis par cran, restrictions (âge, taille), sensations, position sur le plan, attente de base, coupe-file, avis |
+| `zones.ts` | les 2 zones (primaire, collège) : âges, description, rectangle sur le plan |
+| `attractions.ts` | 6 attractions (docs/vision.md §3) : zone, description, défis par cran, restrictions (âge, taille), sensations, position sur le plan, attente de base, coupe-file, avis |
 | `lieux.ts` | restaurants, boutiques, toilettes, secours, infirmerie, parking, accueil : catégorie et position |
 | `spectacles.ts` | spectacles, animations et ateliers du jour (heures relatives à l'ouverture) |
 | `restaurants.ts` | restaurants : menu, prix, allergènes, réservation de table, vente à emporter |
@@ -28,9 +28,9 @@ Le périmètre fonctionnel de l'app vient du Google Doc « Fonctionnalités Paul
 | `dates.ts` | `ilYA`, `dans` : dates relatives |
 
 ## 3. Modèle (`commun/types.ts`)
-Types principaux : `Niveau = 'plus' | 'plusplus' | 'plusplusplus'`, `ZoneId = 'primaire' | 'college' | 'lycee'`, `Attraction`, `Lieu`, `Spectacle`, `Restaurant`, `Produit`, `TypeBillet`, `Membre`, `Billet`, `Commande`, `ArticlePanier`, `Reservation`, `DefiReleve`, `Badge`, `Notification`. Le fichier fait foi pour le détail des champs.
+Types principaux : `Niveau = 'plus' | 'plusplus' | 'plusplusplus'`, `ZoneId = 'primaire' | 'college'`, `Attraction`, `Lieu`, `Spectacle`, `Restaurant`, `Produit`, `TypeBillet`, `Membre`, `Billet`, `Commande`, `ArticlePanier`, `Reservation`, `DefiReleve`, `Badge`, `Notification`. Le fichier fait foi pour le détail des champs.
 
-**État de l'app** (store, `localStorage` `tcap-v1`) : `connecte`, `utilisateur`, `famille`, `membreActif`, `preferences`, `moyensPaiement`, `billets[]`, `commandes[]`, `panier`, `abonnement`, `defis[]`, `badgesGagnes[]`, `reservations[]`, `favoris[]`, `notifications[]`, `jourJ`, `position`.
+**État de l'app** (store, `localStorage` `tcap-v2`) : `connecte`, `utilisateur`, `famille`, `membreActif`, `preferences`, `moyensPaiement`, `billets[]`, `commandes[]`, `panier`, `abonnement`, `defis[]`, `badgesGagnes[]`, `reservations[]`, `favoris[]`, `notifications[]`, `jourJ`, `position`.
 
 Actions du reducer : `CONNEXION`, `DECONNEXION`, `MAJ_PROFIL`, `MAJ_PREFERENCES`, `AJOUTER_MEMBRE`, `RETIRER_MEMBRE`, `AJOUTER_MOYEN_PAIEMENT`, `AJOUTER_AU_PANIER`, `RETIRER_DU_PANIER`, `VIDER_PANIER`, `PAYER`, `ANNULER_BILLET`, `SOUSCRIRE_PASS`, `RESERVER`, `ANNULER_RESERVATION`, `RELEVER_DEFI` (attribue les badges), `CHOISIR_MEMBRE`, `BASCULER_FAVORI`, `POUSSER_NOTIFICATION`, `LIRE_NOTIFICATIONS`, `PASSER_JOUR_J`, `LOCALISER`, `REINITIALISER_DEMO`.
 
@@ -41,7 +41,7 @@ Une **landing page** unique (`/`), desktop d'abord et responsive (bascule à 900
 |---|---|---|
 | `#haut` | Couverture (dégradé, diapo 1) | Titre serif « Agir ensemble, en confiance. », « Cap ou pas cap ? » manuscrit, promesse « apprendre à oser, s’affirmer et croire en soi », grand Paulo, CTA « Réserver une journée » et « Découvrir le concept » |
 | `#concept` | Le concept | L'échelle de confiance (+, ++, +++) en trois cartes de la diapo 4 (« 01 » à « 03 », titre manuscrit, Paulo), pilules « pas de classement » |
-| `#zones` | Les zones | Les 3 zones et leurs attractions, depuis `zones.ts` et `attractions.ts`, en cartes de la diapo 4 (carte du milieu en ciel) |
+| `#zones` | Les zones | Les 2 zones et leurs attractions, depuis `zones.ts` et `attractions.ts`, en deux cartes de la diapo 4 (la carte Collège en ciel) |
 | `#defis` | Comment ça marche (cartes de la diapo 4) | Choisir son cran → oser → scanner → badge ; moments en famille |
 | `#app` | L'app compagnon (dégradé) | Fonctions de l'app, aperçu de téléphone, lien vers l'app |
 | — | Programme | Spectacles et ateliers du jour (`spectacles.ts`) |
@@ -72,7 +72,7 @@ Onglets du bas : **Accueil · Carte · Billets · Programme · Plus**. En-tête 
 | B | `/billets/:id` | Détail, QR plein écran pour l'entrée, « Télécharger en PDF » (impression), annulation et remboursement selon les conditions |
 | B | `/billets/acheter` | Date, types de billets (adulte, enfant, moins de 4 ans, groupe, VIP coupe-file), option « Offrir », code promo, encart Paulo Pass |
 | B, H | `/panier`, `/paiement`, `/paiement/confirmation` | Panier commun (billets, repas, boutique, services), paiement fictif « Payer (démo) », confirmation avec Paulo |
-| C. Découverte | `/parc` | Présentation, horaires, les 3 zones, services disponibles |
+| C. Découverte | `/parc` | Présentation, horaires, les 2 zones, services disponibles |
 | C | `/attractions` | Liste filtrable (zone, cran, taille de l'enfant) |
 | C, I | `/attractions/:id` | Visuels, description, restrictions, échelle de confiance et défis, attente, avis et notes, coupe-file (Pass), « J'ai osé ! » |
 | — | `/attractions/:id/oser` | Choix du cran ou moment en famille, scan simulé, badge gagné plein écran |

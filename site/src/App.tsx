@@ -8,7 +8,6 @@ import {
   BookOpen,
   CalendarDays,
   Footprints,
-  GraduationCap,
   Map,
   Phone,
   Rocket,
@@ -64,13 +63,12 @@ const TEXTES_NIVEAU: Record<Niveau, string> = {
 }
 const POSES_NIVEAU: Record<Niveau, string> = { plus: 'encouragement', plusplus: 'idee', plusplusplus: 'reussite' }
 
-const ICONES_ZONE: Record<ZoneId, LucideIcon> = { primaire: Backpack, college: BookOpen, lycee: GraduationCap }
+const ICONES_ZONE: Record<ZoneId, LucideIcon> = { primaire: Backpack, college: BookOpen }
 const TEXTES_ZONE: Record<ZoneId, string> = {
   primaire: 'bg-zone-primaire-clair text-zone-primaire',
   college: 'bg-zone-college-clair text-zone-college',
-  lycee: 'bg-zone-lycee-clair text-zone-lycee',
 }
-const POSES_ZONE: Record<ZoneId, string> = { primaire: 'encouragement', college: 'dialogue', lycee: 'recherche' }
+const POSES_ZONE: Record<ZoneId, string> = { primaire: 'encouragement', college: 'dialogue' }
 
 function NiveauPastille({ niveau }: { niveau: Niveau }) {
   const Icone = ICONES_NIVEAU[niveau]
@@ -110,7 +108,7 @@ function Hero() {
     <div id="haut" className="bg-gradient-to-br from-degrade-debut via-degrade-milieu to-degrade-fin">
       <div className="mx-auto grid max-w-6xl items-center gap-6 px-5 py-14 md:grid-cols-[1.2fr_1fr] md:px-12 md:py-24">
         <div className="flex flex-col gap-5">
-          <Surtitre fonce>Parc ludo-éducatif · 4–18 ans et leurs parents</Surtitre>
+          <Surtitre fonce>Parc ludo-éducatif · 4–14 ans et leurs parents</Surtitre>
           <h1 className="font-affiche text-5xl font-bold leading-tight md:text-7xl">
             Agir ensemble,
             <br />
@@ -167,12 +165,12 @@ function Zones() {
   return (
     <Section
       id="zones"
-      surtitre="Trois zones, une par âge"
-      titre="Neuf défis. Mille façons de les vivre."
-      intro="Le parc est organisé en trois zones, de la primaire au lycée. Chaque zone a ses attractions, son restaurant et ses coins calmes."
+      surtitre="Deux zones, une par âge"
+      titre="Six défis. Mille façons de les vivre."
+      intro="Le parc est organisé en deux zones, une pour la primaire et une pour le collège. Chaque zone a ses attractions, son restaurant et ses coins calmes."
       fond="blanc"
     >
-      <div className="grid gap-5 md:grid-cols-3">
+      <div className="grid gap-5 md:grid-cols-2">
         {zones.map((z, i) => {
           const Icone = ICONES_ZONE[z.id]
           return (

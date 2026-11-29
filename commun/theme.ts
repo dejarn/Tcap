@@ -32,7 +32,6 @@ export const couleurs = {
   zone: {
     primaire: '#7A5700', 'primaire-clair': '#FFF0C2',
     college: '#2F55B5', 'college-clair': '#DCEAFE',
-    lycee: '#A23A10', 'lycee-clair': '#FBE3D3',
   },
   // Plan du parc
   plan: { sol: '#EAF2FE', allee: '#FFFFFF', eau: '#BFD4FF', vous: '#EC9B66' },

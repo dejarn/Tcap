@@ -11,7 +11,6 @@ import { Autocollant, Bouton } from './ui'
 const FONDS_ZONE = {
   primaire: 'bg-zone-primaire-clair',
   college: 'bg-zone-college-clair',
-  lycee: 'bg-zone-lycee-clair',
 }
 
 export function VisuelAttraction({ attraction, hauteur = 'h-28' }: { attraction: Attraction; hauteur?: 'h-28' | 'h-44' }) {

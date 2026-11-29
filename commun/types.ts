@@ -2,7 +2,7 @@
 
 /** Échelle de confiance : un cran ne vaut pas plus qu'un autre. */
 export type Niveau = 'plus' | 'plusplus' | 'plusplusplus'
-export type ZoneId = 'primaire' | 'college' | 'lycee'
+export type ZoneId = 'primaire' | 'college'
 
 /** Position sur le plan, en unités du repère de `PLAN` (commun/donnees/zones.ts). */
 export interface Point {

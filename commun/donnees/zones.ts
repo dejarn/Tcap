@@ -16,14 +16,7 @@ export const zones: Zone[] = [
     nom: 'Zone Collège',
     ages: '11 à 14 ans',
     description: 'Monter sur scène, grimper, se lancer : on choisit son cran et on ose.',
-    rect: { x: 4, y: 6, l: 45, h: 62 },
-  },
-  {
-    id: 'lycee',
-    nom: 'Zone Lycée',
-    ages: '15 à 18 ans',
-    description: 'Prendre la parole, mener une équipe, lâcher prise en hauteur.',
-    rect: { x: 51, y: 6, l: 45, h: 62 },
+    rect: { x: 4, y: 6, l: 92, h: 62 },
   },
 ]
 

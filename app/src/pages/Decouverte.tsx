@@ -30,7 +30,7 @@ export function Parc() {
           <p className="text-sm text-texte-doux">{horaires.jours}</p>
         </div>
       </Carte>
-      <Section titre="Trois zones, une par âge">
+      <Section titre="Deux zones, une par âge">
         {zones.map((z) => {
           const Icone = ICONES_ZONE[z.id]
           return (

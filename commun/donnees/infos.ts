@@ -8,7 +8,7 @@ export const horaires = {
 export const presentation = {
   titre: 'Tcap’Club',
   texte:
-    'Un parc où chaque attraction est un défi à oser, à son niveau. Trois zones par âge, une échelle de confiance de + à +++, et Paulo le capybara pour encourager chaque petit pas.',
+    'Un parc où chaque attraction est un défi à oser, à son niveau. Deux zones par âge, primaire et collège, une échelle de confiance de + à +++, et Paulo le capybara pour encourager chaque petit pas.',
   adresse: '1 allée du Capybara, 69000 Lyon (adresse fictive)',
 }
 

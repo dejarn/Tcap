@@ -1,4 +1,4 @@
-import { Backpack, BookOpen, Footprints, GraduationCap, Rocket, Sprout, Users, type LucideIcon } from 'lucide-react'
+import { Backpack, BookOpen, Footprints, Rocket, Sprout, Users, type LucideIcon } from 'lucide-react'
 import { LIBELLES_NIVEAU, zoneParId } from '@commun/donnees/zones'
 import type { Niveau, ZoneId } from '@commun/types'
 
@@ -38,13 +38,11 @@ export function NiveauBadge({ niveau, court = false }: { niveau: Niveau | 'famil
 export const STYLES_ZONE: Record<ZoneId, { pastille: string; fond: string; trait: string }> = {
   primaire: { pastille: 'bg-zone-primaire-clair text-zone-primaire', fond: 'fill-zone-primaire-clair', trait: 'stroke-zone-primaire' },
   college: { pastille: 'bg-zone-college-clair text-zone-college', fond: 'fill-zone-college-clair', trait: 'stroke-zone-college' },
-  lycee: { pastille: 'bg-zone-lycee-clair text-zone-lycee', fond: 'fill-zone-lycee-clair', trait: 'stroke-zone-lycee' },
 }
 
 export const ICONES_ZONE: Record<ZoneId, LucideIcon> = {
   primaire: Backpack,
   college: BookOpen,
-  lycee: GraduationCap,
 }
 
 export function ZoneBadge({ zone }: { zone: ZoneId }) {

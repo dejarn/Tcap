@@ -23,7 +23,7 @@ export const notificationsDemo: Notification[] = [
 /** Notifications poussées pendant le jour J de la démo (toasts). */
 export const notificationsJourJ: Omit<Notification, 'id' | 'date' | 'lue'>[] = [
   { type: 'meteo', titre: 'Météo', texte: 'Grand soleil cet après-midi : pensez aux casquettes et à l’eau.' },
-  { type: 'fermeture', titre: 'Fermeture temporaire', texte: 'La Tour de la chute est fermée 30 min pour maintenance.' },
+  { type: 'fermeture', titre: 'Fermeture temporaire', texte: 'La Tyrolienne de Paulo est fermée 30 min pour maintenance.' },
   { type: 'attente', titre: 'Peu d’attente', texte: 'Le Pont qui tangue : 5 min d’attente en ce moment.' },
   { type: 'spectacle', titre: 'Bientôt', texte: 'La Parade de Paulo commence dans 15 min, allée centrale.' },
   { type: 'securite', titre: 'Consigne de sécurité', texte: 'En cas d’orage, rejoignez les abris indiqués sur la carte.' },

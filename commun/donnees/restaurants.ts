@@ -59,30 +59,6 @@ export const restaurants: Restaurant[] = [
       },
     ],
   },
-  {
-    id: 'foodtruck',
-    nom: 'Le Foodtruck du lycée',
-    zone: 'lycee',
-    type: 'Street food',
-    description: 'Bowls, tacos et smoothies, à emporter uniquement.',
-    horaires: '12:00 – 18:00',
-    table: false,
-    emporter: true,
-    menu: [
-      {
-        categorie: 'Plats',
-        plats: [
-          { id: 'bowl', nom: 'Poke bowl', description: 'Saumon, riz, edamame', prix: 12.5, allergenes: ['poisson', 'soja'] },
-          { id: 'tacos', nom: 'Tacos poulet', description: 'Sauce fromagère', prix: 9.5, allergenes: ['gluten', 'lait'] },
-          { id: 'bowl-veg', nom: 'Bowl végétal', description: 'Tofu, avocat, cacahuètes', prix: 11, allergenes: ['soja', 'arachide'], vegetarien: true },
-        ],
-      },
-      {
-        categorie: 'Boissons',
-        plats: [{ id: 'smoothie', nom: 'Smoothie mangue', description: 'Mangue, banane', prix: 4.5, allergenes: ['lait'] }],
-      },
-    ],
-  },
 ]
 
 export const restaurantParId = (id: string) => restaurants.find((r) => r.id === id)

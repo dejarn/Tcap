@@ -9,14 +9,13 @@
 - Les parcs existants misent sur les sensations fortes. Tcap’Club mise sur le **défi choisi** : chacun décide jusqu'où il va, et chaque pas compte.
 
 ## 3. Le parc
-- **Public** : les familles, avec des enfants de 4 à 18 ans (les moins de 6 ans accompagnés en zone primaire).
-- **Organisation** : trois zones par âge, chacune avec ses attractions, un restaurant et des services.
+- **Public** : les familles, avec des enfants de 4 à 14 ans (les moins de 6 ans accompagnés en zone primaire).
+- **Organisation** : deux zones par âge (primaire et collège), chacune avec ses attractions, un restaurant et des services.
 
 | Zone | Âges | Attractions (noms provisoires) |
 |---|---|---|
 | Primaire | 4 à 10 ans | Le Pont qui tangue, Le Tunnel des bruits, La Rivière à radeaux (moment en famille) |
 | Collège | 11 à 14 ans | La Grande Scène, Le Mur des grimpeurs, La Tyrolienne de Paulo |
-| Lycée | 15 à 18 ans | Le Grand Oral, La Tour de la chute, L'Escape game du phare |
 
 - **Défis par attraction** (+ / ++ / +++) :
 
@@ -28,9 +27,6 @@
 | La Grande Scène | Prendre la parole devant un public | Dire son prénom au micro | Raconter une blague | Chanter un couplet |
 | Le Mur des grimpeurs | Escalader | 2 m | 4 m | Voie surplombante |
 | La Tyrolienne de Paulo | Se lancer dans le vide | Petite tyrolienne | Grande tyrolienne | Départ en arrière |
-| Le Grand Oral | Improviser devant un jury bienveillant | Présenter un objet | Défendre une idée 1 minute | Débat improvisé |
-| La Tour de la chute | Lâcher prise en hauteur | 8 m | 15 m | 25 m, dos au vide |
-| L'Escape game du phare | Mener une équipe | Avec indices | Indices limités | Sans indice, chef d'équipe |
 
 ## 4. Ce qui travaille la confiance pendant la visite
 1. **Niveaux par attraction** : chaque attraction propose une **échelle de confiance** à trois crans : *+*, *++* et *+++*. L'enfant choisit son niveau, rien n'est imposé, et il peut revenir monter d'un cran.
