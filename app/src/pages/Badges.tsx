@@ -48,7 +48,7 @@ export function FinVisite() {
   const enfants = etat.famille.filter((m) => m.role === 'enfant')
   return (
     <Ecran titre="Fin de visite" retour>
-      <Couverture surtitre="Fin de visite" titre="Quelle journée !" texte="Paulo est fier de chacun de vos petits pas." pose="bienveillance" signature="Tu as osé !" />
+      <Couverture surtitre="Fin de visite" titre="Quelle journée !" texte="Paulo est fier de chacun de vos petits pas." pose="bienveillance" signature="Vous avez osé !" />
       {enfants.map((m) => {
         const defis = etat.defis.filter((d) => d.membreId === m.id)
         const nbBadges = etat.badgesGagnes.filter((b) => b.membreId === m.id).length

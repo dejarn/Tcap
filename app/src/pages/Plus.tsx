@@ -12,6 +12,7 @@ import {
   Settings,
   ShoppingBag,
   ShoppingCart,
+  Ticket,
   Timer,
   User,
   Users,
@@ -34,6 +35,7 @@ export default function Plus() {
     <Ecran titre="Plus">
       <Section titre="Ma visite">
         <Carte className="flex flex-col divide-y divide-ligne py-1">
+          <LigneLien icone={ic(Ticket)} titre="Mes billets" detail="QR code pour l’entrée, billets cadeaux" vers="/billets" />
           <LigneLien icone={ic(Award)} titre="Badges de courage" vers="/badges" />
           <LigneLien icone={ic(Zap)} titre="Paulo Pass" detail={etat.abonnement ? 'Abonné' : 'Coupe-file, remises, ateliers'} vers="/pass" />
           <LigneLien icone={ic(Timer)} titre="Temps d’attente" vers="/attente" />
@@ -65,7 +67,7 @@ export default function Plus() {
           <LigneLien
             icone={ic(RotateCcw)}
             titre="Réinitialiser la démo"
-            detail="Famille Moreau, sans billet ni abonnement"
+            detail="Famille Guérin, sans billet ni abonnement"
             onClick={() => {
               dispatch({ type: 'REINITIALISER_DEMO' })
               afficher('Démo réinitialisée')

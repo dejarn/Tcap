@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useParams, useSearchParams } from 'react-router-dom'
-import { Bath, Clock, Cross, Info, Map, ParkingCircle, Ruler, ShoppingBag, Star, Timer, Users, Utensils, Zap } from 'lucide-react'
+import { Bath, Clock, Cross, Info, Map, ParkingCircle, Ruler, ShoppingBag, SlidersHorizontal, Star, Timer, Users, Utensils, Zap } from 'lucide-react'
 import { attractionParId, attractions } from '@commun/donnees/attractions'
 import { horaires, presentation } from '@commun/donnees/infos'
 import { LIBELLES_NIVEAU, NIVEAUX, zones } from '@commun/donnees/zones'
@@ -77,6 +77,9 @@ export function Attractions() {
   const [zone, setZone] = useState<FiltreZone>((params.get('zone') as ZoneId) ?? 'toutes')
   const [niveau, setNiveau] = useState<FiltreNiveau>('tous')
   const [taille, setTaille] = useState('')
+  // Filtres repliés : la liste s'affiche tout de suite.
+  const [filtresOuverts, setFiltresOuverts] = useState(false)
+  const actifs = [zone !== 'toutes', niveau !== 'tous', taille !== ''].filter(Boolean).length
   const attentes = useTempsAttente()
 
   const liste = attractions.filter(
@@ -88,22 +91,38 @@ export function Attractions() {
 
   return (
     <Ecran titre="Attractions" retour>
-      <Puces<FiltreZone>
-        libelle="Zone"
-        valeur={zone}
-        onChange={setZone}
-        options={[{ id: 'toutes', libelle: 'Toutes les zones' }, ...zones.map((z) => ({ id: z.id, libelle: z.nom }))]}
-      />
-      <Puces<FiltreNiveau>
-        libelle="Sensations"
-        valeur={niveau}
-        onChange={setNiveau}
-        options={[{ id: 'tous', libelle: 'Toutes sensations' }, ...NIVEAUX.map((n) => ({ id: n, libelle: LIBELLES_NIVEAU[n].long }))]}
-      />
-      <Champ libelle="Taille de l’enfant (cm), pour filtrer" valeur={taille} onChange={setTaille} type="number" placeholder="Ex. 125" />
-      <p className="text-sm text-texte-doux" aria-live="polite">
-        {liste.length} attraction{liste.length > 1 ? 's' : ''}
-      </p>
+      <div className="flex items-center justify-between gap-3">
+        <p className="text-sm text-texte-doux" aria-live="polite">
+          {liste.length} attraction{liste.length > 1 ? 's' : ''}
+        </p>
+        <button
+          type="button"
+          aria-expanded={filtresOuverts}
+          aria-controls="filtres-attractions"
+          onClick={() => setFiltresOuverts((o) => !o)}
+          className="flex min-h-11 items-center gap-2 rounded-bouton border-2 border-primaire bg-blanc px-4 text-sm font-bold text-primaire"
+        >
+          <SlidersHorizontal size={18} aria-hidden />
+          Filtrer{actifs > 0 && ` (${actifs})`}
+        </button>
+      </div>
+      {filtresOuverts && (
+        <div id="filtres-attractions" className="flex flex-col gap-4">
+          <Puces<FiltreZone>
+            libelle="Zone"
+            valeur={zone}
+            onChange={setZone}
+            options={[{ id: 'toutes', libelle: 'Toutes les zones' }, ...zones.map((z) => ({ id: z.id, libelle: z.nom }))]}
+          />
+          <Puces<FiltreNiveau>
+            libelle="Sensations"
+            valeur={niveau}
+            onChange={setNiveau}
+            options={[{ id: 'tous', libelle: 'Toutes sensations' }, ...NIVEAUX.map((n) => ({ id: n, libelle: LIBELLES_NIVEAU[n].long }))]}
+          />
+          <Champ libelle="Taille de l’enfant (cm), pour filtrer" valeur={taille} onChange={setTaille} type="number" placeholder="Ex. 125" />
+        </div>
+      )}
       {liste.map((a) => (
         <CarteAttraction key={a.id} attraction={a} attente={attentes[a.id]} />
       ))}
@@ -196,7 +215,7 @@ export function FicheAttraction() {
         </Carte>
       </Section>
 
-      <Section titre={attraction.momentFamille ? 'Moment en famille' : 'Les défis, à ton cran'}>
+      <Section titre={attraction.momentFamille ? 'Moment en famille' : 'Les défis, à chacun son cran'}>
         {attraction.momentFamille ? (
           <Carte className="flex items-center gap-3">
             <Users size={22} aria-hidden />

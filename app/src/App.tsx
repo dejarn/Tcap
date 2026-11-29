@@ -18,6 +18,7 @@ import Pass from './pages/Pass'
 import Plus from './pages/Plus'
 import { Planning, Programme } from './pages/Programme'
 import { Boutique, FicheRestaurant, Restaurants } from './pages/Restauration'
+import Scanner from './pages/Scanner'
 import Services from './pages/Services'
 import { useStore } from './store/Store'
 import { useNotificationsJourJ } from './store/simulations'
@@ -56,6 +57,7 @@ export default function App() {
         <Route path="/attractions" element={<Attractions />} />
         <Route path="/attractions/:attractionId" element={<FicheAttraction />} />
         <Route path="/attractions/:attractionId/oser" element={<Oser />} />
+        <Route path="/oser" element={<Scanner />} />
         <Route path="/carte" element={<CarteParc />} />
         <Route path="/attente" element={<Attente />} />
         <Route path="/programme" element={<Programme />} />

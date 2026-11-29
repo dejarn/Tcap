@@ -31,6 +31,7 @@ export const etatInitial = (): Etat => ({
   notifications: notificationsDemo,
   jourJ: false,
   position: null,
+  destination: null,
 })
 
 export function reducer(etat: Etat, action: Action): Etat {
@@ -188,6 +189,8 @@ export function reducer(etat: Etat, action: Action): Etat {
       return { ...etat, jourJ: true }
     case 'LOCALISER':
       return { ...etat, position: { x: PLAN.entree.x, y: PLAN.entree.y - 8 } }
+    case 'GUIDER':
+      return { ...etat, destination: action.lieuId }
     case 'REINITIALISER_DEMO':
       return etatInitial()
   }

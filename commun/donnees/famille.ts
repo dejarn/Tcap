@@ -2,15 +2,15 @@ import type { Commande, Membre } from '../types'
 import { ilYA } from './dates'
 
 export const utilisateurDemo = {
-  prenom: 'Camille',
-  nom: 'Moreau',
-  email: 'camille.moreau@exemple.fr',
-  telephone: '06 00 00 00 00',
-  ville: 'Nantes',
+  prenom: 'Aurélie',
+  nom: 'Guérin',
+  email: 'aurelie.guerin@exemple.fr',
+  telephone: '06 39 98 42 17',
+  ville: 'Orvault',
 }
 
 export const familleDemo: Membre[] = [
-  { id: 'camille', prenom: 'Camille', role: 'parent' },
+  { id: 'aurelie', prenom: 'Aurélie', role: 'parent' },
   { id: 'lou', prenom: 'Lou', age: 7, role: 'enfant' },
   { id: 'sacha', prenom: 'Sacha', age: 11, role: 'enfant' },
 ]

@@ -53,9 +53,9 @@
 2. **Application** (`app/`) : billetterie, compagnon de visite (plan, niveaux, badges, moments en famille, fast pass) et souscription au Paulo Pass.
 
 ## 7. Scénario de démo (résumé)
-La famille fictive **Moreau** : Camille (parent), Lou (7 ans) et Sacha (11 ans). Les étapes cliquables sont détaillées dans docs/frontend.md §6.
-1. **Découvrir** : sur le site, Camille découvre Tcap’Club, lit la mission et compare les tarifs.
-2. **Réserver** : dans l'app, Camille achète les billets de la famille, souscrit au Paulo Pass (réduction immédiate sur les billets) et réserve un créneau d'atelier en priorité.
+La famille fictive **Guérin**, qui habite Orvault à quelques minutes du parc : Aurélie (parent), Lou (7 ans) et Sacha (11 ans). Les étapes cliquables sont détaillées dans docs/frontend.md §6.
+1. **Découvrir** : sur le site, Aurélie découvre Tcap’Club, lit la mission et compare les tarifs.
+2. **Réserver** : dans l'app, Aurélie achète les billets de la famille, souscrit au Paulo Pass (réduction immédiate sur les billets) et réserve un créneau d'atelier en priorité.
 3. **Vivre la visite** : le jour J, Lou traverse le Pont qui tangue en *+* et gagne son premier badge. Sacha monte en *++* sur la Grande Scène. La famille réserve un coupe-file pour la Tyrolienne et relève un moment en famille sur la Rivière à radeaux.
 4. **Repartir** : l'écran de fin de visite récapitule les badges de chacun, avec un mot de Paulo et l'envie de revenir.
 

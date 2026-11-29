@@ -53,6 +53,8 @@ export interface Etat {
   notifications: Notification[]
   jourJ: boolean
   position: Point | null
+  /** Lieu vers lequel la carte guide la famille : le scan simulé reconnaît cette attraction. */
+  destination: string | null
 }
 
 export type Action =
@@ -80,4 +82,5 @@ export type Action =
   | { type: 'LIRE_NOTIFICATIONS' }
   | { type: 'PASSER_JOUR_J' }
   | { type: 'LOCALISER' }
+  | { type: 'GUIDER'; lieuId: string | null }
   | { type: 'REINITIALISER_DEMO' }

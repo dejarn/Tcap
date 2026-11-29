@@ -118,7 +118,7 @@ export function Famille() {
               <p className="font-medium">{m.prenom}</p>
               <p className="text-sm text-texte-doux">{m.role === 'parent' ? 'Adulte' : `${m.age} ans`}</p>
             </div>
-            {etat.famille.length > 1 && m.id !== 'camille' && (
+            {etat.famille.length > 1 && m.id !== 'aurelie' && (
               <button
                 type="button"
                 aria-label={`Retirer ${m.prenom}`}

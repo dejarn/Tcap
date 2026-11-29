@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { differenceInCalendarDays, format, parseISO } from 'date-fns'
-import { CalendarDays, FerrisWheel, Flag, LifeBuoy, Map, PartyPopper, Ticket, Timer, Utensils, type LucideIcon } from 'lucide-react'
+import { CalendarDays, FerrisWheel, Flag, Footprints, LifeBuoy, PartyPopper, Ticket, Timer, Utensils, type LucideIcon } from 'lucide-react'
 import { attractions } from '@commun/donnees/attractions'
 import { badgeParId } from '@commun/donnees/badges'
 import { horaires } from '@commun/donnees/infos'
@@ -9,6 +9,7 @@ import Ecran from '../components/Ecran'
 import Mascotte from '../components/Mascotte'
 import { EncartPass } from '../components/metier'
 import { Bouton, Carte, Couverture, Puces, Section } from '../components/ui'
+import { minutesAPied } from '../store/calculs'
 import { membreParId, useStore } from '../store/Store'
 import { useTempsAttente } from '../store/simulations'
 import { jourVisite, pluriel } from '../format'
@@ -18,7 +19,7 @@ const RACCOURCIS: { libelle: string; vers: string; icone: LucideIcon }[] = [
   { libelle: 'Temps d’attente', vers: '/attente', icone: Timer },
   { libelle: 'Programme', vers: '/programme', icone: CalendarDays },
   { libelle: 'Restaurants', vers: '/restaurants', icone: Utensils },
-  { libelle: 'Carte', vers: '/carte', icone: Map },
+  { libelle: 'Mes billets', vers: '/billets', icone: Ticket },
   { libelle: 'Services', vers: '/services', icone: LifeBuoy },
 ]
 
@@ -68,7 +69,11 @@ function JourJ() {
       .flatMap((s) => s.horaires.map((h) => ({ s, h })))
       .filter(({ h }) => h >= maintenant)
       .sort((a, b) => a.h.localeCompare(b.h))[0] ?? { s: spectacles[0], h: spectacles[0].horaires[0] }
-  const courtes = [...attractions].sort((a, b) => attentes[a.id] - attentes[b.id]).slice(0, 3)
+  // Une fois localisé, on propose les attractions les plus proches ; sinon celles où l'on attend le moins.
+  const position = etat.position
+  const suggestions = [...attractions]
+    .sort((a, b) => (position ? minutesAPied(position, a.plan) - minutesAPied(position, b.plan) : attentes[a.id] - attentes[b.id]))
+    .slice(0, 3)
 
   return (
     <>
@@ -91,16 +96,29 @@ function JourJ() {
           options={etat.famille.map((m) => ({ id: m.id, libelle: m.prenom }))}
         />
       </Section>
-      <Section titre="Peu d’attente maintenant" action={{ libelle: 'Tout voir', vers: '/attente' }}>
-        {courtes.map((a) => (
-          <Carte key={a.id} vers={`/attractions/${a.id}`} className="flex items-center justify-between p-3">
+      <Section
+        titre={position ? 'À oser près de vous' : 'Peu d’attente maintenant'}
+        action={position ? { libelle: 'Toutes', vers: '/attractions' } : { libelle: 'Tout voir', vers: '/attente' }}
+      >
+        {suggestions.map((a) => (
+          <Carte key={a.id} vers={`/attractions/${a.id}`} className="flex items-center justify-between gap-2 p-3">
             <span className="font-medium">{a.nom}</span>
-            <span className="flex items-center gap-1 text-sm">
-              <Timer size={14} aria-hidden /> {attentes[a.id]} min
+            <span className="flex shrink-0 items-center gap-3 text-sm">
+              {position && (
+                <span className="flex items-center gap-1">
+                  <Footprints size={14} aria-hidden /> {minutesAPied(position, a.plan)} min
+                  <span className="sr-only">à pied</span>
+                </span>
+              )}
+              <span className="flex items-center gap-1">
+                <Timer size={14} aria-hidden /> {attentes[a.id]} min
+                <span className="sr-only">d’attente</span>
+              </span>
             </span>
           </Carte>
         ))}
       </Section>
+      <Raccourcis />
       <Section titre="Prochain spectacle" action={{ libelle: 'Programme', vers: '/programme' }}>
         <Carte vers="/programme" className="flex items-center gap-3">
           <span className="font-titre text-xl font-semibold text-primaire">{prochain.h}</span>
@@ -111,7 +129,6 @@ function JourJ() {
         </Carte>
       </Section>
       <BadgesRecents />
-      <Raccourcis />
       <Bouton vers="/visite/fin" variante="secondaire">
         <Flag size={18} aria-hidden /> Terminer la visite
       </Bouton>

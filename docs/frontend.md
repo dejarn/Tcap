@@ -21,7 +21,7 @@ Le périmètre fonctionnel de l'app vient du Google Doc « Fonctionnalités Paul
 | `boutique.ts` | produits souvenirs |
 | `tarifs.ts` | types de billets (adulte, enfant, moins de 4 ans, groupe, VIP coupe-file), conditions d'annulation, codes promo |
 | `pass.ts` | formules du Paulo Pass (mensuel, annuel) et avantages |
-| `famille.ts` | la famille de démo Moreau (Camille, Lou 7 ans, Sacha 11 ans) et son historique fictif |
+| `famille.ts` | la famille de démo Guérin d'Orvault, voisine du parc (Aurélie, Lou 7 ans, Sacha 11 ans) et son historique fictif |
 | `badges.ts` | catalogue des badges (un par attraction, « J'ai monté d'un cran », moment en famille) |
 | `notifications.ts` | notifications fictives (fermeture, météo, promo, réservation, sécurité) |
 | `infos.ts` | horaires, accès et transports, accessibilité, locations, FAQ |
@@ -30,7 +30,7 @@ Le périmètre fonctionnel de l'app vient du Google Doc « Fonctionnalités Paul
 ## 3. Modèle (`commun/types.ts`)
 Types principaux : `Niveau = 'plus' | 'plusplus' | 'plusplusplus'`, `ZoneId = 'primaire' | 'college'`, `Attraction`, `Lieu`, `Spectacle`, `Restaurant`, `Produit`, `TypeBillet`, `Membre`, `Billet`, `Commande`, `ArticlePanier`, `Reservation`, `DefiReleve`, `Badge`, `Notification`. Le fichier fait foi pour le détail des champs.
 
-**État de l'app** (store, `localStorage` `tcap-v2`) : `connecte`, `utilisateur`, `famille`, `membreActif`, `preferences`, `moyensPaiement`, `billets[]`, `commandes[]`, `panier`, `abonnement`, `defis[]`, `badgesGagnes[]`, `reservations[]`, `favoris[]`, `notifications[]`, `jourJ`, `position`.
+**État de l'app** (store, `localStorage` `tcap-v4`) : `connecte`, `utilisateur`, `famille`, `membreActif`, `preferences`, `moyensPaiement`, `billets[]`, `commandes[]`, `panier`, `abonnement`, `defis[]`, `badgesGagnes[]`, `reservations[]`, `favoris[]`, `notifications[]`, `jourJ`, `position`, `destination` (lieu guidé sur la carte).
 
 Actions du reducer : `CONNEXION`, `DECONNEXION`, `MAJ_PROFIL`, `MAJ_PREFERENCES`, `AJOUTER_MEMBRE`, `RETIRER_MEMBRE`, `AJOUTER_MOYEN_PAIEMENT`, `AJOUTER_AU_PANIER`, `RETIRER_DU_PANIER`, `VIDER_PANIER`, `PAYER`, `ANNULER_BILLET`, `SOUSCRIRE_PASS`, `RESERVER`, `ANNULER_RESERVATION`, `RELEVER_DEFI` (attribue les badges), `CHOISIR_MEMBRE`, `BASCULER_FAVORI`, `POUSSER_NOTIFICATION`, `LIRE_NOTIFICATIONS`, `PASSER_JOUR_J`, `LOCALISER`, `REINITIALISER_DEMO`.
 
@@ -56,11 +56,11 @@ Pied de page (blanc) : logo du deck, « Cap ou pas cap ? », liens, boutons d'ap
 *(hors démo)* : groupes et écoles, espace presse, recrutement.
 
 ## 5. Application (`app/`)
-Onglets du bas : **Accueil · Carte · Billets · Programme · Plus**. En-tête : cloche des notifications (pastille de non-lus) et profil.
+Onglets du bas : **Accueil · Carte · J'ai osé ! · Programme · Plus**. « J'ai osé ! », au centre et mis en avant, ouvre le scan du QR code en sortie d'attraction : c'est l'action principale de la visite. Les billets sont dans les raccourcis de l'accueil et dans « Plus ». En-tête : cloche des notifications (pastille de non-lus) et profil.
 
 | Section du doc | Route | Écran |
 |---|---|---|
-| — | `/` | Accueil : bonjour Camille, prochaine visite (compte à rebours) ou jour J (attentes courtes, prochain spectacle, badges récents), raccourcis, bouton de démo « Passer au jour de la visite » |
+| — | `/` | Accueil : bonjour Aurélie, prochaine visite (compte à rebours) ou jour J (« À oser près de vous » une fois localisé, sinon attentes courtes ; raccourcis ; prochain spectacle ; badges récents), bouton de démo « Passer au jour de la visite » |
 | A. Comptes | `/connexion`, `/inscription` | Formulaire simulé, « Continuer avec Google / Apple / Facebook » (texte, sans logo) |
 | A | `/plus` | Menu de toutes les rubriques |
 | A | `/compte/profil` | Informations personnelles modifiables, déconnexion |
@@ -73,10 +73,11 @@ Onglets du bas : **Accueil · Carte · Billets · Programme · Plus**. En-tête 
 | B | `/billets/acheter` | Date, types de billets (adulte, enfant, moins de 4 ans, groupe, VIP coupe-file), option « Offrir », code promo, encart Paulo Pass |
 | B, H | `/panier`, `/paiement`, `/paiement/confirmation` | Panier commun (billets, repas, boutique, services), paiement fictif « Payer (démo) », confirmation avec Paulo |
 | C. Découverte | `/parc` | Présentation, horaires, les 2 zones, services disponibles |
-| C | `/attractions` | Liste filtrable (zone, cran, taille de l'enfant) |
+| C | `/attractions` | Liste filtrable (zone, cran, taille de l'enfant), filtres repliés derrière « Filtrer » |
 | C, I | `/attractions/:id` | Visuels, description, restrictions, échelle de confiance et défis, attente, avis et notes, coupe-file (Pass), « J'ai osé ! » |
-| — | `/attractions/:id/oser` | Choix du cran ou moment en famille, scan simulé, badge gagné plein écran |
-| D. Carte | `/carte` | Plan interactif généré des données : zones, filtres par catégorie, recherche, « Me localiser » (autorisation simulée), itinéraire et durée à pied |
+| — | `/oser` | Onglet « J'ai osé ! » : scan simulé du QR code ; l'attraction reconnue est celle vers laquelle la carte guide, sinon la plus proche, sinon la première. Repli « Pas de QR code ? Choisir l'attraction » |
+| — | `/attractions/:id/oser` | Choix du membre, du cran ou moment en famille, badge gagné plein écran. Depuis la fiche ou la carte : scan simulé en dernier. Depuis `/oser` (`?origine=scan` ou `choix`) : attraction déjà identifiée, bouton « Valider le défi » |
+| D. Carte | `/carte` | Plan interactif généré des données : zones, filtres par catégorie, recherche, « Me localiser » (autorisation simulée), itinéraire et durée à pied, « J'ai osé ! » sur la fiche d'une attraction |
 | E. Files | `/attente` | Temps d'attente « en direct », tri, suggestions de peu d'attente, réservation de créneau ou coupe-file, toast « votre tour approche » |
 | F. Programme | `/programme` | Spectacles, animations et ateliers du jour, favoris, réservation d'atelier (prioritaire avec le Pass) |
 | F | `/programme/planning` | Planning personnalisé (favoris et réservations), suggestions selon les préférences, « Optimiser mon parcours » |
@@ -89,17 +90,17 @@ Onglets du bas : **Accueil · Carte · Billets · Programme · Plus**. En-tête 
 | — | `/visite/fin` | Récap par enfant : défis, crans et badges, mot de Paulo, CTA « Revenir avec le Paulo Pass » |
 | *(hors démo)* | Espaces Admin et Employé, contrôle des billets à l'entrée côté personnel | |
 
-La démo s'ouvre connectée sur la famille Moreau. « Se déconnecter » mène à `/connexion`.
+La démo s'ouvre connectée sur la famille Guérin. « Se déconnecter » mène à `/connexion`.
 
 ## 6. Scénario de démo cliquable
-État de départ : famille Moreau connectée, sans billet ni abonnement. **Réinitialiser la démo** (`/plus`) remet cet état.
+État de départ : famille Guérin connectée, sans billet ni abonnement. **Réinitialiser la démo** (`/plus`) remet cet état.
 
 1. **Site** : héros → section « Notre mission » → « Tarifs et Paulo Pass » → « Réserver » (`/reserver`) : une date dans 7 jours, 1 adulte et 2 enfants, Paulo Pass annuel (la remise s'applique), code `PAULO10`, « Remplir avec la famille de démo », « Payer (démo) ».
 2. Confirmation sur le site : billets avec QR, PDF, puis « Découvrir l'app (démo) ».
 3. **App** : le site et l'app ne partagent pas d'état, on refait un achat rapide dans l'app (`/billets/acheter` → panier → paiement fictif) pour retrouver les billets dans `/billets`.
 4. Réserver l'atelier « Petits comédiens » en accès prioritaire (`/programme`).
 5. **Jour J** (bouton de démo sur l'accueil) : `/carte`, « Me localiser », itinéraire vers Le Pont qui tangue.
-6. Choisir Lou → Le Pont qui tangue → « J'ai osé ! » → *Confiance +* → scan simulé → badge « Premier pas sur le pont ».
+6. Onglet « J'ai osé ! » → « Scanner (démo) » : Le Pont qui tangue est reconnu → Lou → *Confiance +* → « Valider le défi » → badge « Premier pas sur le pont ».
 7. Choisir Sacha → La Grande Scène → *Confiance ++* → badge. `/attente` : coupe-file pour la Tyrolienne → toast « votre tour approche ».
 8. La Rivière à radeaux → moment en famille → badge famille. Commander un repas à emporter (`/restaurants`).
 9. `/visite/fin` : récapitulatif, puis `/badges`.

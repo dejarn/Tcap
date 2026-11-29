@@ -27,7 +27,7 @@ const jourVisite = (iso: string) => format(parseISO(iso), 'EEEE d MMMM', { local
 const arrondi = (n: number) => Math.round(n * 100) / 100
 
 /** Famille de démo : remplit les coordonnées en un clic devant le jury. */
-const DEMO = { prenom: 'Camille', nom: 'Moreau', email: 'camille.moreau@exemple.fr' }
+const DEMO = { prenom: 'Aurélie', nom: 'Guérin', email: 'aurelie.guerin@exemple.fr' }
 
 type Quantites = Record<TypeBilletId, number>
 

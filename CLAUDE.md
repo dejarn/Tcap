@@ -35,11 +35,12 @@ Tcap/
 └─ app/                # application : src/pages/, src/store/, src/components/
 ```
 - **Données partagées** : les attractions, tarifs et avantages du Paulo Pass ne sont définis qu'**une fois**, dans `commun/donnees/`. Le site et l'app affichent donc les mêmes prix et les mêmes noms.
-- **Store de l'app** : Context + reducer persisté dans `localStorage` (`tcap-v2` : changer la version si la forme des données change). Toute mutation passe par une action du reducer (docs/frontend.md §3) : connexion, panier et paiement, souscription au Paulo Pass, réservation (coupe-file, créneau, table, parking), défi validé, badge gagné, favori, notification.
+- **Store de l'app** : Context + reducer persisté dans `localStorage` (`tcap-v4` : changer la version si la forme des données change). Toute mutation passe par une action du reducer (docs/frontend.md §3) : connexion, panier et paiement, souscription au Paulo Pass, réservation (coupe-file, créneau, table, parking), défi validé, badge gagné, favori, notification.
 - Les dates fictives sont relatives (`ilYA`, `dans`) pour que la démo reste juste quel que soit le jour.
 
 ## Règles à respecter
 - **Ton et vocabulaire** : positif, encourageant, centré sur l'effort (« tu as osé », « courage », « petit pas »). On ne colle jamais d'étiquette sur un enfant (« timide », « peureux », « faible ») et on ne parle pas de « thérapie » : Tcap’Club est un loisir, pas un soin.
+- **Tutoiement** : l'app vouvoie le parent ; seul Paulo tutoie, quand il félicite un enfant nommé, et dit « vous » à la famille (docs/design.md §4).
 - **Pas de compétition** : pas de classement, pas de score comparé entre enfants ni entre familles. Les badges récompensent le fait d'avoir osé, pas la performance. Le niveau *+* vaut autant que *+++*.
 - **Échelle de confiance** (*+*, *++*, *+++*, libellés « Confiance + » etc.) : toujours affichée avec un libellé **et** une icône, jamais avec la couleur seule. Idem pour les zones.
 - **Harcèlement scolaire en toile de fond** : c'est la motivation du projet (pitch, page « Notre mission » du site), pas le cœur de l'expérience. **Rien sur le harcèlement dans l'app.** Sur le site, uniquement dans la section « Notre mission », avec le vocabulaire de l'Éducation nationale (« élève ciblé », jamais « victime » ni « harceleur ») et le numéro 3018.

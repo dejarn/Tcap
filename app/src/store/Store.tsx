@@ -4,7 +4,7 @@ import { etatInitial, reducer } from './reducer'
 import type { Action, Etat } from './types'
 
 // Store de l'app : Context + reducer persisté (CLAUDE.md). Changer la clé si la forme de l'état change.
-const CLE = 'tcap-v2'
+const CLE = 'tcap-v4'
 
 function charger(): Etat {
   try {

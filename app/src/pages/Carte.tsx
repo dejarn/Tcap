@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { Footprints, LocateFixed, Navigation, Search, X } from 'lucide-react'
+import { Footprints, LocateFixed, Navigation, ScanLine, Search, X } from 'lucide-react'
 import { lieux, LIBELLES_CATEGORIE } from '@commun/donnees/lieux'
 import type { CategorieLieu } from '@commun/types'
 import Ecran from '../components/Ecran'
@@ -38,6 +38,7 @@ export default function CarteParc() {
       return
     }
     setItineraire(true)
+    if (lieu) dispatch({ type: 'GUIDER', lieuId: lieu.id })
   }
 
   return (
@@ -75,7 +76,7 @@ export default function CarteParc() {
               </p>
             )}
             <div className="flex gap-2">
-              <Bouton onClick={guider}>
+              <Bouton onClick={guider} variante={lieu.categorie === 'attraction' ? 'secondaire' : 'principal'}>
                 <Navigation size={18} aria-hidden /> Y aller
               </Bouton>
               {lieu.vers && (
@@ -84,6 +85,11 @@ export default function CarteParc() {
                 </Bouton>
               )}
             </div>
+            {lieu.categorie === 'attraction' && (
+              <Bouton vers={`/attractions/${lieu.id}/oser`}>
+                <ScanLine size={18} aria-hidden /> J’ai osé !
+              </Bouton>
+            )}
           </section>
         )
       }
@@ -167,7 +173,10 @@ export default function CarteParc() {
           onClick={() => {
             dispatch({ type: 'LOCALISER' })
             setAutorisation(false)
-            if (lieu) setItineraire(true)
+            if (lieu) {
+              setItineraire(true)
+              dispatch({ type: 'GUIDER', lieuId: lieu.id })
+            }
           }}
         >
           Autoriser (démo)

@@ -56,8 +56,11 @@ export function EncartPass({ texte }: { texte?: string }) {
   )
 }
 
-/** Célébration plein écran d'un ou plusieurs badges gagnés. */
-export function BadgeGagne({ badgeIds, prenom, onFermer }: { badgeIds: string[]; prenom: string; onFermer: () => void }) {
+/**
+ * Célébration plein écran d'un ou plusieurs badges gagnés.
+ * Paulo tutoie l'enfant nommé, et dit « vous » quand c'est toute la famille (docs/design.md §4).
+ */
+export function BadgeGagne({ badgeIds, prenom, collectif = false, onFermer }: { badgeIds: string[]; prenom: string; collectif?: boolean; onFermer: () => void }) {
   const liste = badgeIds.map(badgeParId)
   return (
     <div role="dialog" aria-modal="true" aria-label="Badge gagné" className="absolute inset-0 z-30 flex flex-col items-center justify-center gap-4 overflow-y-auto bg-gradient-to-br from-degrade-debut via-degrade-milieu to-degrade-fin p-6 text-center">
@@ -71,7 +74,7 @@ export function BadgeGagne({ badgeIds, prenom, onFermer }: { badgeIds: string[];
           Bravo {prenom}
         </span>
       </Surtitre>
-      <Manuscrit className="text-5xl">Tu as osé !</Manuscrit>
+      <Manuscrit className="text-5xl">{collectif ? 'Vous avez osé !' : 'Tu as osé !'}</Manuscrit>
       {liste.length > 0 ? (
         <div className="flex w-full flex-col gap-2">
           {liste.map((b) => (
@@ -84,7 +87,7 @@ export function BadgeGagne({ badgeIds, prenom, onFermer }: { badgeIds: string[];
       ) : (
         <p className="text-texte-doux">Encore un petit pas de plus. Chaque fois compte !</p>
       )}
-      <p className="text-sm">Paulo est fier de toi.</p>
+      <p className="text-sm">{collectif ? 'Paulo est fier de vous.' : 'Paulo est fier de toi.'}</p>
       <div className="w-full">
         <Bouton onClick={onFermer}>Continuer</Bouton>
       </div>

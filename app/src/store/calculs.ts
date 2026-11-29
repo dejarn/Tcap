@@ -1,7 +1,8 @@
+import { attractions } from '@commun/donnees/attractions'
 import { badges } from '@commun/donnees/badges'
 import { codesPromo, REMISE_PASS } from '@commun/donnees/tarifs'
 import { NIVEAUX } from '@commun/donnees/zones'
-import type { ArticlePanier, DefiReleve, Niveau } from '@commun/types'
+import type { ArticlePanier, Attraction, DefiReleve, Niveau } from '@commun/types'
 import type { Etat } from './types'
 
 /** Remise des abonnés en boutique et restauration, en %. */
@@ -65,3 +66,16 @@ export function coupeFileRestants(etat: Etat): number | 'illimite' {
 /** Durée de marche estimée entre deux points du plan (1 unité ≈ 8 m, 70 m/min). */
 export const minutesAPied = (a: { x: number; y: number }, b: { x: number; y: number }) =>
   Math.max(1, Math.round((Math.hypot(a.x - b.x, a.y - b.y) * 8) / 70))
+
+/**
+ * Attraction « lue » par le scan simulé : celle vers laquelle la carte guide la famille,
+ * sinon la plus proche de la position, sinon la première du parc.
+ */
+export function attractionScannee(etat: Etat): Attraction {
+  const guidee = attractions.find((a) => a.id === etat.destination)
+  if (guidee) return guidee
+  const position = etat.position
+  if (!position) return attractions[0]
+  const distance = (a: Attraction) => Math.hypot(a.plan.x - position.x, a.plan.y - position.y)
+  return attractions.reduce((proche, a) => (distance(a) < distance(proche) ? a : proche))
+}

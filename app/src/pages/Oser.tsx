@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { useNavigate, useParams } from 'react-router-dom'
-import { Loader2, ScanLine, Users } from 'lucide-react'
+import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
+import { CircleCheck, Loader2, ScanLine, Users } from 'lucide-react'
 import { attractionParId } from '@commun/donnees/attractions'
 import { LIBELLES_NIVEAU, NIVEAUX } from '@commun/donnees/zones'
 import type { Niveau } from '@commun/types'
@@ -12,12 +12,18 @@ import { Bouton, Carte, Puces, Section } from '../components/ui'
 import { badgesObtenus } from '../store/calculs'
 import { membreParId, useStore } from '../store/Store'
 
-/** Valider un défi : membre, cran (ou moment en famille), scan du QR simulé, badge. */
+/**
+ * Valider un défi : membre, cran (ou moment en famille), scan du QR simulé, badge.
+ * Depuis l'onglet « J'ai osé ! » (`?origine=scan` ou `choix`), l'attraction est déjà identifiée : pas de second scan.
+ */
 export default function Oser() {
   const { attractionId } = useParams()
   const attraction = attractionParId(attractionId ?? '')
   const { etat, dispatch } = useStore()
   const naviguer = useNavigate()
+  const [params] = useSearchParams()
+  const origine = params.get('origine')
+  const identifiee = origine === 'scan' || origine === 'choix'
   const famille = attraction?.momentFamille !== undefined
   const [niveau, setNiveau] = useState<Niveau | null>(null)
   const [scan, setScan] = useState(false)
@@ -37,14 +43,21 @@ export default function Oser() {
       membres.forEach((m) => dispatch({ type: 'RELEVER_DEFI', membreId: m.id, attractionId: attraction.id, niveau: choix }))
       setScan(false)
       setGagnes(badges)
-    }, 1500)
+    }, identifiee ? 0 : 1500)
   }
 
   return (
     <Ecran titre="J’ai osé !" retour>
       <div className="flex items-center gap-3">
         <Mascotte pose={famille ? 'communaute' : 'encouragement'} taille="m" />
-        <p className="font-titre text-lg font-semibold">{attraction.nom}</p>
+        <div>
+          <p className="font-titre text-lg font-semibold">{attraction.nom}</p>
+          {origine === 'scan' && (
+            <p className="flex items-center gap-1 text-sm text-texte-doux">
+              <CircleCheck size={16} aria-hidden /> QR code lu
+            </p>
+          )}
+        </div>
       </div>
 
       {!famille && (
@@ -88,20 +101,23 @@ export default function Oser() {
         </Section>
       )}
 
-      <Section titre="Scanner le QR code de l’attraction">
-        <div className="flex h-44 flex-col items-center justify-center gap-2 rounded-carte border-2 border-dashed border-placeholder-fonce bg-placeholder text-texte-doux">
-          {scan ? <Loader2 size={40} aria-hidden className="animate-spin" /> : <ScanLine size={40} aria-hidden />}
-          <span className="text-sm">{scan ? 'Lecture du QR code…' : 'Le QR code est à la sortie de l’attraction'}</span>
-        </div>
-      </Section>
+      {!identifiee && (
+        <Section titre="Scanner le QR code de l’attraction">
+          <div className="flex h-44 flex-col items-center justify-center gap-2 rounded-carte border-2 border-dashed border-placeholder-fonce bg-placeholder text-texte-doux">
+            {scan ? <Loader2 size={40} aria-hidden className="animate-spin" /> : <ScanLine size={40} aria-hidden />}
+            <span className="text-sm">{scan ? 'Lecture du QR code…' : 'Le QR code est à la sortie de l’attraction'}</span>
+          </div>
+        </Section>
+      )}
       <Bouton onClick={valider} desactive={!choix || scan}>
-        Scanner (démo)
+        {identifiee ? 'Valider le défi' : 'Scanner (démo)'}
       </Bouton>
 
       {gagnes && (
         <BadgeGagne
           badgeIds={gagnes}
           prenom={famille ? 'la famille' : membre.prenom}
+          collectif={famille}
           onFermer={() => naviguer('/carte', { replace: true })}
         />
       )}
