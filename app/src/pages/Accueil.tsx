@@ -8,7 +8,7 @@ import { spectacles } from '@commun/donnees/spectacles'
 import Ecran from '../components/Ecran'
 import Mascotte from '../components/Mascotte'
 import { EncartPass } from '../components/metier'
-import { Bandeau, Bouton, Carte, Puces, Section, Surtitre } from '../components/ui'
+import { Bouton, Carte, Couverture, Puces, Section } from '../components/ui'
 import { membreParId, useStore } from '../store/Store'
 import { useTempsAttente } from '../store/simulations'
 import { jourVisite, pluriel } from '../format'
@@ -26,8 +26,10 @@ function Raccourcis() {
   return (
     <div className="grid grid-cols-3 gap-2">
       {RACCOURCIS.map(({ libelle, vers, icone: Icone }) => (
-        <Link key={vers} to={vers} className="flex min-h-20 flex-col items-center justify-center gap-1 rounded-carte bg-surface p-2 text-center text-xs font-medium shadow-carte">
-          <Icone size={22} aria-hidden className="text-primaire" />
+        <Link key={vers} to={vers} className="flex min-h-20 flex-col items-center justify-center gap-1.5 rounded-carte bg-surface p-2 text-center text-xs font-bold shadow-carte">
+          <span className="flex h-9 w-9 items-center justify-center rounded-pastille bg-secondaire text-primaire">
+            <Icone size={20} aria-hidden />
+          </span>
           {libelle}
         </Link>
       ))}
@@ -70,15 +72,17 @@ function JourJ() {
 
   return (
     <>
-      <div className="flex items-center gap-3 rounded-carte bg-primaire p-4 text-surface">
-        <PartyPopper size={28} aria-hidden />
-        <div>
-          <p className="font-titre text-lg font-black">C’est le grand jour !</p>
-          <p className="text-sm">
+      <Couverture
+        surtitre={`Bonjour ${etat.utilisateur.prenom}`}
+        titre="C’est le grand jour !"
+        texte={
+          <span className="flex items-center gap-2">
+            <PartyPopper size={18} aria-hidden className="shrink-0 text-primaire-fonce" />
             Parc ouvert de {horaires.ouverture} à {horaires.fermeture}
-          </p>
-        </div>
-      </div>
+          </span>
+        }
+        pose="encouragement"
+      />
       <Section titre="Qui ose aujourd’hui ?">
         <Puces
           libelle="Membre de la famille"
@@ -99,7 +103,7 @@ function JourJ() {
       </Section>
       <Section titre="Prochain spectacle" action={{ libelle: 'Programme', vers: '/programme' }}>
         <Carte vers="/programme" className="flex items-center gap-3">
-          <span className="font-titre text-xl font-black">{prochain.h}</span>
+          <span className="font-titre text-xl font-semibold text-primaire">{prochain.h}</span>
           <div>
             <p className="font-semibold">{prochain.s.nom}</p>
             <p className="text-sm text-texte-doux">{prochain.s.lieu}</p>
@@ -127,25 +131,20 @@ export default function Accueil() {
         <JourJ />
       ) : (
         <>
-          <div className="-mx-4 -mt-5 flex flex-col">
-            <div className="relative flex flex-col gap-3 bg-secondaire px-4 pb-6 pt-6">
-              <Surtitre>4–14 ans · et leurs parents</Surtitre>
-              <p className="max-w-56 font-titre text-4xl font-black leading-none tracking-tighter">
-                Chacun ose à sa façon<span className="text-primaire">.</span>
-              </p>
-              <p className="max-w-56 text-sm">Deux zones, trois crans de confiance, et Paulo pour encourager chaque petit pas.</p>
-              <Mascotte pose="accueil" taille="m" className="absolute bottom-2 right-2" />
-            </div>
-            <Bandeau mots={['Oser', 'Grandir', 'Ensemble']} />
-          </div>
+          <Couverture
+            surtitre={`Bonjour ${etat.utilisateur.prenom}`}
+            titre="Chacun ose à sa façon."
+            texte="Deux zones, trois crans de confiance, et Paulo pour encourager chaque petit pas."
+            pose="accueil"
+          />
 
           {prochaine ? (
-            <Section titre="Prochaine visite" action={{ libelle: 'Mes billets', vers: '/billets' }}>
-              <Carte className="flex flex-col gap-3">
+            <Section surtitre="Ma journée" titre="Prochaine visite" action={{ libelle: 'Mes billets', vers: '/billets' }}>
+              <Carte numero={1} etiquette="à très vite !" className="gap-3">
                 <div className="flex items-center gap-3">
-                  <span className="flex h-14 w-14 shrink-0 flex-col items-center justify-center rounded-petit bg-primaire text-surface">
-                    <span className="text-xl font-bold">{jours}</span>
-                    <span className="text-xs">{jours && jours > 1 ? 'jours' : 'jour'}</span>
+                  <span className="flex h-14 w-14 shrink-0 flex-col items-center justify-center rounded-petit bg-secondaire text-primaire">
+                    <span className="font-titre text-xl font-semibold">{jours}</span>
+                    <span className="text-xs font-bold">{jours && jours > 1 ? 'jours' : 'jour'}</span>
                   </span>
                   <div>
                     <p className="font-semibold first-letter:uppercase">{jourVisite(prochaine)}</p>
@@ -158,9 +157,9 @@ export default function Accueil() {
               </Carte>
             </Section>
           ) : (
-            <Carte className="flex flex-col gap-3">
-              <p className="flex items-center gap-2 font-semibold">
-                <Ticket size={20} aria-hidden /> Pas encore de visite prévue
+            <Carte numero={1} etiquette="cap ?" titre="Prêts à oser ?" pose="tablette">
+              <p className="flex items-center gap-2 text-sm text-texte-doux">
+                <Ticket size={18} aria-hidden /> Pas encore de visite prévue
               </p>
               <Bouton vers="/billets/acheter">Réserver mes billets</Bouton>
             </Carte>

@@ -1,5 +1,8 @@
 import type { ReactNode } from 'react'
-import logoTcapClub from '@commun/assets/logo-tcapclub.png'
+import { Etiquette, Numero, Surtitre } from '@commun/composants/Marque'
+
+// Logo, manuscrit, surtitre, numéro, étiquette et autocollant sont partagés avec l'app
+export { Autocollant, Etiquette, Logo, Manuscrit, Numero, Surtitre } from '@commun/composants/Marque'
 
 // Briques du design system (docs/design.md §2) : diapo 1 du deck pour le thème principal
 // (dégradé, titre serif, manuscrit), diapo 4 pour le contenu (surtitre, titre, cartes).
@@ -18,18 +21,6 @@ export function Mascotte({ pose, taille = 'm', className = '' }: { pose: string;
   return <img src={urlPose(pose)} alt="" aria-hidden className={`object-contain ${TAILLES_MASCOTTE[taille]} ${className}`} />
 }
 
-const TAILLES_LOGO = { s: 'h-9 md:h-10', m: 'h-12 md:h-14' }
-
-/** Logo de la couverture du deck (capybara + « Tcap’Club », liseré blanc). */
-export function Logo({ taille = 's', className = '' }: { taille?: keyof typeof TAILLES_LOGO; className?: string }) {
-  return <img src={logoTcapClub} alt="Tcap’Club" className={`w-auto ${TAILLES_LOGO[taille]} ${className}`} />
-}
-
-/** Écriture manuscrite (« Cap ou pas cap ? »). */
-export function Manuscrit({ children, className = '' }: { children: ReactNode; className?: string }) {
-  return <span className={`font-manuscrit font-bold leading-tight ${className}`}>{children}</span>
-}
-
 const STYLES_BOUTON = {
   principal: 'bg-primaire text-blanc hover:bg-primaire-fonce',
   secondaire: 'border-2 border-primaire bg-blanc text-primaire hover:bg-secondaire',
@@ -46,22 +37,6 @@ export function Bouton({ href, children, variante = 'principal', externe }: { hr
       {children}
     </a>
   )
-}
-
-/** Surtitre bleu en capitales (« LA SOLUTION », « STARTUP WEEKEND · PITCH »). */
-export function Surtitre({ children, fonce }: { children: ReactNode; fonce?: boolean }) {
-  // Sur le dégradé de la couverture, le bleu foncé garde un contraste AA
-  return <span className={`text-sm font-bold uppercase tracking-wide ${fonce ? 'text-primaire-fonce' : 'text-primaire'}`}>{children}</span>
-}
-
-/** Numéro de carte « 01 », « 02 »… en bleu (diapo 4). */
-export function Numero({ n }: { n: number }) {
-  return <span className="text-lg font-bold text-primaire">{String(n).padStart(2, '0')}</span>
-}
-
-/** Étiquette manuscrite orange en haut à droite des cartes (« badge « Grande Voix » »). */
-export function Etiquette({ children }: { children: ReactNode }) {
-  return <span className="font-manuscrit text-xl font-bold leading-none text-accent-texte">{children}</span>
 }
 
 const STYLES_CARTE = { normale: 'bg-surface', vive: 'bg-secondaire' }
@@ -117,14 +92,6 @@ export function ListeCarte({ items }: { items: { nom: ReactNode; texte: ReactNod
         </li>
       ))}
     </ul>
-  )
-}
-
-export function Autocollant({ children, className = '' }: { children: ReactNode; className?: string }) {
-  return (
-    <span aria-hidden className={`flex h-28 w-28 rotate-12 items-center justify-center rounded-pastille bg-accent p-3 text-center font-manuscrit text-2xl font-bold leading-none text-texte shadow-autocollant md:h-32 md:w-32 md:text-3xl ${className}`}>
-      {children}
-    </span>
   )
 }
 

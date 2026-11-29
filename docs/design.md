@@ -10,7 +10,7 @@
 - **Nom du parc** : « Tcap’Club » (apostrophe typographique ’, C majuscule, comme sur le logo). Signature : « Cap ou pas cap ? ». Promesse de couverture : « Agir ensemble, en confiance. »
 - **Marque et mascotte** : Paulo le capybara (« Capy » dans le deck). Il est calme, bienveillant et à l'aise partout : il encourage, il ne se moque jamais.
 - **Ton** : chaleureux et ludique, lisible et rassurant pour les parents.
-- **Portée** : le site vitrine applique tout le design system. L'app partage les mêmes jetons (`commun/theme.ts`) et en hérite donc couleurs, polices et rayons ; ses écrans ne sont pas encore recomposés avec les briques de la diapo 4.
+- **Portée** : le site vitrine et l'app appliquent tout le design system. Ils partagent les jetons (`commun/theme.ts`) et les briques de marque (`commun/composants/Marque.tsx`, §2.3).
 
 ## 2. Design system
 Tous les jetons sont dans `commun/theme.ts`, importé dans les deux `tailwind.config` ; les polices sont chargées dans `site/index.html` et `app/index.html`. **Interdit dans les composants** : valeurs hexadécimales, `font-family`, tailles ou interlignes arbitraires (`text-[13px]`) en dur.
@@ -51,6 +51,14 @@ Tous les jetons sont dans `commun/theme.ts`, importé dans les deux `tailwind.co
 - **Logo** : celui de la couverture (§3), en en-tête et en pied de page, tous deux sur fond blanc.
 - **Rythme de la page** : couverture (dégradé) → sections de contenu (`fond` / `blanc`) → app compagnon (dégradé) → … → mission (dégradé) → appel final (dégradé) → pied de page blanc.
 - Pas de sections sombres ni de bandeau défilant : ils n'existent pas dans les diapos 1 et 4.
+
+### 2.4 Briques partagées et app (`commun/composants/Marque.tsx`, `app/src/components/ui.tsx`)
+- **Partagées** par le site et l'app : `Logo`, `Manuscrit`, `Surtitre`, `Numero`, `Etiquette`, `Autocollant` (manuscrit, tailles `s` et `m`). `site/src/ui.tsx` et `app/src/components/ui.tsx` les ré-exportent.
+- **Couverture** (app) : version mobile du héros, en haut d'écran, pleine largeur : dégradé ciel, surtitre foncé, titre serif, « Cap ou pas cap ? » (prop `signature`), pose de Paulo à droite. Accueil, jour J, Paulo Pass, Le parc, fin de visite. La confirmation de réservation et le badge gagné reprennent le même dégradé.
+- **Carte** (app) : mêmes props que celle du site (`numero`, `etiquette`, `titre` manuscrit, `pose`, `ton="vive"`), en plus de `vers` pour une carte cliquable. Pas de numéro sur les cartes d'enfants (pas de classement).
+- **Section** (app) : `surtitre` bleu facultatif au-dessus du titre Lexend.
+- **Boutons, puces, champs** : pilules du site (principal bleu, secondaire contour bleu 2 px ; puce inactive blanche à filet `ligne`).
+- **En-tête** blanc avec le logo Tcap’Club sur l'accueil, titre d'écran ailleurs ; **onglets** blancs, onglet actif sur pastille `secondaire` ; sur desktop, le cadre de téléphone repose sur le dégradé.
 
 ## 3. Logo et mascotte
 - **Logo** (`Logo`) : celui de la couverture du deck, en haut à gauche (capybara bleu et noir + « Tcap’Club » en italique très gras, liseré blanc). Fichier `commun/assets/logo-tcapclub.png` (PNG transparent, 760 × 166), recomposé à partir des deux images de la diapo 1. Le texte alternatif porte le nom.

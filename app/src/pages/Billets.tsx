@@ -118,7 +118,7 @@ export function DetailBillet() {
       <Carte className="flex flex-col items-center gap-3 text-center">
         <QrFictif valeur={billet.id} className="h-48 w-48" />
         <div>
-          <p className="font-titre text-xl font-black">{billet.titulaire}</p>
+          <p className="font-titre text-xl font-semibold">{billet.titulaire}</p>
           <p>{type.nom}</p>
           <p className="first-letter:uppercase text-texte-doux">{jourVisite(billet.date)}</p>
         </div>
@@ -147,7 +147,7 @@ export function DetailBillet() {
         <div role="dialog" aria-modal="true" aria-label="Billet plein écran" className="absolute inset-0 z-30 flex flex-col items-center justify-center gap-4 bg-surface p-6 text-center">
           <Ticket size={28} aria-hidden />
           <QrFictif valeur={billet.id} className="w-full" />
-          <p className="font-titre text-xl font-black">{billet.titulaire}</p>
+          <p className="font-titre text-xl font-semibold">{billet.titulaire}</p>
           <p className="text-sm text-texte-doux">Montrez ce code au contrôle, luminosité au maximum.</p>
           <Bouton onClick={() => setPleinEcran(false)} variante="secondaire">
             Fermer

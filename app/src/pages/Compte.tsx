@@ -78,7 +78,7 @@ export function Preferences() {
                     preferences: { ...p, interets: actif ? p.interets.filter((x) => x !== i.id) : [...p.interets, i.id] },
                   })
                 }
-                className={`min-h-11 rounded-pastille px-4 text-sm ${actif ? 'bg-primaire font-semibold text-surface' : 'border border-ligne bg-surface'}`}
+                className={`min-h-11 rounded-pastille px-4 text-sm ${actif ? 'bg-primaire font-bold text-blanc' : 'bg-blanc shadow-carte'}`}
               >
                 {i.libelle}
               </button>

@@ -50,7 +50,7 @@ export default function CarteParc() {
           onChange={(e) => setRecherche(e.target.value)}
           placeholder="Rechercher un lieu"
           aria-label="Rechercher un lieu"
-          className="min-h-12 w-full rounded-bouton border border-ligne bg-surface pl-10 pr-3"
+          className="min-h-12 w-full rounded-bouton bg-blanc shadow-carte pl-10 pr-3"
         />
       </div>
       <Puces<Filtre>

@@ -105,7 +105,7 @@ export default function Achat() {
                     aria-pressed={choisi}
                     aria-label={jourVisite(j)}
                     className={`flex min-h-16 flex-col items-center justify-center rounded-petit text-sm ${
-                      choisi ? 'bg-primaire text-surface' : 'border border-ligne bg-surface'
+                      choisi ? 'bg-primaire text-blanc' : 'bg-blanc shadow-carte'
                     }`}
                   >
                     <span className="text-xs first-letter:uppercase">{format(d, 'EEE', { locale: fr })}</span>

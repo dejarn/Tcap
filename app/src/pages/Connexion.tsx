@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import logo from '@commun/assets/logo-paulo.svg'
+import { Logo, Manuscrit } from '@commun/composants/Marque'
 import Mascotte from '../components/Mascotte'
 import { Bouton, Champ } from '../components/ui'
 import { useStore, useToasts } from '../store/Store'
@@ -23,12 +23,13 @@ export default function Connexion({ inscription = false }: { inscription?: boole
   }
 
   return (
-    <main className="flex flex-1 flex-col gap-5 overflow-y-auto bg-secondaire p-6">
+    <main className="flex flex-1 flex-col gap-5 overflow-y-auto bg-gradient-to-b from-degrade-debut via-degrade-milieu to-degrade-fin p-6">
       <div className="flex flex-col items-center gap-2 pt-4 text-center">
-        <img src={logo} alt="Paulo" className="h-10" />
+        <Logo taille="m" />
         <Mascotte pose="accueil" taille="m" />
-        <h1 className="font-titre text-2xl font-black">{inscription ? 'Créer un compte' : 'Bienvenue au Tcap’Club'}</h1>
-        <p className="text-sm text-texte-doux">Billets, carte du parc et défis de la famille, au même endroit.</p>
+        <h1 className="font-affiche text-3xl font-bold">{inscription ? 'Créer un compte' : 'Bienvenue au Tcap’Club'}</h1>
+        <Manuscrit className="text-3xl">Cap ou pas cap ?</Manuscrit>
+        <p className="text-sm">Billets, carte du parc et défis de la famille, au même endroit.</p>
       </div>
 
       <div className="flex flex-col gap-2">
@@ -39,7 +40,7 @@ export default function Connexion({ inscription = false }: { inscription?: boole
         ))}
       </div>
 
-      <div className="flex items-center gap-3 text-sm text-texte-doux">
+      <div className="flex items-center gap-3 text-sm">
         <span className="h-px flex-1 bg-ligne" />
         ou
         <span className="h-px flex-1 bg-ligne" />
@@ -60,11 +61,11 @@ export default function Connexion({ inscription = false }: { inscription?: boole
 
       <p className="text-center text-sm">
         {inscription ? 'Déjà un compte ? ' : 'Pas encore de compte ? '}
-        <Link to={inscription ? '/connexion' : '/inscription'} className="font-semibold text-primaire underline underline-offset-2">
+        <Link to={inscription ? '/connexion' : '/inscription'} className="font-bold text-primaire-fonce underline underline-offset-2">
           {inscription ? 'Se connecter' : 'Créer un compte'}
         </Link>
       </p>
-      <p className="text-center text-xs text-texte-doux">Maquette : la connexion est simulée, rien n’est envoyé.</p>
+      <p className="text-center text-xs">Maquette : la connexion est simulée, rien n’est envoyé.</p>
     </main>
   )
 }

@@ -98,7 +98,7 @@ export default function PlanParc({ lieux, selection, onSelection, position, dest
               className={`anneau ${STYLES_POINT[l.categorie]} stroke-surface`}
               strokeWidth={actif ? 1 : 0.6}
             />
-            <Icone x={l.plan.x - 1.9} y={l.plan.y - 1.9} width={3.8} height={3.8} className="text-surface" aria-hidden />
+            <Icone x={l.plan.x - 1.9} y={l.plan.y - 1.9} width={3.8} height={3.8} className="text-blanc" aria-hidden />
           </g>
         )
       })}

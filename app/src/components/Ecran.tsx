@@ -24,7 +24,7 @@ export default function Ecran({ titre, retour, pied, children }: Props) {
       <main ref={zone} className="flex-1 overflow-y-auto overflow-x-hidden">
         <div className="flex flex-col gap-5 p-4">{children}</div>
       </main>
-      {pied && <div className="shrink-0 border-t border-ligne bg-surface p-3">{pied}</div>}
+      {pied && <div className="shrink-0 border-t border-ligne bg-blanc p-3">{pied}</div>}
     </>
   )
 }

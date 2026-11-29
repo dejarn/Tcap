@@ -44,7 +44,7 @@ export default function Oser() {
     <Ecran titre="J’ai osé !" retour>
       <div className="flex items-center gap-3">
         <Mascotte pose={famille ? 'communaute' : 'encouragement'} taille="m" />
-        <p className="font-titre text-lg font-black">{attraction.nom}</p>
+        <p className="font-titre text-lg font-semibold">{attraction.nom}</p>
       </div>
 
       {!famille && (

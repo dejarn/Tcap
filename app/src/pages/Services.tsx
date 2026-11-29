@@ -55,7 +55,7 @@ function Chat({ ouvert, onFermer }: { ouvert: boolean; onFermer: () => void }) {
     <Modale titre="Assistance" ouverte={ouvert} onFermer={onFermer}>
       <div className="flex flex-col gap-2" aria-live="polite">
         {messages.map((m, i) => (
-          <p key={i} className={`max-w-xs rounded-carte p-3 text-sm ${m.de === 'moi' ? 'self-end bg-primaire text-surface' : 'self-start bg-secondaire-clair'}`}>
+          <p key={i} className={`max-w-xs rounded-carte p-3 text-sm ${m.de === 'moi' ? 'self-end bg-primaire text-blanc' : 'self-start bg-secondaire-clair'}`}>
             {m.texte}
           </p>
         ))}
@@ -70,7 +70,7 @@ function Chat({ ouvert, onFermer }: { ouvert: boolean; onFermer: () => void }) {
         <div className="flex-1">
           <Champ libelle="Votre message" valeur={saisie} onChange={setSaisie} />
         </div>
-        <button type="submit" aria-label="Envoyer" className="flex h-12 w-12 items-center justify-center rounded-bouton bg-primaire text-surface">
+        <button type="submit" aria-label="Envoyer" className="flex h-12 w-12 items-center justify-center rounded-bouton bg-primaire text-blanc">
           <Send size={20} aria-hidden />
         </button>
       </form>

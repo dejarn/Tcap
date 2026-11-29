@@ -6,10 +6,9 @@ import { horaires, presentation } from '@commun/donnees/infos'
 import { LIBELLES_NIVEAU, NIVEAUX, zones } from '@commun/donnees/zones'
 import type { Avis, Niveau, ZoneId } from '@commun/types'
 import Ecran from '../components/Ecran'
-import Mascotte from '../components/Mascotte'
 import { CarteAttraction, VisuelAttraction } from '../components/metier'
 import { ICONES_ZONE, NiveauBadge, STYLES_ZONE, ZoneBadge } from '../components/Niveau'
-import { Bouton, Carte, Champ, LigneLien, Modale, Puces, Section } from '../components/ui'
+import { Bouton, Carte, Champ, Couverture, LigneLien, Modale, Puces, Section } from '../components/ui'
 import { coupeFileRestants } from '../store/calculs'
 import { useStore, useToasts } from '../store/Store'
 import { useAlerteTour, useTempsAttente } from '../store/simulations'
@@ -17,10 +16,8 @@ import { useAlerteTour, useTempsAttente } from '../store/simulations'
 export function Parc() {
   return (
     <Ecran titre="Le parc" retour>
-      <div className="flex items-center gap-3 rounded-carte bg-secondaire p-4 shadow-carte">
-        <Mascotte pose="accueil" taille="m" />
-        <p className="text-sm">{presentation.texte}</p>
-      </div>
+      <Couverture surtitre="Le parc" titre={presentation.titre} pose="accueil" />
+      <p className="text-sm leading-relaxed">{presentation.texte}</p>
       <Carte className="flex items-center gap-3">
         <Clock size={22} aria-hidden />
         <div>

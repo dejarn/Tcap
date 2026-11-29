@@ -1,11 +1,11 @@
 import { Link } from 'react-router-dom'
-import { Clock, Sparkles, Zap } from 'lucide-react'
+import { Clock, Sparkles } from 'lucide-react'
 import { badgeParId } from '@commun/donnees/badges'
 import { REMISE_PASS } from '@commun/donnees/tarifs'
 import type { Attraction } from '@commun/types'
 import Mascotte from './Mascotte'
 import { NiveauBadge, ZoneBadge } from './Niveau'
-import { Autocollant, Bouton } from './ui'
+import { Autocollant, Bouton, Carte, Manuscrit, Surtitre } from './ui'
 
 /** Visuel d'attraction : la pose de Paulo sur un fond de zone (en attendant les photos). */
 const FONDS_ZONE = {
@@ -28,7 +28,7 @@ export function CarteAttraction({ attraction, attente }: { attraction: Attractio
         <Mascotte pose={attraction.pose} taille="s" />
       </div>
       <div className="flex min-w-0 flex-1 flex-col gap-1">
-        <span className="font-semibold">{attraction.nom}</span>
+        <span className="font-titre font-semibold">{attraction.nom}</span>
         <span className="line-clamp-2 text-sm text-texte-doux">{attraction.accroche}</span>
         <div className="flex flex-wrap items-center gap-1">
           <ZoneBadge zone={attraction.zone} />
@@ -47,16 +47,12 @@ export function CarteAttraction({ attraction, attente }: { attraction: Attractio
 
 export function EncartPass({ texte }: { texte?: string }) {
   return (
-    <div className="flex items-center gap-3 rounded-carte bg-secondaire p-4 shadow-carte">
-      <Zap size={28} aria-hidden className="shrink-0 text-primaire" />
-      <div className="flex flex-1 flex-col gap-1">
-        <p className="font-titre font-black tracking-tight">Paulo Pass</p>
-        <p className="text-sm">{texte ?? `-${REMISE_PASS} % sur les billets, coupe-file et ateliers en priorité.`}</p>
-      </div>
-      <Link to="/pass" className="flex min-h-11 items-center rounded-bouton bg-primaire px-4 text-sm font-extrabold text-surface">
-        Voir
-      </Link>
-    </div>
+    <Carte ton="vive" etiquette="toute l’année" titre="Paulo Pass" pose="idee">
+      <p className="text-sm leading-relaxed">{texte ?? `-${REMISE_PASS} % sur les billets, coupe-file et ateliers en priorité.`}</p>
+      <Bouton vers="/pass" pleineLargeur={false}>
+        Découvrir le Pass
+      </Bouton>
+    </Carte>
   )
 }
 
@@ -64,20 +60,23 @@ export function EncartPass({ texte }: { texte?: string }) {
 export function BadgeGagne({ badgeIds, prenom, onFermer }: { badgeIds: string[]; prenom: string; onFermer: () => void }) {
   const liste = badgeIds.map(badgeParId)
   return (
-    <div role="dialog" aria-modal="true" aria-label="Badge gagné" className="absolute inset-0 z-30 flex flex-col items-center justify-center gap-4 bg-secondaire p-6 text-center">
+    <div role="dialog" aria-modal="true" aria-label="Badge gagné" className="absolute inset-0 z-30 flex flex-col items-center justify-center gap-4 overflow-y-auto bg-gradient-to-br from-degrade-debut via-degrade-milieu to-degrade-fin p-6 text-center">
       <div className="relative">
         <Mascotte pose="reussite" taille="l" />
-        <Autocollant className="absolute -right-10 -top-2">Tu as osé !</Autocollant>
+        <Autocollant taille="s" className="absolute -right-10 -top-2">Cap !</Autocollant>
       </div>
-      <p className="flex items-center gap-2 text-sm font-black uppercase tracking-widest text-primaire">
-        <Sparkles size={18} aria-hidden />
-        Bravo {prenom}, tu as osé !
-      </p>
+      <Surtitre fonce>
+        <span className="flex items-center gap-2">
+          <Sparkles size={18} aria-hidden />
+          Bravo {prenom}
+        </span>
+      </Surtitre>
+      <Manuscrit className="text-5xl">Tu as osé !</Manuscrit>
       {liste.length > 0 ? (
-        <div className="flex flex-col gap-2">
+        <div className="flex w-full flex-col gap-2">
           {liste.map((b) => (
             <div key={b.id} className="rounded-carte bg-surface p-4 shadow-carte">
-              <p className="font-titre text-2xl font-black tracking-tight">{b.nom}</p>
+              <p className="font-affiche text-2xl font-bold">{b.nom}</p>
               <p className="text-sm text-texte-doux">{b.condition}</p>
             </div>
           ))}

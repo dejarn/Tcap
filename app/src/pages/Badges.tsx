@@ -4,7 +4,7 @@ import { badges } from '@commun/donnees/badges'
 import Ecran from '../components/Ecran'
 import Mascotte from '../components/Mascotte'
 import { NiveauBadge } from '../components/Niveau'
-import { Bouton, Carte, Puces, Section } from '../components/ui'
+import { Bouton, Carte, Couverture, Puces, Section } from '../components/ui'
 import { membreParId, useStore } from '../store/Store'
 
 /** Collection de badges d'un membre : pas de total comparé entre enfants (CLAUDE.md). */
@@ -48,17 +48,13 @@ export function FinVisite() {
   const enfants = etat.famille.filter((m) => m.role === 'enfant')
   return (
     <Ecran titre="Fin de visite" retour>
-      <div className="flex flex-col items-center gap-2 text-center">
-        <Mascotte pose="bienveillance" taille="l" />
-        <p className="font-titre text-xl font-black">Quelle journée !</p>
-        <p className="text-sm text-texte-doux">Paulo est fier de chacun de vos petits pas.</p>
-      </div>
+      <Couverture surtitre="Fin de visite" titre="Quelle journée !" texte="Paulo est fier de chacun de vos petits pas." pose="bienveillance" signature="Tu as osé !" />
       {enfants.map((m) => {
         const defis = etat.defis.filter((d) => d.membreId === m.id)
         const nbBadges = etat.badgesGagnes.filter((b) => b.membreId === m.id).length
         return (
           <Section key={m.id} titre={m.prenom}>
-            <Carte className="flex flex-col gap-2">
+            <Carte etiquette={defis.length > 0 ? 'bravo !' : 'premier pas'} className="gap-2">
               {defis.length === 0 ? (
                 <p className="text-sm text-texte-doux">Aujourd’hui, {m.prenom} a découvert le parc. Regarder, c’est déjà un premier pas.</p>
               ) : (
@@ -74,9 +70,8 @@ export function FinVisite() {
           </Section>
         )
       })}
-      <Carte className="text-sm">
-        <p className="font-semibold">Le mot de Paulo</p>
-        <p>« Oser, ce n’est pas ne pas avoir peur. C’est faire un petit pas quand même. À très vite ! »</p>
+      <Carte ton="vive" titre="Le mot de Paulo" pose="communaute">
+        <p className="text-sm leading-relaxed">« Oser, ce n’est pas ne pas avoir peur. C’est faire un petit pas quand même. À très vite ! »</p>
       </Carte>
       <Bouton vers={etat.abonnement ? '/billets/acheter' : '/pass'}>{etat.abonnement ? 'Prévoir la prochaine visite' : 'Revenir avec le Paulo Pass'}</Bouton>
       <Bouton vers="/badges" variante="secondaire">

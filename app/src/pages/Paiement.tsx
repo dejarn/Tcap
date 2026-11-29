@@ -5,7 +5,7 @@ import { REMISE_PASS } from '@commun/donnees/tarifs'
 import Ecran from '../components/Ecran'
 import Mascotte from '../components/Mascotte'
 import { EncartPass } from '../components/metier'
-import { Autocollant, Bouton, Carte, Champ, Compteur, Section } from '../components/ui'
+import { Autocollant, Bouton, Carte, Champ, Compteur, Manuscrit, Section } from '../components/ui'
 import { calculerPanier, trouverCode } from '../store/calculs'
 import { useNotifier, useStore, useToasts } from '../store/Store'
 import { nouvelId } from '../store/reducer'
@@ -205,13 +205,14 @@ export function Confirmation() {
   }, [billets, notifier])
   return (
     <Ecran titre="Merci !">
-      <div className="flex flex-col items-center gap-3 pt-6 text-center">
+      <div className="-mx-4 -mt-5 flex flex-col items-center gap-3 bg-gradient-to-b from-degrade-debut via-degrade-milieu to-degrade-fin px-4 pb-6 pt-8 text-center">
         <div className="relative">
           <Mascotte pose="reussite" taille="l" />
-          <Autocollant className="absolute -right-12 top-0">{billets ? 'À très vite !' : 'C’est noté !'}</Autocollant>
+          <Autocollant taille="s" className="absolute -right-12 top-0">{billets ? 'À très vite !' : 'C’est noté !'}</Autocollant>
         </div>
-        <h2 className="font-titre text-2xl font-black">{billets ? 'C’est réservé !' : 'Commande confirmée'}</h2>
-        <p className="text-texte-doux">
+        <h2 className="font-affiche text-3xl font-bold">{billets ? 'C’est réservé !' : 'Commande confirmée'}</h2>
+        {billets && <Manuscrit className="text-3xl">Cap ou pas cap ?</Manuscrit>}
+        <p>
           {billets
             ? 'Vos billets sont dans l’app. Paulo a hâte de vous voir oser !'
             : 'Votre commande est payée. Vous recevrez une notification quand elle sera prête.'}

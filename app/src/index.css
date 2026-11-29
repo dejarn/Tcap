@@ -6,11 +6,11 @@ body {
   @apply bg-fond font-texte text-texte antialiased;
 }
 
-/* Titres de la DA : très gras et serrés */
+/* Titres de contenu (diapo 4) : sans-serif semi-grasse, comme le site. La couverture prend `font-affiche`. */
 h1,
 h2,
 h3 {
-  @apply tracking-tight;
+  @apply font-titre font-semibold tracking-tight;
 }
 
 :focus-visible {

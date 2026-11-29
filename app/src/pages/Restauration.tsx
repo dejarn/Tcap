@@ -147,13 +147,9 @@ export function Boutique() {
   const [categorie, setCategorie] = useState('Tout')
   return (
     <Ecran titre="Boutique" retour pied={<PiedPanier />}>
-      <div className="flex items-center gap-3 rounded-carte bg-secondaire p-4 shadow-carte">
-        <Mascotte pose="accueil" taille="s" />
-        <p className="text-sm">
-          Commandez en ligne et récupérez vos souvenirs à la sortie, à la Boutique de Paulo.
-          {etat.abonnement && ` Paulo Pass : -${REMISE_PASS_BOUTIQUE} %.`}
-        </p>
-      </div>
+      <Carte ton="vive" titre="La Boutique de Paulo" pose="accueil" etiquette={etat.abonnement ? `Pass : -${REMISE_PASS_BOUTIQUE} %` : undefined}>
+        <p className="text-sm">Commandez en ligne et récupérez vos souvenirs à la sortie.</p>
+      </Carte>
       <Puces libelle="Catégorie" valeur={categorie} onChange={setCategorie} options={categories.map((c) => ({ id: c, libelle: c }))} />
       <ul className="grid grid-cols-2 gap-3">
         {produits

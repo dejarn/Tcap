@@ -88,7 +88,7 @@ export function Programme() {
         {liste.map(({ spectacle: s, heure, cle }) => (
           <li key={cle}>
             <Carte className="flex gap-3 p-3">
-              <span className="w-12 shrink-0 font-titre text-lg font-black">{heure}</span>
+              <span className="w-12 shrink-0 font-titre text-lg font-semibold text-primaire">{heure}</span>
               <div className="flex flex-1 flex-col gap-1">
                 <span className="font-semibold">{s.nom}</span>
                 <span className="text-sm text-texte-doux">{s.description}</span>
@@ -171,7 +171,7 @@ export function Planning() {
               const a = attractions.find((x) => x.id === id)!
               return (
                 <Link key={id} to={`/attractions/${id}`} className="flex min-h-11 items-center gap-3">
-                  <span className="flex h-7 w-7 items-center justify-center rounded-pastille bg-primaire text-sm font-bold text-surface">{i + 1}</span>
+                  <span className="flex h-7 w-7 items-center justify-center rounded-pastille bg-primaire text-sm font-bold text-blanc">{i + 1}</span>
                   <span className="flex-1">{a.nom}</span>
                   <span className="text-sm text-texte-doux">{attentes[id]} min</span>
                 </Link>
