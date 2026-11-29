@@ -3,7 +3,7 @@
 > Contenu aligné sur le pitch deck actuel (docs/pitch.md, décisions du §10).
 
 ## 1. En une phrase
-**Tcap’Club est le parc ludo-éducatif pour apprendre à oser, s’affirmer et croire en soi : 4 zones, 11 ateliers à vivre à son cran, 4 badges qui se gagnent en essayant, avec Capy le capybara.** Les enfants repartent avec des souvenirs, des badges de courage et l'envie d'oser à nouveau.
+**Tcap’Club est le parc ludo-éducatif pour apprendre à oser, s’affirmer et croire en soi : 4 zones, 10 ateliers à vivre à son cran, 4 badges qui se gagnent en essayant, avec Capy le capybara.** Les enfants repartent avec des souvenirs, des badges de courage et l'envie d'oser à nouveau.
 
 ## 2. Pourquoi
 - Beaucoup d'enfants manquent de confiance en eux : ils n'osent pas lever la main, essayer une activité ou dire non (« Sans confiance, on n’ose pas »).
@@ -20,7 +20,7 @@
 | Oser s’exprimer | Grande Voix | La Scène du Capybara, Le Studio Radio |
 | Oser agir | Pas Cap ? Si ! | Le Mur des Audacieux, Le Parcours dans le noir, Le Défi de la Tyrolienne |
 | Oser s’aimer | Bien dans mes Pattes | L’Atelier Super-Pouvoirs, Le Miroir Magique, Le Bocal des Fiertés |
-| Oser rejoindre | Équipage | L’Escape game coopératif (en équipe), Construire ensemble (en équipe), Apprendre à dire non |
+| Oser rejoindre | Équipage | L’Escape game coopératif (en équipe), Construire ensemble (en équipe) |
 
 Les défis de chaque atelier, cran par cran, sont dans `commun/donnees/attractions.ts`.
 

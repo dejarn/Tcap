@@ -11,7 +11,6 @@ import {
   Map,
   Mic,
   Mountain,
-  Phone,
   PartyPopper,
   Rocket,
   School,
@@ -122,7 +121,7 @@ function Hero() {
           </h1>
           <Manuscrit className="text-4xl md:text-5xl">Cap ou pas cap ?</Manuscrit>
           <p className="max-w-lg text-lg leading-relaxed md:text-xl">
-            Le parc ludo-éducatif pour apprendre à oser, s’affirmer et croire en soi. Quatre zones, onze ateliers : chacun choisit son cran, et chaque petit pas compte.
+            Le parc ludo-éducatif pour apprendre à oser, s’affirmer et croire en soi. Quatre zones, dix ateliers : chacun choisit son cran, et chaque petit pas compte.
           </p>
           <div className="flex flex-wrap gap-3">
             <Bouton href={RESERVER}>
@@ -174,7 +173,7 @@ function Zones() {
   return (
     <Section
       id="zones"
-      surtitre="4 zones · 11 ateliers · 4 badges"
+      surtitre="4 zones · 10 ateliers · 4 badges"
       titre="Quatre façons d’oser. Un badge pour chacune."
       intro="Le parc est organisé en quatre zones : s’exprimer, agir, s’aimer et rejoindre. Chacune a ses ateliers, pensés pour les enfants de 6 à 10 ans, et son badge à gagner en essayant."
       fond="blanc"
@@ -340,7 +339,7 @@ function Tarifs() {
         <Carte numero={1} etiquette="pour les familles" titre="Entrée famille" ton="vive" pose="accueil">
           <p className="font-titre text-5xl font-semibold tracking-tight">{euros(BILLET_ENFANT.prix)}</p>
           <p className="text-sm font-bold">par enfant de 6 à 10 ans · {euros(BILLET_PARENT.prix)} par parent</p>
-          <p className="leading-relaxed">Toute la journée : les 4 zones et les 11 ateliers, à son cran.</p>
+          <p className="leading-relaxed">Toute la journée : les 4 zones et les 10 ateliers, à son cran.</p>
           <div>
             <Bouton href={RESERVER}>
               Réserver <ArrowRight size={18} aria-hidden />
@@ -385,14 +384,6 @@ function Mission() {
             Notre équipe vient de Paulo, un outil d’accompagnement face au harcèlement scolaire. Un élève ciblé perd souvent confiance en lui. Avec le Tcap’Club, nous prenons le sujet en amont et par le loisir : renforcer la confiance des enfants de 6 à 10 ans, sans jamais les étiqueter.
           </p>
           <p className="text-base">Tcap’Club est un parc de loisirs, pas un lieu de soin.</p>
-          <Carte className="mt-2">
-            <p className="flex items-center gap-2 font-titre text-2xl font-semibold">
-              <Phone size={24} aria-hidden /> Besoin d’aide ? Appelez le 3018
-            </p>
-            <p className="text-base">
-              Le 3018 est le numéro national, gratuit et anonyme, contre le harcèlement et les violences numériques. Il est joignable 7 jours sur 7, et aussi sur l’application 3018.
-            </p>
-          </Carte>
         </div>
         <Mascotte pose="bienveillance" taille="l" className="hidden md:block" />
       </div>

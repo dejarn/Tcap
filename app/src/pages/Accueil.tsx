@@ -150,7 +150,7 @@ export default function Accueil() {
           <Couverture
             surtitre={`Bonjour ${etat.utilisateur.prenom}`}
             titre="Chacun ose à sa façon."
-            texte="Quatre zones, onze ateliers à vivre à son cran, et Capy pour encourager chaque petit pas."
+            texte="Quatre zones, dix ateliers à vivre à son cran, et Capy pour encourager chaque petit pas."
             pose="accueil"
           />
 

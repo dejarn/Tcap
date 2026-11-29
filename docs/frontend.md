@@ -14,7 +14,7 @@ Le périmètre fonctionnel de l'app vient du Google Doc « Fonctionnalités Paul
 | Fichier | Contenu |
 |---|---|
 | `zones.ts` | les 4 zones (s’exprimer, agir, s’aimer, rejoindre) : nom, badge, description, rectangle sur le plan ; `MESSAGE_CRANS` |
-| `attractions.ts` | les 11 ateliers du deck (docs/vision.md §3) : zone, description, défis par cran ou moment d’équipe, restrictions au-delà de la cible 6-10 ans (âge, taille), sensations, position sur le plan, attente de base, avis |
+| `attractions.ts` | les 10 ateliers du deck (docs/vision.md §3) : zone, description, défis par cran ou moment d’équipe, restrictions au-delà de la cible 6-10 ans (âge, taille), sensations, position sur le plan, attente de base, avis |
 | `lieux.ts` | restaurants, boutiques, toilettes, secours, infirmerie, parking, accueil : catégorie et position |
 | `spectacles.ts` | spectacles, animations et ateliers du jour (heures relatives à l'ouverture) |
 | `restaurants.ts` | restaurants : menu, prix, allergènes, réservation de table, vente à emporter |
@@ -40,12 +40,12 @@ Une **landing page** unique (`/`), desktop d'abord et responsive (bascule à 900
 |---|---|---|
 | `#haut` | Couverture (dégradé, diapo 1) | Titre serif « Agir ensemble, en confiance. », « Cap ou pas cap ? » manuscrit, promesse « apprendre à oser, s’affirmer et croire en soi », grand Capy, CTA « Réserver une journée » et « Découvrir le concept » |
 | `#concept` | Le concept | L'échelle de confiance (+, ++, +++) en trois cartes de la diapo 4 (« 01 » à « 03 », titre manuscrit, Capy), « essayer à sa façon compte aussi », pilules « pas de classement » |
-| `#zones` | Les zones | « 4 zones · 11 ateliers · 4 badges » : une carte de la diapo 4 par zone (étiquette = badge), ses ateliers, depuis `zones.ts`, `badges.ts` et `attractions.ts` |
+| `#zones` | Les zones | « 4 zones · 10 ateliers · 4 badges » : une carte de la diapo 4 par zone (étiquette = badge), ses ateliers, depuis `zones.ts`, `badges.ts` et `attractions.ts` |
 | `#defis` | Comment ça marche (cartes de la diapo 4) | Choisir son cran → oser → scanner → badge ; les parents encouragent |
 | `#app` | L'app compagnon (dégradé) | Fonctions de l'app, aperçu de téléphone, lien vers l'app |
 | — | Programme | Spectacles et ateliers du jour (`spectacles.ts`) |
 | `#tarifs` | Tarifs | Trois cartes (« Nos trois entrées » du deck) : entrée famille (15 € par enfant, 7 € par parent), anniversaire (dès 28 €, `/reserver?offre=anniversaire`), classes et centres de loisirs (dès 10 €, `/reserver?offre=classe`) |
-| `#mission` | Notre mission (dégradé ciel) | Pourquoi la confiance en soi, origine du projet (harcèlement scolaire en toile de fond, vocabulaire du CLAUDE.md), encart 3018 |
+| `#mission` | Notre mission (dégradé ciel) | Pourquoi la confiance en soi, origine du projet (harcèlement scolaire en toile de fond, vocabulaire du CLAUDE.md), sans numéro d’aide |
 | `#infos` | Bon à savoir | Horaires, accès, accessibilité, FAQ (`infos.ts`) |
 | — | Prêts à oser ? (dégradé ciel) | CTA « Réserver » et formulaire e-mail de démonstration (rien n'est envoyé) |
 

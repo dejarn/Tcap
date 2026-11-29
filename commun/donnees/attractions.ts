@@ -1,6 +1,6 @@
 import type { Attraction } from '../types'
 
-// Les 11 ateliers du pitch deck (docs/pitch.md §3), répartis dans les 4 zones.
+// Les 10 ateliers du pitch deck (docs/pitch.md §3), répartis dans les 4 zones.
 // Pensés pour les 6-10 ans : chaque atelier se vit à trois crans (ou en équipe) ; « j'ai essayé » compte toujours.
 // Seules les restrictions plus strictes que la cible (âge, taille) sont indiquées.
 // Positions dans le repère PLAN (zones.ts).
@@ -204,26 +204,6 @@ export const attractions: Attraction[] = [
     attenteBase: 15,
     pose: 'prise',
     avis: [{ auteur: 'Paul', note: 5, texte: 'Mes deux enfants ont bâti la cabane avec des copains rencontrés sur place.', ilYaJours: 8 }],
-  },
-  {
-    id: 'non',
-    nom: 'Apprendre à dire non',
-    zone: 'rejoindre',
-    accroche: 'Poser une limite, défendre un copain.',
-    description:
-      'Des petites saynètes jouées avec un comédien : on s’entraîne à dire non gentiment mais fermement, et à soutenir un copain. On rit beaucoup.',
-    defis: {
-      plus: 'Dire « non merci » à une proposition',
-      plusplus: 'Poser une limite avec ses mots',
-      plusplusplus: 'Prendre la défense d’un copain dans une saynète',
-    },
-    sensations: 'plusplus',
-    restrictions: {},
-    duree: '15 min',
-    plan: { x: 68, y: 112 },
-    attenteBase: 10,
-    pose: 'protection',
-    avis: [{ auteur: 'Amina', note: 5, texte: 'Le comédien est génial, ils ont adoré jouer les scènes.', ilYaJours: 4 }],
   },
 ]
 

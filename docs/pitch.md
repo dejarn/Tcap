@@ -23,7 +23,7 @@
 > Vocabulaire : le deck dit « enfants victimes de harcèlement ». Sur le site, ce chiffre ne peut apparaître que dans « Notre mission », reformulé avec le vocabulaire de l'Éducation nationale (« élèves ciblés »), jamais dans l'app (CLAUDE.md). La source des deux chiffres n'est pas citée dans le deck : à préciser avant de les afficher.
 
 ## 3. Le parc de la confiance en soi (diapo 4)
-**4 univers · 11 ateliers · 4 badges à gagner.** Un badge par univers, gagné en essayant.
+**4 univers · 10 ateliers · 4 badges à gagner.** (le deck annonce encore « 11 ateliers » mais n’en liste que 10) Un badge par univers, gagné en essayant.
 
 | Univers (verbe) | Badge | Atelier | Description |
 |---|---|---|---|
@@ -37,7 +37,6 @@
 | | | Le Bocal des Fiertés | Mes réussites, à rapporter à la maison |
 | **Oser rejoindre !** | Équipage | Escape game coopératif | On ne sort que si chacun participe |
 | | | Construire ensemble | Une cabane géante, un rôle pour chacun |
-| | | Apprendre à dire non | Poser une limite, défendre un copain |
 
 ### Variante « Et toi, t’es cap ? » (diapo placée après la clôture)
 Une diapo isolée présente **6 badges**, un atelier phare chacun. Elle ajoute deux badges et renomme ou reformule certains ateliers :
@@ -117,7 +116,7 @@ Ce que le deck a changé par rapport à la première maquette (écarts résolus 
 |---|---|---|---|
 | Nature du parc | Parc d'attraction familial, à la journée | Parc **ludo-éducatif couvert** de 1 900 m², sessions de 2 h | vision.md §1/§3, `infos.ts` (présentation, horaires, parking 800 places) |
 | Organisation | 2 zones par âge (primaire, collège) | **4 univers** par compétence (s’exprimer, agir, s’aimer, rejoindre) | `zones.ts`, types `ZoneId`, plan de l'app, section `#zones` du site, règle « Zones » du CLAUDE.md |
-| Attractions | 6 attractions (Pont qui tangue, Tunnel des bruits, Rivière à radeaux, Grande Scène, Mur des grimpeurs, Tyrolienne de Paulo) | **11 ateliers** (§3) ; proches : Scène du Capybara ≈ Grande Scène, Mur des Audacieux ≈ Mur des grimpeurs, Défi de la Tyrolienne ≈ Tyrolienne de Paulo, Parcours dans le noir ≈ Tunnel des bruits | `attractions.ts`, `lieux.ts` (positions), `spectacles.ts`, `famille.ts` (historique) |
+| Attractions | 6 attractions (Pont qui tangue, Tunnel des bruits, Rivière à radeaux, Grande Scène, Mur des grimpeurs, Tyrolienne de Paulo) | **10 ateliers** (§3) ; proches : Scène du Capybara ≈ Grande Scène, Mur des Audacieux ≈ Mur des grimpeurs, Défi de la Tyrolienne ≈ Tyrolienne de Paulo, Parcours dans le noir ≈ Tunnel des bruits | `attractions.ts`, `lieux.ts` (positions), `spectacles.ts`, `famille.ts` (historique) |
 | Badges | 1 par attraction + « J’ai monté d’un cran » + famille | **1 par univers** (4, ou 6 avec la variante), gagné en essayant | `badges.ts`, `RELEVER_DEFI` du store |
 | Échelle + / ++ / +++ | Au cœur du concept | Pas mentionnée ; seul « l’enfant choisit son niveau » (Mur) | À garder ou non : §10 |
 | Billets | Adulte 32 €, enfant 26 €, groupe 22 €, VIP 49 € | Entrée **16 € les 2 h**, **12 € après l’école** | `tarifs.ts`, `/reserver` (date → créneau ?) |
@@ -140,5 +139,6 @@ Ce que le deck a changé par rapport à la première maquette (écarts résolus 
 | 6 | Billetterie | **Entrée à la journée, tarif unique 16 €** pour tout le monde. Le prix des parents et accompagnateurs sera décidé plus tard. Billets groupe, VIP et « après l’école » retirés. |
 | 7 | Réservations spéciales | **Anniversaires** réservables et payés (fictivement) en ligne sur `/reserver?offre=anniversaire` (Capy 28 €, Grand Cap 35 € par enfant, 6 à 15 enfants). **Classes et centres de loisirs** sur demande de devis simulée (`/reserver?offre=classe` : 10, 25 ou 45 € par élève). |
 | 8 | Cible et entrées | **6-10 ans**, parents hors cible : ils accompagnent et encouragent, sans défis ni badges. **Entrée famille 15 € par enfant, 7 € par parent** (remplace le tarif unique 16 € de la décision 6). Groupes dès 10 €, anniversaires dès 28 € inchangés. |
+| 9 | Ateliers et mission | Atelier « Apprendre à dire non » **retiré** (absent du deck) : 10 ateliers. **Encart 3018 retiré** de la section « Notre mission ». |
 
 Restent ouverts : la source des chiffres 500 000 et « 8 sur 10 », le terme « ateliers » ou « attractions » dans l'interface (l'app dit encore « attractions »).

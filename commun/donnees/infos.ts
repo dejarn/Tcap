@@ -8,7 +8,7 @@ export const horaires = {
 export const presentation = {
   titre: 'Tcap’Club',
   texte:
-    'Le parc ludo-éducatif pour apprendre à oser, s’affirmer et croire en soi. Quatre zones (s’exprimer, agir, s’aimer, rejoindre), onze ateliers à vivre à son cran, quatre badges à gagner en essayant, et Capy le capybara pour encourager chaque petit pas.',
+    'Le parc ludo-éducatif pour apprendre à oser, s’affirmer et croire en soi. Quatre zones (s’exprimer, agir, s’aimer, rejoindre), dix ateliers à vivre à son cran, quatre badges à gagner en essayant, et Capy le capybara pour encourager chaque petit pas.',
   adresse: 'Orvault Forum, 44700 Orvault (local pilote, adresse à confirmer)',
 }
 

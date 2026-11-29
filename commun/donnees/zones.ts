@@ -31,7 +31,7 @@ export const zones: Zone[] = [
     id: 'rejoindre',
     nom: 'Oser rejoindre',
     badge: 'Équipage',
-    description: 'Jouer en équipe, construire ensemble et apprendre à dire non.',
+    description: 'Jouer en équipe et construire ensemble.',
     rect: { x: 52, y: 74, l: 44, h: 48 },
   },
 ]
