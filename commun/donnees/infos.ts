@@ -9,13 +9,13 @@ export const presentation = {
   titre: 'Tcap’Club',
   texte:
     'Un parc où chaque attraction est un défi à oser, à son niveau. Deux zones par âge, primaire et collège, une échelle de confiance de + à +++, et Paulo le capybara pour encourager chaque petit pas.',
-  adresse: '1 allée du Capybara, 69000 Lyon (adresse fictive)',
+  adresse: '1 allée du Capybara, 44700 Orvault (adresse fictive)',
 }
 
 export const acces = [
-  { mode: 'Voiture', texte: 'Sortie 12 de l’A42, parking de 800 places sur place.' },
-  { mode: 'Train', texte: 'Gare de Lyon Part-Dieu, puis navette gratuite toutes les 20 min.' },
-  { mode: 'Bus', texte: 'Ligne 47, arrêt « Tcap’Club ».' },
+  { mode: 'Voiture', texte: 'Périphérique nantais, sortie Orvault, parking de 800 places sur place.' },
+  { mode: 'Train', texte: 'Gare de Nantes, puis navette gratuite toutes les 20 min.' },
+  { mode: 'Tram et bus', texte: 'Tram ligne 3 jusqu’à Orvault, puis bus jusqu’à l’arrêt « Tcap’Club ».' },
   { mode: 'Vélo', texte: 'Piste cyclable depuis le centre-ville, abri vélos à l’entrée.' },
 ]
 

@@ -6,7 +6,7 @@ export const utilisateurDemo = {
   nom: 'Moreau',
   email: 'camille.moreau@exemple.fr',
   telephone: '06 00 00 00 00',
-  ville: 'Lyon',
+  ville: 'Nantes',
 }
 
 export const familleDemo: Membre[] = [
