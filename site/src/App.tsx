@@ -26,7 +26,7 @@ import { attractions } from '@commun/donnees/attractions'
 import { badgeDeZone } from '@commun/donnees/badges'
 import { acces, accessibilite, faq, horaires } from '@commun/donnees/infos'
 import { spectacles } from '@commun/donnees/spectacles'
-import { BILLET_ENTREE, offresSpeciales } from '@commun/donnees/tarifs'
+import { BILLET_ENFANT, BILLET_PARENT, offresSpeciales } from '@commun/donnees/tarifs'
 import { LIBELLES_NIVEAU, MESSAGE_CRANS, NIVEAUX, zones } from '@commun/donnees/zones'
 import type { Niveau, ZoneId } from '@commun/types'
 import { Bouton, Carte, ListeCarte, Logo, Manuscrit, Mascotte, Pilule, Section, Surtitre, URL_APP } from './ui'
@@ -114,7 +114,7 @@ function Hero() {
     <div id="haut" className="bg-gradient-to-br from-degrade-debut via-degrade-milieu to-degrade-fin">
       <div className="mx-auto grid max-w-6xl items-center gap-6 px-5 py-14 md:grid-cols-[1.2fr_1fr] md:px-12 md:py-24">
         <div className="flex flex-col gap-5">
-          <Surtitre fonce>Parc ludo-éducatif · 4–14 ans et leurs parents</Surtitre>
+          <Surtitre fonce>Parc ludo-éducatif · 6–10 ans</Surtitre>
           <h1 className="font-affiche text-5xl font-bold leading-tight md:text-7xl">
             Agir ensemble,
             <br />
@@ -164,7 +164,7 @@ function Concept() {
         <Pilule>Pas de classement</Pilule>
         <Pilule>Pas de score comparé</Pilule>
         <Pilule>Le badge se gagne en essayant</Pilule>
-        <Pilule>Des défis à vivre en famille</Pilule>
+        <Pilule>Des défis pour les 6–10 ans</Pilule>
       </div>
     </Section>
   )
@@ -176,7 +176,7 @@ function Zones() {
       id="zones"
       surtitre="4 zones · 11 ateliers · 4 badges"
       titre="Quatre façons d’oser. Un badge pour chacune."
-      intro="Le parc est organisé en quatre zones : s’exprimer, agir, s’aimer et rejoindre. Chacune a ses ateliers, ouverts aux enfants de 4 à 14 ans et à leurs parents, et son badge à gagner en essayant."
+      intro="Le parc est organisé en quatre zones : s’exprimer, agir, s’aimer et rejoindre. Chacune a ses ateliers, pensés pour les enfants de 6 à 10 ans, et son badge à gagner en essayant."
       fond="blanc"
     >
       <div className="grid gap-5 md:grid-cols-2">
@@ -196,7 +196,7 @@ function Zones() {
                     texte: a.accroche,
                     extra: a.momentFamille ? (
                       <span className="inline-flex items-center gap-1 rounded-pastille bg-blanc px-3 py-1 text-xs font-bold">
-                        <Users size={14} aria-hidden /> Moment en famille
+                        <Users size={14} aria-hidden /> Moment d’équipe
                       </span>
                     ) : (
                       <NiveauPastille niveau={a.sensations} />
@@ -230,9 +230,9 @@ function CommentCaMarche() {
           </li>
         ))}
       </ol>
-      <Carte ton="vive" etiquette="badge « Équipage »" titre="Les parents osent aussi !" pose="communaute" className="mt-5">
+      <Carte ton="vive" etiquette="badge « Équipage »" titre="Les parents encouragent !" pose="communaute" className="mt-5">
         <p className="max-w-2xl leading-relaxed">
-          Les moments en famille, comme l’Escape game coopératif ou Construire ensemble, se vivent ensemble. L’enfant voit que tout le monde a le trac, et que l’on s’encourage.
+          Les ateliers sont pour les enfants. Les parents les accompagnent, applaudissent et encouragent, sans mettre la pression. Dans les moments d’équipe, comme l’Escape game coopératif ou Construire ensemble, les enfants découvrent que tout le monde a le trac, et qu’on s’encourage.
         </p>
       </Carte>
     </Section>
@@ -337,9 +337,10 @@ function Tarifs() {
   return (
     <Section id="tarifs" surtitre="Une journée, un anniversaire, une sortie de classe" titre="À chacun sa façon de venir.">
       <div className="grid gap-5 md:grid-cols-3">
-        <Carte numero={1} etiquette="tarif unique" titre={`${BILLET_ENTREE.nom} à la journée`} ton="vive" pose="accueil">
-          <p className="font-titre text-5xl font-semibold tracking-tight">{euros(BILLET_ENTREE.prix)}</p>
-          <p className="leading-relaxed">Par personne, toute la journée : les 4 zones et les 11 ateliers, à son cran.</p>
+        <Carte numero={1} etiquette="pour les familles" titre="Entrée famille" ton="vive" pose="accueil">
+          <p className="font-titre text-5xl font-semibold tracking-tight">{euros(BILLET_ENFANT.prix)}</p>
+          <p className="text-sm font-bold">par enfant de 6 à 10 ans · {euros(BILLET_PARENT.prix)} par parent</p>
+          <p className="leading-relaxed">Toute la journée : les 4 zones et les 11 ateliers, à son cran.</p>
           <div>
             <Bouton href={RESERVER}>
               Réserver <ArrowRight size={18} aria-hidden />
@@ -350,12 +351,11 @@ function Tarifs() {
           const Icone = ICONES_OFFRE[o.id]
           const prix = o.formules.map((f) => f.prix)
           const min = Math.min(...prix)
-          const max = Math.max(...prix)
           return (
             <Carte key={o.id} numero={i + 2} etiquette={o.reglement === 'en-ligne' ? 'en ligne' : 'sur demande'} titre={o.nom}>
               <p className="flex items-baseline gap-2 font-titre text-3xl font-semibold tracking-tight">
                 <Icone size={24} aria-hidden className="shrink-0 self-center text-primaire" />
-                {o.id === 'anniversaire' ? `Dès ${euros(min)}` : `${euros(min)} à ${euros(max)}`}
+                {`Dès ${euros(min)}`}
               </p>
               <p className="text-sm font-bold">par {o.participant}, à partir de {o.min}</p>
               <p className="leading-relaxed">{o.accroche}</p>
@@ -368,7 +368,7 @@ function Tarifs() {
           )
         })}
       </div>
-      <p className="mt-4 text-sm text-texte-doux">Prix indicatifs (maquette). Les tarifs des parents et accompagnateurs sont en cours de réflexion.</p>
+      <p className="mt-4 text-sm text-texte-doux">Prix indicatifs (maquette).</p>
     </Section>
   )
 }
@@ -382,7 +382,7 @@ function Mission() {
             Beaucoup d’enfants n’osent pas lever la main, essayer une activité ou dire non. Nous croyons que la confiance se construit en essayant, en étant encouragé et en voyant que les autres ont le trac aussi.
           </p>
           <p>
-            Notre équipe vient de Paulo, un outil d’accompagnement face au harcèlement scolaire. Un élève ciblé perd souvent confiance en lui. Avec le Tcap’Club, nous prenons le sujet en amont et par le loisir : renforcer la confiance de tous les enfants, en famille, sans jamais les étiqueter.
+            Notre équipe vient de Paulo, un outil d’accompagnement face au harcèlement scolaire. Un élève ciblé perd souvent confiance en lui. Avec le Tcap’Club, nous prenons le sujet en amont et par le loisir : renforcer la confiance des enfants de 6 à 10 ans, sans jamais les étiqueter.
           </p>
           <p className="text-base">Tcap’Club est un parc de loisirs, pas un lieu de soin.</p>
           <Carte className="mt-2">

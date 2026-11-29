@@ -1,7 +1,8 @@
 import type { Attraction } from '../types'
 
 // Les 11 ateliers du pitch deck (docs/pitch.md §3), répartis dans les 4 zones.
-// Chaque atelier se vit à trois crans (ou en famille) ; « j'ai essayé » compte toujours.
+// Pensés pour les 6-10 ans : chaque atelier se vit à trois crans (ou en équipe) ; « j'ai essayé » compte toujours.
+// Seules les restrictions plus strictes que la cible (âge, taille) sont indiquées.
 // Positions dans le repère PLAN (zones.ts).
 export const attractions: Attraction[] = [
   // Oser s’exprimer
@@ -18,7 +19,7 @@ export const attractions: Attraction[] = [
       plusplusplus: 'Chanter ou mimer pendant 30 secondes',
     },
     sensations: 'plusplus',
-    restrictions: { ageMin: 4 },
+    restrictions: {},
     duree: '10 min',
     plan: { x: 16, y: 22 },
     attenteBase: 20,
@@ -41,7 +42,7 @@ export const attractions: Attraction[] = [
       plusplusplus: 'Animer sa propre chronique d’une minute',
     },
     sensations: 'plus',
-    restrictions: { ageMin: 6 },
+    restrictions: {},
     duree: '10 min',
     plan: { x: 34, y: 50 },
     attenteBase: 10,
@@ -61,7 +62,7 @@ export const attractions: Attraction[] = [
       plusplusplus: 'Toucher la cloche du sommet',
     },
     sensations: 'plusplus',
-    restrictions: { ageMin: 6, tailleMin: 115 },
+    restrictions: { tailleMin: 115 },
     duree: '15 min',
     plan: { x: 62, y: 20 },
     attenteBase: 25,
@@ -81,7 +82,7 @@ export const attractions: Attraction[] = [
       plusplusplus: 'Seul, guidé par le son',
     },
     sensations: 'plusplus',
-    restrictions: { ageMin: 5, accompagne: 'Moins de 7 ans accompagnés d’un adulte' },
+    restrictions: { accompagne: 'À 6 ans, on peut tenir la main d’un animateur' },
     duree: '8 min',
     plan: { x: 70, y: 54 },
     attenteBase: 15,
@@ -122,7 +123,7 @@ export const attractions: Attraction[] = [
       plusplusplus: 'Présenter sa carte à quelqu’un',
     },
     sensations: 'plus',
-    restrictions: { ageMin: 4 },
+    restrictions: {},
     duree: '20 min',
     plan: { x: 14, y: 88 },
     attenteBase: 10,
@@ -135,14 +136,14 @@ export const attractions: Attraction[] = [
     zone: 'aimer',
     accroche: 'Des compliments sur mon portrait.',
     description:
-      'On se fait tirer le portrait devant un grand miroir, et les copains ou la famille y accrochent des compliments. Rien que du positif.',
+      'On se fait tirer le portrait devant un grand miroir, et les copains y accrochent des compliments. Rien que du positif.',
     defis: {
       plus: 'Écouter les compliments reçus',
       plusplus: 'En lire un à voix haute',
       plusplusplus: 'Se faire un compliment devant le miroir',
     },
     sensations: 'plusplus',
-    restrictions: { ageMin: 4 },
+    restrictions: {},
     duree: '10 min',
     plan: { x: 36, y: 94 },
     attenteBase: 10,
@@ -162,7 +163,7 @@ export const attractions: Attraction[] = [
       plusplusplus: 'En raconter une à sa famille',
     },
     sensations: 'plus',
-    restrictions: { ageMin: 4 },
+    restrictions: {},
     duree: '15 min',
     plan: { x: 22, y: 112 },
     attenteBase: 5,
@@ -176,11 +177,11 @@ export const attractions: Attraction[] = [
     zone: 'rejoindre',
     accroche: 'On ne sort que si chacun participe.',
     description:
-      'Chaque joueur reçoit un indice que lui seul possède : pour ouvrir la porte, tout le monde doit parler et s’écouter. Parents compris !',
+      'Chaque joueur reçoit un indice que lui seul possède : pour ouvrir la porte, tout le monde doit parler et s’écouter.',
     defis: {},
-    momentFamille: 'Sortir de la salle en famille : chacun partage son indice',
+    momentFamille: 'Sortir de la salle en équipe : chacun partage son indice',
     sensations: 'plusplus',
-    restrictions: { ageMin: 6, accompagne: 'En famille ou en groupe, à partir de 3 joueurs' },
+    restrictions: { accompagne: 'En équipe d’enfants, à partir de 3 joueurs' },
     duree: '30 min',
     plan: { x: 64, y: 88 },
     attenteBase: 20,
@@ -193,16 +194,16 @@ export const attractions: Attraction[] = [
     zone: 'rejoindre',
     accroche: 'Une cabane géante, un rôle pour chacun.',
     description:
-      'Planches en mousse, cordes et grandes toiles : la famille construit une cabane géante, et chacun choisit son rôle (architecte, bâtisseur, décorateur).',
+      'Planches en mousse, cordes et grandes toiles : les enfants construisent une cabane géante, et chacun choisit son rôle (architecte, bâtisseur, décorateur).',
     defis: {},
     momentFamille: 'Bâtir la cabane ensemble, un rôle pour chacun',
     sensations: 'plus',
-    restrictions: { ageMin: 4, accompagne: 'En famille, au moins un adulte par équipe' },
+    restrictions: { accompagne: 'En équipe d’enfants, un animateur par équipe' },
     duree: '25 min',
     plan: { x: 86, y: 98 },
     attenteBase: 15,
     pose: 'prise',
-    avis: [{ auteur: 'Paul', note: 5, texte: 'Notre meilleur moment de la journée, tous les quatre.', ilYaJours: 8 }],
+    avis: [{ auteur: 'Paul', note: 5, texte: 'Mes deux enfants ont bâti la cabane avec des copains rencontrés sur place.', ilYaJours: 8 }],
   },
   {
     id: 'non',
@@ -217,7 +218,7 @@ export const attractions: Attraction[] = [
       plusplusplus: 'Prendre la défense d’un copain dans une saynète',
     },
     sensations: 'plusplus',
-    restrictions: { ageMin: 6 },
+    restrictions: {},
     duree: '15 min',
     plan: { x: 68, y: 112 },
     attenteBase: 10,

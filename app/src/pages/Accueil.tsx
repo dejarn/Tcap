@@ -9,7 +9,7 @@ import Ecran from '../components/Ecran'
 import Mascotte from '../components/Mascotte'
 import { Bouton, Carte, Couverture, Puces, Section } from '../components/ui'
 import { minutesAPied } from '../store/calculs'
-import { membreParId, useStore } from '../store/Store'
+import { enfantActif, enfantsDe, membreParId, useStore } from '../store/Store'
 import { useTempsAttente } from '../store/simulations'
 import { jourVisite, pluriel } from '../format'
 
@@ -89,10 +89,10 @@ function JourJ() {
       />
       <Section titre="Qui ose aujourd’hui ?">
         <Puces
-          libelle="Membre de la famille"
-          valeur={etat.membreActif}
+          libelle="Enfant"
+          valeur={enfantActif(etat)?.id ?? ''}
           onChange={(id) => dispatch({ type: 'CHOISIR_MEMBRE', id })}
-          options={etat.famille.map((m) => ({ id: m.id, libelle: m.prenom }))}
+          options={enfantsDe(etat).map((m) => ({ id: m.id, libelle: m.prenom }))}
         />
       </Section>
       <Section

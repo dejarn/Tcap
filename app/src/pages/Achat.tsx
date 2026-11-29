@@ -20,26 +20,31 @@ export default function Achat() {
   const naviguer = useNavigate()
   const [etape, setEtape] = useState(0)
   const [date, setDate] = useState<string | null>(null)
-  // Tarif unique : par défaut, une entrée par membre de la famille.
-  const [quantites, setQuantites] = useState<Record<TypeBilletId, number>>({ entree: etat.famille.length })
+  // Entrée famille : par défaut, une entrée enfant par enfant et une entrée parent par parent.
+  const [quantites, setQuantites] = useState<Record<TypeBilletId, number>>(() => ({
+    enfant: etat.famille.filter((m) => m.role === 'enfant').length,
+    parent: etat.famille.filter((m) => m.role === 'parent').length,
+  }))
   const [offrir, setOffrir] = useState(false)
   const [pour, setPour] = useState('')
   const [message, setMessage] = useState('')
 
   const nombre = Object.values(quantites).reduce((s, n) => s + n, 0)
 
-  /** Titulaires : d'abord les membres de la famille, puis des invités. */
+  /** Titulaires : d'abord les enfants ou les parents de la famille, selon le billet, puis des invités. */
   const articles = useMemo<Omit<ArticlePanier, 'id'>[]>(() => {
-    const membres = etat.famille.map((m) => m.prenom)
     let invite = 1
-    const nommer = (i: number) => (offrir ? `Invité ${invite++}` : membres[i] ?? `Invité ${invite++}`)
+    const nommer = (type: TypeBilletId, i: number) => {
+      const membres = etat.famille.filter((m) => m.role === type).map((m) => m.prenom)
+      return offrir ? `Invité ${invite++}` : membres[i] ?? `Invité ${invite++}`
+    }
     return typesBillet
       .filter((t) => quantites[t.id] > 0)
       .map((t) => {
-        const titulaires = Array.from({ length: quantites[t.id] }, (_, i) => nommer(i))
+        const titulaires = Array.from({ length: quantites[t.id] }, (_, i) => nommer(t.id, i))
         return {
           source: 'billets' as const,
-          libelle: `Billet ${t.nom}`,
+          libelle: t.nom,
           detail: date ? jourVisite(date) : undefined,
           prixUnitaire: t.prix,
           quantite: quantites[t.id],

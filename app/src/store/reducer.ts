@@ -50,7 +50,10 @@ export function reducer(etat: Etat, action: Action): Etat {
       return {
         ...etat,
         famille: etat.famille.filter((m) => m.id !== action.id),
-        membreActif: etat.membreActif === action.id ? etat.famille[0].id : etat.membreActif,
+        membreActif:
+          etat.membreActif === action.id
+            ? (etat.famille.find((m) => m.id !== action.id && m.role === 'enfant') ?? etat.famille[0]).id
+            : etat.membreActif,
       }
     case 'AJOUTER_MOYEN_PAIEMENT':
       return {

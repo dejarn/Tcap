@@ -64,6 +64,17 @@ Le deck l'appelle **« Capy, la mascotte de la confiance »**.
 - **Une popularité énorme chez les enfants** : phénomène sur internet et dans les jouets, il est tout de suite attachant.
 - **Établissements** : 1 peluche Capy distribuée dans chaque école.
 
+## 5 bis. Nos trois entrées (diapo « Nos trois entrées », relevée le 29/11/2026)
+Le deck vise désormais les **6-10 ans** (« Le parc de la confiance en soi (6-10 ans) ») ; les parents ne sont pas la cible.
+
+| Entrée | Pour qui | Prix |
+|---|---|---|
+| Entrée famille | Les familles | **15 € par enfant**, **7 € par parent** |
+| Entrée groupe | Écoles et centres de loisirs | **Dès 10 € par élève**, selon la formule |
+| Entrée anniversaire | Les fêtes | **Dès 28 € par enfant**, fête clé en main |
+
+> La diapo place « 7 € par parent » sous l'anniversaire ; on l'applique à l'entrée famille (décision 8, §10).
+
 ## 6. Modèle économique (diapos 7 et 8)
 **≈ 1,2 M€ de revenus par an** (régime de croisière). Prix et volumes : repères Palomano.
 
@@ -128,5 +139,6 @@ Ce que le deck a changé par rapport à la première maquette (écarts résolus 
 | 5 | Mascotte | **Capy**. « Paulo » reste le nom du projet d'origine (section mission). |
 | 6 | Billetterie | **Entrée à la journée, tarif unique 16 €** pour tout le monde. Le prix des parents et accompagnateurs sera décidé plus tard. Billets groupe, VIP et « après l’école » retirés. |
 | 7 | Réservations spéciales | **Anniversaires** réservables et payés (fictivement) en ligne sur `/reserver?offre=anniversaire` (Capy 28 €, Grand Cap 35 € par enfant, 6 à 15 enfants). **Classes et centres de loisirs** sur demande de devis simulée (`/reserver?offre=classe` : 10, 25 ou 45 € par élève). |
+| 8 | Cible et entrées | **6-10 ans**, parents hors cible : ils accompagnent et encouragent, sans défis ni badges. **Entrée famille 15 € par enfant, 7 € par parent** (remplace le tarif unique 16 € de la décision 6). Groupes dès 10 €, anniversaires dès 28 € inchangés. |
 
-Restent ouverts : le prix des adultes, la source des chiffres 500 000 et « 8 sur 10 », le terme « ateliers » ou « attractions » dans l'interface (l'app dit encore « attractions »).
+Restent ouverts : la source des chiffres 500 000 et « 8 sur 10 », le terme « ateliers » ou « attractions » dans l'interface (l'app dit encore « attractions »).

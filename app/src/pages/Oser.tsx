@@ -10,10 +10,10 @@ import { BadgeGagne } from '../components/metier'
 import { NiveauBadge } from '../components/Niveau'
 import { Bouton, Carte, Puces, Section } from '../components/ui'
 import { badgesObtenus } from '../store/calculs'
-import { membreParId, useStore } from '../store/Store'
+import { enfantActif, enfantsDe, useStore } from '../store/Store'
 
 /**
- * Valider un défi : membre, cran (ou « j'ai essayé », ou moment en famille), scan du QR simulé, badge de la zone.
+ * Valider un défi : enfant, cran (ou « j'ai essayé », ou moment d'équipe), scan du QR simulé, badge de la zone.
  * Depuis l'onglet « J'ai osé ! » (`?origine=scan` ou `choix`), l'attraction est déjà identifiée : pas de second scan.
  */
 export default function Oser() {
@@ -31,15 +31,16 @@ export default function Oser() {
   const [gagnes, setGagnes] = useState<string[] | null>(null)
 
   if (!attraction) return null
-  const membre = membreParId(etat, etat.membreActif) ?? etat.famille[0]
+  const membre = enfantActif(etat)
+  if (!membre) return null
   const choix = famille ? 'famille' : niveau
 
   const valider = () => {
     if (!choix) return
     setScan(true)
     window.setTimeout(() => {
-      // Le moment en famille compte pour chaque membre de la famille.
-      const membres = choix === 'famille' ? etat.famille : [membre]
+      // Le moment d'équipe compte pour chaque enfant de la famille (les parents encouragent).
+      const membres = choix === 'famille' ? enfantsDe(etat) : [membre]
       const badges = badgesObtenus(etat, { membreId: membre.id, attractionId: attraction.id, niveau: choix })
       membres.forEach((m) => dispatch({ type: 'RELEVER_DEFI', membreId: m.id, attractionId: attraction.id, niveau: choix }))
       setScan(false)
@@ -64,10 +65,10 @@ export default function Oser() {
       {!famille && (
         <Section titre="Qui a osé ?">
           <Puces
-            libelle="Membre de la famille"
+            libelle="Enfant"
             valeur={membre.id}
             onChange={(id) => dispatch({ type: 'CHOISIR_MEMBRE', id })}
-            options={etat.famille.map((m) => ({ id: m.id, libelle: m.prenom }))}
+            options={enfantsDe(etat).map((m) => ({ id: m.id, libelle: m.prenom }))}
           />
         </Section>
       )}
@@ -76,7 +77,7 @@ export default function Oser() {
         <Carte className="flex items-center gap-3">
           <Users size={24} aria-hidden />
           <div>
-            <p className="font-semibold">Moment en famille</p>
+            <p className="font-semibold">Moment d’équipe</p>
             <p className="text-sm">{attraction.momentFamille}</p>
           </div>
         </Carte>
@@ -127,7 +128,7 @@ export default function Oser() {
       {gagnes && (
         <BadgeGagne
           badgeIds={gagnes}
-          prenom={famille ? 'la famille' : membre.prenom}
+          prenom={famille ? 'l’équipe' : membre.prenom}
           collectif={famille}
           onFermer={() => naviguer('/carte', { replace: true })}
         />

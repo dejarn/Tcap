@@ -116,7 +116,7 @@ export function Famille() {
             <span className="flex h-10 w-10 items-center justify-center rounded-pastille bg-secondaire-clair font-semibold">{m.prenom[0]}</span>
             <div className="flex-1">
               <p className="font-medium">{m.prenom}</p>
-              <p className="text-sm text-texte-doux">{m.role === 'parent' ? 'Adulte' : `${m.age} ans`}</p>
+              <p className="text-sm text-texte-doux">{m.role === 'parent' ? 'Parent accompagnateur' : `${m.age} ans`}</p>
             </div>
             {etat.famille.length > 1 && m.id !== 'aurelie' && (
               <button
@@ -134,15 +134,15 @@ export function Famille() {
           </div>
         ))}
       </Carte>
-      <p className="text-sm text-texte-doux">Les membres servent à nommer les billets et à suivre les défis de chacun.</p>
+      <p className="text-sm text-texte-doux">Les membres servent à nommer les billets. Les défis et les badges se suivent pour chaque enfant.</p>
 
       <Modale titre="Nouveau membre" ouverte={ajout} onFermer={() => setAjout(false)}>
         <Champ libelle="Prénom" valeur={prenom} onChange={setPrenom} />
-        <Interrupteur libelle="Enfant" actif={enfant} onChange={setEnfant} />
+        <Interrupteur libelle="Enfant" detail="De 6 à 10 ans : les défis et les badges sont pour les enfants" actif={enfant} onChange={setEnfant} />
         {enfant && (
           <div className="flex items-center justify-between">
             <span>Âge</span>
-            <Compteur libelle="âge" valeur={age} onChange={setAge} min={1} max={18} />
+            <Compteur libelle="âge" valeur={age} onChange={setAge} min={6} max={10} />
           </div>
         )}
         <Bouton

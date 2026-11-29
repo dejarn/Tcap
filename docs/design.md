@@ -79,14 +79,14 @@ Tous les jetons sont dans `commun/theme.ts`, importé dans les deux `tailwind.co
 | App : ateliers | `calendrier` |
 | App : attraction, avant le défi | `encouragement` |
 | App : badge gagné | `reussite` |
-| App : moment en famille | `communaute` |
+| App : moment d’équipe | `communaute` |
 | App : fin de visite | `bienveillance` |
 
 Les poses du capybara datent du projet harcèlement. Le designer dira s'il faut des poses propres au parc : capybara sur la tyrolienne, au micro, devant le miroir.
 
 ## 4. Règles indépendantes de la charte
 - **Échelle de confiance** : *+*, *++* et *+++* (« Confiance + », « Confiance ++ », « Confiance +++ ») ont chacun un libellé, une icône (lucide : `Sprout`, `Footprints`, `Rocket`, à valider) et une couleur. Jamais la couleur seule. Les 4 zones aussi : libellé, icône (`Mic` s’exprimer, `Mountain` agir, `Heart` s’aimer, `Handshake` rejoindre) et couleur. « J’ai essayé » (sans cran) a l’icône `Sparkles`.
-- **Qui on tutoie** : l'app parle au **parent**, qui tient le téléphone : vouvoiement partout (billets, réservations, compte, notifications, consignes). Seul Capy tutoie, et seulement quand il félicite **un enfant nommé** (célébration de badge « Bravo Lou », « Tu as osé ! »). Dès que le message vise plusieurs enfants ou toute la famille (moment en famille, fin de visite), Capy dit « vous ». Les textes communs à tous les enfants restent neutres (« à chacun son cran »). Les noms d'activités (« Construis ta cabane ») ne sont pas concernés.
+- **Qui on tutoie** : l'app parle au **parent**, qui tient le téléphone : vouvoiement partout (billets, réservations, compte, notifications, consignes). Seul Capy tutoie, et seulement quand il félicite **un enfant nommé** (célébration de badge « Bravo Lou », « Tu as osé ! »). Dès que le message vise plusieurs enfants ou toute la famille (moment d’équipe, fin de visite), Capy dit « vous ». Les textes communs à tous les enfants restent neutres (« à chacun son cran »). Les noms d'activités (« Construis ta cabane ») ne sont pas concernés.
 - **Badges** : visuellement célébrés (plein écran, mascotte) mais sans hiérarchie entre niveaux. Un badge *+* n'est ni plus petit ni plus terne qu'un badge *+++*.
 - **Contraste** AA minimum, **cibles tactiles** ≥ 44 px, focus visible.
 - **App** : mobile 375 px. Sur desktop, l'app s'affiche dans un cadre de téléphone (docs/frontend.md §1).

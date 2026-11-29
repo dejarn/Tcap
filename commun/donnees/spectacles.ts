@@ -46,9 +46,9 @@ export const spectacles: Spectacle[] = [
   },
   {
     id: 'grimpe-anim',
-    nom: 'Défi grimpe en famille',
+    nom: 'Défi grimpe entre copains',
     type: 'animation',
-    description: 'Parents et enfants grimpent côte à côte. Les moniteurs donnent des astuces.',
+    description: 'Les enfants grimpent côte à côte, les parents encouragent d’en bas. Les moniteurs donnent des astuces.',
     lieu: 'Le Mur des Audacieux',
     zone: 'agir',
     horaires: ['12:00', '16:00'],
@@ -83,7 +83,7 @@ export const spectacles: Spectacle[] = [
     id: 'grande-cabane',
     nom: 'La grande cabane de l’équipage',
     type: 'atelier',
-    description: 'Toutes les familles inscrites construisent ensemble une cabane géante, avec un animateur.',
+    description: 'Tous les enfants inscrits construisent ensemble une cabane géante, avec un animateur.',
     lieu: 'Construire ensemble',
     zone: 'rejoindre',
     horaires: ['13:30'],
@@ -98,6 +98,6 @@ export const INTERETS = [
   { id: 'sport', libelle: 'Sport et hauteur' },
   { id: 'musique', libelle: 'Musique' },
   { id: 'nature', libelle: 'Bricolage' },
-  { id: 'famille', libelle: 'En famille' },
+  { id: 'famille', libelle: 'En équipe' },
   { id: 'humour', libelle: 'Humour' },
 ]

@@ -4,7 +4,7 @@ import { etatInitial, reducer } from './reducer'
 import type { Action, Etat } from './types'
 
 // Store de l'app : Context + reducer persisté (CLAUDE.md). Changer la clé si la forme de l'état change.
-const CLE = 'tcap-v5'
+const CLE = 'tcap-v6'
 
 function charger(): Etat {
   try {
@@ -77,3 +77,12 @@ export function useNotifier() {
 }
 
 export const membreParId = (etat: Etat, id: string) => etat.famille.find((m) => m.id === id)
+
+/** Les défis et les badges sont pour les enfants (6-10 ans) : les parents accompagnent et encouragent. */
+export const enfantsDe = (etat: Etat) => etat.famille.filter((m) => m.role === 'enfant')
+
+/** L'enfant actif, ou le premier enfant de la famille. */
+export const enfantActif = (etat: Etat) => {
+  const enfants = enfantsDe(etat)
+  return enfants.find((m) => m.id === etat.membreActif) ?? enfants[0]
+}

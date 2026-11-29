@@ -16,9 +16,9 @@ export const ICONES_NIVEAU: Record<Niveau, LucideIcon> = {
   plusplusplus: Rocket,
 }
 
-/** Libellés des relevés sans cran : un moment en famille ou un essai, qui valent autant qu'un cran. */
+/** Libellés des relevés sans cran : un moment d’équipe ou un essai, qui valent autant qu'un cran. */
 const AUTRES_RELEVES = {
-  famille: { icone: Users, libelle: 'En famille' },
+  famille: { icone: Users, libelle: 'En équipe' },
   essai: { icone: Sparkles, libelle: 'J’ai essayé' },
 }
 

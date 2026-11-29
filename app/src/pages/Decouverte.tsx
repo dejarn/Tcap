@@ -203,7 +203,7 @@ export function FicheAttraction() {
         </Carte>
       </Section>
 
-      <Section titre={attraction.momentFamille ? 'Moment en famille' : 'Les défis, à chacun son cran'}>
+      <Section titre={attraction.momentFamille ? 'Moment d’équipe' : 'Les défis, à chacun son cran'}>
         {attraction.momentFamille ? (
           <Carte className="flex items-center gap-3">
             <Users size={22} aria-hidden />
@@ -266,7 +266,7 @@ export function FicheAttraction() {
         <Champ libelle="Votre commentaire" valeur={texte} onChange={setTexte} multiligne />
         <Bouton
           onClick={() => {
-            setAvisLocaux([{ auteur: etat.utilisateur.prenom, note, texte: texte || 'Super moment en famille.', ilYaJours: 0 }, ...avisLocaux])
+            setAvisLocaux([{ auteur: etat.utilisateur.prenom, note, texte: texte || 'Super moment, merci !', ilYaJours: 0 }, ...avisLocaux])
             setEcrireAvis(false)
             setTexte('')
             afficher('Merci pour votre avis !')

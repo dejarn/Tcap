@@ -109,8 +109,8 @@ export interface Produit {
   categorie: string
 }
 
-/** Tarif unique pour l'instant (docs/pitch.md §10) : un seul type de billet. */
-export type TypeBilletId = 'entree'
+/** Entrée famille (docs/pitch.md §6) : un billet enfant (6-10 ans) et un billet parent accompagnateur. */
+export type TypeBilletId = 'enfant' | 'parent'
 
 export interface TypeBillet {
   id: TypeBilletId

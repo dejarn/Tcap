@@ -7,12 +7,12 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Download, Loader2, Minus, P
 import QrFictif from '@commun/composants/QrFictif'
 import { dans } from '@commun/donnees/dates'
 import { horaires } from '@commun/donnees/infos'
-import { BILLET_ENTREE, CONDITIONS_ANNULATION, codesPromo, offreParId } from '@commun/donnees/tarifs'
-import type { FormuleSpeciale, OffreSpeciale, TypeOffreSpeciale } from '@commun/types'
+import { CONDITIONS_ANNULATION, codesPromo, offreParId, typesBillet } from '@commun/donnees/tarifs'
+import type { FormuleSpeciale, OffreSpeciale, TypeBilletId, TypeOffreSpeciale } from '@commun/types'
 import { Bouton, Logo, Manuscrit, Mascotte, Surtitre, URL_APP } from './ui'
 
 // Parcours de réservation du site (docs/frontend.md §4) : tout se fait ici, sans passer par l'app.
-// Trois façons de venir : entrée à la journée (tarif unique), anniversaire (payé en ligne),
+// Trois façons de venir : entrée famille à la journée (enfant 6-10 ans et parent), anniversaire (payé en ligne),
 // classe ou centre de loisirs (demande de devis simulée). `?offre=anniversaire|classe` présélectionne.
 
 type Mode = 'journee' | TypeOffreSpeciale
@@ -29,6 +29,10 @@ const euros = (n: number) =>
   n.toLocaleString('fr-FR', { style: 'currency', currency: 'EUR', minimumFractionDigits: n % 1 === 0 ? 0 : 2 })
 const jourVisite = (iso: string) => format(parseISO(iso), 'EEEE d MMMM', { locale: fr })
 const arrondi = (n: number) => Math.round(n * 100) / 100
+
+/** Entrée famille : nombre d'entrées enfant et parent. */
+type Entrees = Record<TypeBilletId, number>
+const prixEntrees = (e: Entrees) => typesBillet.reduce((s, t) => s + t.prix * e[t.id], 0)
 
 /** Famille de démo : remplit les coordonnées en un clic devant le jury. */
 const DEMO = { prenom: 'Aurélie', nom: 'Guérin', email: 'aurelie.guerin@exemple.fr', structure: 'École Jean-Moulin (fictive)', fete: 'Lou' }
@@ -87,7 +91,7 @@ export default function Reservation() {
   const offre: OffreSpeciale | null = mode === 'journee' ? null : offreParId(mode) ?? null
   const [etape, setEtape] = useState(0)
   const [date, setDate] = useState<string | null>(null)
-  const [entrees, setEntrees] = useState(0)
+  const [entrees, setEntrees] = useState<Entrees>({ enfant: 0, parent: 0 })
   const [formuleId, setFormuleId] = useState<string | null>(null)
   const [participants, setParticipants] = useState(() => offre?.min ?? 0)
   const [creneau, setCreneau] = useState<string | null>(null)
@@ -115,7 +119,7 @@ export default function Reservation() {
 
   // Le code promo s'applique aux entrées à la journée ; les offres spéciales ont leur prix par participant.
   const totaux = useMemo(() => {
-    const brut = offre ? (formule?.prix ?? 0) * participants : BILLET_ENTREE.prix * entrees
+    const brut = offre ? (formule?.prix ?? 0) * participants : prixEntrees(entrees)
     const remisePromo = promo ? (brut * promo.remise) / 100 : 0
     return { brut: arrondi(brut), remisePromo: arrondi(remisePromo), total: arrondi(brut - remisePromo) }
   }, [offre, formule, participants, entrees, promo])
@@ -126,7 +130,7 @@ export default function Reservation() {
     /\S+@\S+\.\S+/.test(contact.email) &&
     (mode !== 'classe' || contact.structure.trim() !== '') &&
     (mode !== 'anniversaire' || contact.fete.trim() !== '')
-  const choixValide = offre ? formule !== null && creneau !== null && participants >= offre.min : entrees > 0
+  const choixValide = offre ? formule !== null && creneau !== null && participants >= offre.min : entrees.enfant > 0
   const suivantPossible = [date !== null, choixValide, contactValide, true][etape]
 
   const appliquerCode = () => {
@@ -247,13 +251,20 @@ export default function Reservation() {
                   {etape === 1 && !offre && (
                     <>
                       <Bloc titre="Combien êtes-vous ?">
-                        <div className="flex flex-wrap items-center justify-between gap-3">
-                          <div className="flex flex-col">
-                            <span className="font-bold">{BILLET_ENTREE.nom}</span>
-                            <span className="text-sm text-texte-doux">{BILLET_ENTREE.detail}</span>
-                            <span className="text-sm font-bold">{euros(BILLET_ENTREE.prix)} par personne</span>
-                          </div>
-                          <Compteur libelle="entrée(s)" valeur={entrees} max={12} onChange={setEntrees} />
+                        <div className="flex flex-col gap-4">
+                          {typesBillet.map((t) => (
+                            <div key={t.id} className="flex flex-wrap items-center justify-between gap-3">
+                              <div className="flex flex-col">
+                                <span className="font-bold">{t.nom}</span>
+                                <span className="text-sm text-texte-doux">{t.detail}</span>
+                                <span className="text-sm font-bold">
+                                  {euros(t.prix)} par {t.id}
+                                </span>
+                              </div>
+                              <Compteur libelle={t.nom} valeur={entrees[t.id]} max={t.id === 'enfant' ? 10 : 4} onChange={(v) => setEntrees({ ...entrees, [t.id]: v })} />
+                            </div>
+                          ))}
+                          <p className="text-sm text-texte-doux">Le parc est pensé pour les enfants de 6 à 10 ans : au moins une entrée enfant par réservation.</p>
                         </div>
                       </Bloc>
 
@@ -417,7 +428,7 @@ function Recapitulatif({
   promo,
 }: {
   date: string | null
-  entrees: number
+  entrees: Entrees
   offre: OffreSpeciale | null
   formule: FormuleSpeciale | null
   participants: number
@@ -443,15 +454,19 @@ function Recapitulatif({
         ) : (
           <p className="text-sm text-texte-doux">Formule à choisir.</p>
         )
-      ) : entrees === 0 ? (
+      ) : entrees.enfant + entrees.parent === 0 ? (
         <p className="text-sm text-texte-doux">Aucun billet pour l’instant.</p>
       ) : (
-        <p className="flex justify-between gap-2 text-sm">
-          <span>
-            {entrees} × {BILLET_ENTREE.nom}
-          </span>
-          <span>{euros(BILLET_ENTREE.prix * entrees)}</span>
-        </p>
+        typesBillet
+          .filter((t) => entrees[t.id] > 0)
+          .map((t) => (
+            <p key={t.id} className="flex justify-between gap-2 text-sm">
+              <span>
+                {entrees[t.id]} × {t.nom}
+              </span>
+              <span>{euros(t.prix * entrees[t.id])}</span>
+            </p>
+          ))
       )}
       {promo && totaux.remisePromo > 0 && (
         <p className="flex justify-between text-sm font-bold text-succes">
@@ -483,7 +498,7 @@ function Confirmation({
   commande: string
   mode: Mode
   date: string
-  entrees: number
+  entrees: Entrees
   offre: OffreSpeciale | null
   formule: FormuleSpeciale | null
   participants: number
@@ -494,7 +509,9 @@ function Confirmation({
   // Entrées : un billet nominatif numéroté par personne. Anniversaire : un billet de groupe.
   const billets =
     mode === 'journee'
-      ? Array.from({ length: entrees }, (_, i) => ({ id: `${commande}-entree-${i + 1}`, libelle: `Entrée n° ${i + 1}` }))
+      ? typesBillet.flatMap((t) =>
+          Array.from({ length: entrees[t.id] }, (_, i) => ({ id: `${commande}-${t.id}-${i + 1}`, libelle: `${t.nom} n° ${i + 1}` })),
+        )
       : mode === 'anniversaire'
         ? [{ id: `${commande}-anniversaire`, libelle: `Anniversaire de ${contact.fete} · ${participants} enfants` }]
         : []

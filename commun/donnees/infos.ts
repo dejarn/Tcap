@@ -40,8 +40,9 @@ export const faq = [
   { q: 'Mon enfant n’ose pas, que se passe-t-il ?', r: 'Rien du tout ! Chacun choisit son cran, et on peut revenir plus tard. Regarder, c’est déjà un premier pas.' },
   { q: 'Peut-on pique-niquer ?', r: 'Oui, un espace pique-nique est prévu près de la Cantine de Capy.' },
   { q: 'Les animaux sont-ils acceptés ?', r: 'Seuls les chiens d’assistance sont acceptés.' },
-  { q: 'Combien coûte l’entrée ?', r: 'Pour l’instant, un tarif unique de 16 € par personne, valable toute la journée.' },
-  { q: 'Peut-on fêter un anniversaire ou venir avec sa classe ?', r: 'Oui ! Les anniversaires se réservent en ligne dès 28 € par enfant. Pour les classes et centres de loisirs, de 10 à 45 € par élève, envoyez une demande depuis la page de réservation.' },
+  { q: 'Combien coûte l’entrée ?', r: 'L’entrée famille coûte 15 € par enfant de 6 à 10 ans et 7 € par parent accompagnateur, valable toute la journée.' },
+  { q: 'À quel âge peut-on venir ?', r: 'Le parc est pensé pour les enfants de 6 à 10 ans. Les parents les accompagnent et les encouragent : les défis et les badges sont pour les enfants.' },
+  { q: 'Peut-on fêter un anniversaire ou venir avec sa classe ?', r: 'Oui ! Les anniversaires se réservent en ligne dès 28 € par enfant. Pour les classes et centres de loisirs, dès 10 € par élève selon la formule, envoyez une demande depuis la page de réservation.' },
 ]
 
 export const reponsesAssistance = [

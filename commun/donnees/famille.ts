@@ -12,7 +12,7 @@ export const utilisateurDemo = {
 export const familleDemo: Membre[] = [
   { id: 'aurelie', prenom: 'Aurélie', role: 'parent' },
   { id: 'lou', prenom: 'Lou', age: 7, role: 'enfant' },
-  { id: 'sacha', prenom: 'Sacha', age: 11, role: 'enfant' },
+  { id: 'sacha', prenom: 'Sacha', age: 9, role: 'enfant' },
 ]
 
 /** Visites passées fictives (historique). */
@@ -26,10 +26,11 @@ export const commandesPassees: Commande[] = [
     id: 'cmd-ancienne',
     date: ilYA(70),
     libelle: 'Billets : 3 entrées',
-    total: 48,
+    total: 37,
     remise: 0,
     articles: [
-      { libelle: 'Entrée', quantite: 3, prix: 16 },
+      { libelle: 'Entrée enfant', quantite: 2, prix: 15 },
+      { libelle: 'Entrée parent', quantite: 1, prix: 7 },
     ],
     statut: 'payee',
   },

@@ -29,7 +29,7 @@ export default function Connexion({ inscription = false }: { inscription?: boole
         <Mascotte pose="accueil" taille="m" />
         <h1 className="font-affiche text-3xl font-bold">{inscription ? 'Créer un compte' : 'Bienvenue au Tcap’Club'}</h1>
         <Manuscrit className="text-3xl">Cap ou pas cap ?</Manuscrit>
-        <p className="text-sm">Billets, carte du parc et défis de la famille, au même endroit.</p>
+        <p className="text-sm">Billets, carte du parc et défis des enfants, au même endroit.</p>
       </div>
 
       <div className="flex flex-col gap-2">

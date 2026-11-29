@@ -1,10 +1,14 @@
 import type { CodePromo, OffreSpeciale, TypeBillet } from '../types'
 
 // Prix du pitch deck (docs/pitch.md §6), hypothèses de maquette.
-// Tarif unique à la journée pour l'instant : le prix des parents et accompagnateurs reste à décider.
-export const typesBillet: TypeBillet[] = [{ id: 'entree', nom: 'Entrée', detail: 'Tarif unique, valable toute la journée', prix: 16 }]
+// Entrée famille à la journée : le parc s'adresse aux enfants de 6 à 10 ans, les parents les accompagnent.
+export const typesBillet: TypeBillet[] = [
+  { id: 'enfant', nom: 'Entrée enfant', detail: 'De 6 à 10 ans, valable toute la journée', prix: 15 },
+  { id: 'parent', nom: 'Entrée parent', detail: 'Accompagnateur, pour encourager', prix: 7 },
+]
 
-export const BILLET_ENTREE = typesBillet[0]
+export const BILLET_ENFANT = typesBillet[0]
+export const BILLET_PARENT = typesBillet[1]
 
 export const typeBilletParId = (id: string) => typesBillet.find((t) => t.id === id)!
 

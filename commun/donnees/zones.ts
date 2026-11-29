@@ -4,7 +4,7 @@ import type { Niveau, Zone, ZoneId } from '../types'
 export const PLAN = { largeur: 100, hauteur: 140, entree: { x: 50, y: 133 } }
 
 // Les 4 zones du parc, une par façon d'oser, chacune avec son badge (docs/pitch.md §3).
-// Ouvertes à tous les âges : les restrictions éventuelles sont portées par chaque atelier.
+// Pensées pour les 6-10 ans : les restrictions éventuelles sont portées par chaque atelier.
 export const zones: Zone[] = [
   {
     id: 'exprimer',

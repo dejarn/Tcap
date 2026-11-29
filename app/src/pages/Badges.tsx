@@ -5,22 +5,22 @@ import Ecran from '../components/Ecran'
 import Mascotte from '../components/Mascotte'
 import { ZoneBadge } from '../components/Niveau'
 import { Bouton, Carte, Couverture, Puces, Section } from '../components/ui'
-import { membreParId, useStore } from '../store/Store'
+import { enfantActif, enfantsDe, useStore } from '../store/Store'
 
 /** Collection de badges d'un membre : pas de total comparé entre enfants (CLAUDE.md). */
 export function Badges() {
   const { etat, dispatch } = useStore()
-  const membre = membreParId(etat, etat.membreActif) ?? etat.famille[0]
-  const gagnes = new Set(etat.badgesGagnes.filter((b) => b.membreId === membre.id).map((b) => b.badgeId))
+  const membre = enfantActif(etat)
+  const gagnes = new Set(etat.badgesGagnes.filter((b) => b.membreId === membre?.id).map((b) => b.badgeId))
 
   return (
     <Ecran titre="Badges de courage" retour>
       <p className="text-sm text-texte-doux">Un badge par zone, gagné dès qu’on essaie un atelier, quel que soit le cran.</p>
       <Puces
-        libelle="Membre de la famille"
-        valeur={membre.id}
+        libelle="Enfant"
+        valeur={membre?.id ?? ''}
         onChange={(id) => dispatch({ type: 'CHOISIR_MEMBRE', id })}
-        options={etat.famille.map((m) => ({ id: m.id, libelle: m.prenom }))}
+        options={enfantsDe(etat).map((m) => ({ id: m.id, libelle: m.prenom }))}
       />
       <ul className="grid grid-cols-2 gap-3">
         {badges.map((b) => {
@@ -51,7 +51,7 @@ export function Badges() {
  */
 export function FinVisite() {
   const { etat } = useStore()
-  const enfants = etat.famille.filter((m) => m.role === 'enfant')
+  const enfants = enfantsDe(etat)
   return (
     <Ecran titre="Fin de visite" retour>
       <Couverture surtitre="Fin de visite" titre="Quelle journée !" texte="Capy est fier de chacun de vos petits pas." pose="bienveillance" signature="Vous avez osé !" />
