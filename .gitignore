@@ -18,3 +18,6 @@ Thumbs.db
 *.log
 .vscode/
 .idea/
+
+# Maquette de référence de la DA (gardée en local, pas publiée)
+docs/da/capi.html
