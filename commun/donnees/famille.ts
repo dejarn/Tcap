@@ -5,7 +5,7 @@ export const utilisateurDemo = {
   prenom: 'Aurélie',
   nom: 'Guérin',
   email: 'aurelie.guerin@exemple.fr',
-  telephone: '06 39 98 42 17',
+  telephone: '06 00 00 00 00',
   ville: 'Orvault',
 }
 
