@@ -42,13 +42,13 @@ Les défis de chaque atelier, cran par cran, sont dans `commun/donnees/attractio
 Pas d'abonnement premium : le Paulo Pass est abandonné. Chiffres du business plan : docs/pitch.md §6.
 
 ## 6. Livrables pour le jury
-1. **Site vitrine** (`site/`) : il donne envie et explique le concept, les zones et les tarifs, et permet de réserver directement (`/reserver` : journée, anniversaire payé en ligne, classe sur demande ; paiement fictif).
+1. **Site vitrine** (`site/`) : il donne envie et explique le concept, les zones et les tarifs envisagés. Le parc n'étant pas encore ouvert, on n'y réserve pas : une carte « Se tenir informé » en haut de page recueille l'e-mail et les centres d'intérêt (journée, anniversaire, classe), ce qui mesure l'intérêt des familles (formulaire simulé).
 2. **Application** (`app/`) : billetterie, compagnon de visite (plan, niveaux, badges, moments d’équipe, files d'attente, programme).
 
 ## 7. Scénario de démo (résumé)
 La famille fictive **Guérin**, qui habite Orvault à quelques minutes du parc : Aurélie (parent), Lou (7 ans) et Sacha (9 ans). Les étapes cliquables sont détaillées dans docs/frontend.md §6.
-1. **Découvrir** : sur le site, Aurélie découvre Tcap’Club, les 4 zones et les tarifs.
-2. **Réserver** : elle réserve trois entrées à la journée (et voit qu'elle pourrait aussi fêter l'anniversaire de Lou au parc).
+1. **Découvrir** : sur le site, Aurélie découvre Tcap’Club, les 4 zones et les tarifs, et laisse son e-mail pour être prévenue de l'ouverture (elle coche « Un anniversaire » pour Lou).
+2. **Réserver** : dans l'app, elle achète trois entrées à la journée.
 3. **Vivre la visite** : le jour J, Lou ose la Scène du Capybara en *+* et gagne le badge Grande Voix. Sacha essaie le Miroir Magique « à sa façon » et gagne Bien dans mes Pattes. Lou et Sacha construisent la cabane ensemble et gagnent Équipage.
 4. **Repartir** : l'écran de fin de visite récapitule ce que chacun a osé, avec un mot de Capy et l'envie de revenir.
 

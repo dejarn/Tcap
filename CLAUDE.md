@@ -2,7 +2,7 @@
 
 Tcap’Club est un **parc ludo-éducatif couvert pour les enfants de 6 à 10 ans** (les parents accompagnent et encouragent, ils ne sont pas la cible) : 4 zones (oser s’exprimer, agir, s’aimer, rejoindre), 10 ateliers où chaque défi se vit à son cran, 4 badges qui se gagnent en essayant. La mascotte est **Capy le capybara** ; « Paulo » est le nom du projet d'origine.
 Pour le jury, on livre deux maquettes **front uniquement, sans back-end, avec des données 100 % fictives** :
-- `site/` : le **site vitrine**, une landing page qui présente la proposition, avec son propre parcours de réservation (`/reserver`, paiement fictif) ;
+- `site/` : le **site vitrine**, une landing page de pré-lancement qui présente la proposition. Le parc n'est pas encore ouvert : **pas de réservation sur le site**, mais une carte « Se tenir informé » (e-mail + centres d'intérêt, rien n'est envoyé) en haut de page ;
 - `app/` : l'**application mobile visiteur** maquette (compte, billetterie, carte, files d'attente, programme, restauration, services, compagnon de visite avec défis et badges). Les espaces Admin et Employé sont *(hors démo)*.
 
 **Liste des fonctionnalités** : le Google Doc « Fonctionnalités Pauloland » (https://docs.google.com/document/d/1EgZcIpyuQdT_2M2dzqIozpSeZbJuIZIK4PRMGf06aII) fait foi pour le périmètre visiteur, sauf sa partie back-end (tout est simulé côté front). Il est reporté dans docs/frontend.md §5.
@@ -31,7 +31,7 @@ Tcap/
 │  ├─ donnees/         # zones, ateliers, badges, tarifs et offres spéciales, horaires : une seule source pour le site et l'app
 │  ├─ types.ts         # modèle (docs/frontend.md §3)
 │  └─ theme.ts         # jetons de charte provisoires, branchés dans les deux tailwind.config
-├─ site/               # landing page : src/App.tsx (sections), src/Reservation.tsx (parcours /reserver), src/ui.tsx (briques de la DA)
+├─ site/               # landing page : src/App.tsx (sections et formulaire « Se tenir informé »), src/ui.tsx (briques de la DA)
 └─ app/                # application : src/pages/, src/store/, src/components/
 ```
 - **Données partagées** : les zones, ateliers, badges et tarifs ne sont définis qu'**une fois**, dans `commun/donnees/`. Le site et l'app affichent donc les mêmes prix et les mêmes noms.
@@ -58,7 +58,7 @@ Tcap/
 
 ## Déploiement
 - Deux projets Vercel sur le même dépôt : *Root Directory* `site` et `app`, chacun avec un `vercel.json` qui réécrit toutes les routes vers `index.html`.
-- La réservation se fait sur le site (`/reserver`) ; seuls les liens « Découvrir l’app » et les boutons de store fictifs pointent vers l'URL de l'app (`VITE_URL_APP`, par défaut `http://localhost:5174`).
+- Le site ne vend rien : ses appels à l'action mènent au formulaire « Se tenir informé » (`#informe`) ; seuls les liens « Ouvrir l’app » et les boutons de store fictifs pointent vers l'URL de l'app (`VITE_URL_APP`, par défaut `http://localhost:5174`).
 - Projets Vercel (compte `dejarn`) : `tcap-site` → https://tcapclub-site.vercel.app (`VITE_URL_APP` = URL de l'app) et `tcap-app` → https://tcapclub-app.vercel.app (les anciens domaines `tcap-site-six` / `tcap-app-eight` restent actifs).
 - Pas de déploiement automatique au push : on déploie depuis la **racine** du dépôt (pour que `commun/` soit envoyé), avec `VERCEL_ORG_ID` et `VERCEL_PROJECT_ID` du projet visé, puis `vercel deploy --prod`. `.vercelignore` exclut `node_modules`, les `dist` et `docs/da/capi.html`.
 

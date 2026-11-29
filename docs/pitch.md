@@ -137,7 +137,7 @@ Ce que le deck a changé par rapport à la première maquette (écarts résolus 
 | 4 | Paulo Pass | **Supprimé** du site et de l'app (et le coupe-file avec lui). |
 | 5 | Mascotte | **Capy**. « Paulo » reste le nom du projet d'origine (section mission). |
 | 6 | Billetterie | **Entrée à la journée, tarif unique 16 €** pour tout le monde. Le prix des parents et accompagnateurs sera décidé plus tard. Billets groupe, VIP et « après l’école » retirés. |
-| 7 | Réservations spéciales | **Anniversaires** réservables et payés (fictivement) en ligne sur `/reserver?offre=anniversaire` (Capy 28 €, Grand Cap 35 € par enfant, 6 à 15 enfants). **Classes et centres de loisirs** sur demande de devis simulée (`/reserver?offre=classe` : 10, 25 ou 45 € par élève). |
+| 7 | Réservations spéciales | **Anniversaires** présentés sur le site comme tarifs envisagés (Capy 28 €, Grand Cap 35 € par enfant, 6 à 15 enfants). **Classes et centres de loisirs** sur demande (10, 25 ou 45 € par élève). Le site ne prend pas de réservation tant que le parc n’est pas ouvert : formulaire « Se tenir informé ». |
 | 8 | Cible et entrées | **6-10 ans**, parents hors cible : ils accompagnent et encouragent, sans défis ni badges. **Entrée famille 15 € par enfant, 7 € par parent** (remplace le tarif unique 16 € de la décision 6). Groupes dès 10 €, anniversaires dès 28 € inchangés. |
 | 9 | Ateliers et mission | Atelier « Apprendre à dire non » **retiré** (absent du deck) : 10 ateliers. **Encart 3018 retiré** de la section « Notre mission ». |
 

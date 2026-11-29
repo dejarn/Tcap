@@ -4,7 +4,9 @@ import {
   ArrowRight,
   ArrowUpRight,
   Award,
+  Bell,
   CalendarDays,
+  Check,
   Footprints,
   Handshake,
   Heart,
@@ -28,13 +30,87 @@ import { spectacles } from '@commun/donnees/spectacles'
 import { BILLET_ENFANT, BILLET_PARENT, offresSpeciales } from '@commun/donnees/tarifs'
 import { LIBELLES_NIVEAU, MESSAGE_CRANS, NIVEAUX, zones } from '@commun/donnees/zones'
 import type { Niveau, ZoneId } from '@commun/types'
-import { Bouton, Carte, ListeCarte, Logo, Manuscrit, Mascotte, Pilule, Section, Surtitre, URL_APP } from './ui'
+import { Bouton, Carte, Etiquette, ListeCarte, Logo, Manuscrit, Mascotte, Pilule, Section, Surtitre, URL_APP } from './ui'
 
 // Landing page du parc (docs/frontend.md §4) : une seule page, sections ancrées.
 // Héros et sections « thème principal » = diapo 1 du deck ; sections de contenu = diapo 4 (docs/design.md §2).
 
-/** Parcours de réservation du site (src/Reservation.tsx) : on réserve sans passer par l'app. */
-const RESERVER = '/reserver'
+// Le parc n'est pas encore ouvert : pas de réservation sur le site, mais une inscription « Se tenir informé »
+// (carte du héros, ancre #informe) reprise en fin de page. Formulaire de démonstration : rien n'est envoyé.
+const INFORME = '#informe'
+
+type Interet = 'journee' | 'anniversaire' | 'classe'
+const INTERETS: { id: Interet; libelle: string; icone: LucideIcon }[] = [
+  { id: 'journee', libelle: 'Une journée en famille', icone: Ticket },
+  { id: 'anniversaire', libelle: 'Un anniversaire', icone: PartyPopper },
+  { id: 'classe', libelle: 'Une sortie de classe', icone: School },
+]
+const STYLES_INTERET = {
+  coche: 'border-primaire bg-secondaire text-primaire',
+  libre: 'border-ligne bg-blanc text-texte hover:border-primaire',
+}
+
+type Choix = { interets: Interet[]; basculer: (i: Interet) => void }
+
+/** Inscription e-mail + centres d'intérêt facultatifs (puces cochables). Partagée par le héros et la fin de page. */
+function FormulaireInfo({ id, interets, basculer }: { id: string } & Choix) {
+  const [email, setEmail] = useState('')
+  const [envoye, setEnvoye] = useState(false)
+  const envoyer = (e: FormEvent) => {
+    e.preventDefault()
+    setEnvoye(true)
+    setEmail('')
+  }
+  return (
+    <form onSubmit={envoyer} className="flex flex-col gap-4 text-left">
+      <div className="flex flex-col gap-2">
+        <label htmlFor={`${id}-email`} className="font-bold">
+          Votre adresse e-mail
+        </label>
+        <div className="flex flex-col gap-3 sm:flex-row">
+          <input
+            id={`${id}-email`}
+            type="email"
+            required
+            value={email}
+            onChange={(e) => {
+              setEmail(e.target.value)
+              setEnvoye(false)
+            }}
+            placeholder="prenom@exemple.fr"
+            autoComplete="email"
+            className="min-h-12 min-w-0 flex-1 rounded-bouton border border-ligne bg-blanc px-5"
+          />
+          <button type="submit" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-bouton bg-primaire px-6 font-bold text-blanc transition-colors hover:bg-primaire-fonce">
+            <Bell size={18} aria-hidden /> Me tenir informé
+          </button>
+        </div>
+      </div>
+      <fieldset>
+        <legend className="mb-2 text-sm font-bold">Ce qui vous intéresse (facultatif)</legend>
+        <div className="flex flex-wrap gap-2">
+          {INTERETS.map(({ id: i, libelle, icone: Icone }) => {
+            const coche = interets.includes(i)
+            return (
+              <label key={i} className="cursor-pointer">
+                <input type="checkbox" className="peer sr-only" checked={coche} onChange={() => basculer(i)} />
+                <span
+                  className={`inline-flex min-h-11 items-center gap-2 rounded-pastille border-2 px-4 text-sm font-bold transition-colors peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primaire ${STYLES_INTERET[coche ? 'coche' : 'libre']}`}
+                >
+                  {coche ? <Check size={16} aria-hidden /> : <Icone size={16} aria-hidden />}
+                  {libelle}
+                </span>
+              </label>
+            )
+          })}
+        </div>
+      </fieldset>
+      <p role="status" className="text-sm text-texte-doux">
+        {envoye ? 'Merci ! Vous serez parmi les premiers prévenus. (Démo : aucune donnée n’a été envoyée.)' : 'Un seul e-mail à l’ouverture, pas de publicité. Démo : rien n’est transmis.'}
+      </p>
+    </form>
+  )
+}
 
 const euros = (n: number) =>
   n.toLocaleString('fr-FR', { style: 'currency', currency: 'EUR', minimumFractionDigits: n % 1 === 0 ? 0 : 2 })
@@ -99,8 +175,10 @@ function EnTete() {
             </a>
           ))}
         </nav>
-        <Bouton href={RESERVER}>
-          Réserver <ArrowRight size={18} aria-hidden />
+        <Bouton href={INFORME}>
+          <Bell size={18} aria-hidden />
+          <span className="hidden sm:inline">Me tenir informé</span>
+          <span className="sm:hidden">M’informer</span>
         </Bouton>
       </div>
     </header>
@@ -108,7 +186,7 @@ function EnTete() {
 }
 
 /** Couverture (diapo 1) : dégradé ciel, surtitre, titre serif, manuscrit, grand capybara. */
-function Hero() {
+function Hero(choix: Choix) {
   return (
     <div id="haut" className="bg-gradient-to-br from-degrade-debut via-degrade-milieu to-degrade-fin">
       <div className="mx-auto grid max-w-6xl items-center gap-6 px-5 py-14 md:grid-cols-[1.2fr_1fr] md:px-12 md:py-24">
@@ -123,14 +201,17 @@ function Hero() {
           <p className="max-w-lg text-lg leading-relaxed md:text-xl">
             Le parc ludo-éducatif pour apprendre à oser, s’affirmer et croire en soi. Quatre zones, dix ateliers : chacun choisit son cran, et chaque petit pas compte.
           </p>
-          <div className="flex flex-wrap gap-3">
-            <Bouton href={RESERVER}>
-              Réserver une journée <ArrowRight size={18} aria-hidden />
-            </Bouton>
-            <Bouton href="#concept" variante="secondaire">
-              Découvrir le concept <ArrowDown size={18} aria-hidden />
-            </Bouton>
+          <div id="informe" className="flex flex-col gap-3 rounded-carte bg-surface p-6 shadow-carte md:p-7">
+            <div className="flex items-start justify-between gap-3">
+              <h2 className="font-manuscrit text-4xl font-bold leading-none">Soyez les premiers prévenus !</h2>
+              <Etiquette>bientôt</Etiquette>
+            </div>
+            <p className="leading-relaxed text-texte-doux">Le Tcap’Club se prépare. Laissez votre e-mail : nous vous écrirons dès l’ouverture des réservations.</p>
+            <FormulaireInfo id="haut" {...choix} />
           </div>
+          <a href="#concept" className="inline-flex min-h-11 w-fit items-center gap-2 font-bold text-primaire underline-offset-4 hover:underline">
+            Découvrir le concept <ArrowDown size={18} aria-hidden />
+          </a>
         </div>
         <div className="flex justify-center">
           <Mascotte pose="accueil" taille="xl" />
@@ -283,7 +364,7 @@ function App_() {
           <Surtitre fonce>L’app compagnon</Surtitre>
           <h2 className="font-affiche text-4xl font-bold leading-tight md:text-5xl">Toute la journée dans la poche.</h2>
           <p className="max-w-xl text-lg leading-relaxed">
-            Réservez vos billets, suivez les temps d’attente, composez votre planning et retrouvez les badges de chaque enfant. Le jour J, l’app vous guide d’un atelier à l’autre.
+            À l’ouverture, l’app vous permettra de réserver vos billets, de suivre les temps d’attente, de composer votre planning et de retrouver les badges de chaque enfant. Le jour J, elle vous guidera d’un atelier à l’autre.
           </p>
           <ul className="mt-2 flex flex-wrap gap-3">
             {FONCTIONS_APP.map(({ icone: Icone, libelle }) => (
@@ -331,18 +412,23 @@ function Programme() {
   )
 }
 
-function Tarifs() {
+function Tarifs({ choisir }: { choisir: (i: Interet) => void }) {
   const ICONES_OFFRE = { anniversaire: PartyPopper, classe: School }
   return (
-    <Section id="tarifs" surtitre="Une journée, un anniversaire, une sortie de classe" titre="À chacun sa façon de venir.">
+    <Section
+      id="tarifs"
+      surtitre="Une journée, un anniversaire, une sortie de classe"
+      titre="À chacun sa façon de venir."
+      intro="Les tarifs envisagés pour l’ouverture. Dites-nous ce qui vous intéresse : nous vous préviendrons dès que les réservations ouvrent."
+    >
       <div className="grid gap-5 md:grid-cols-3">
         <Carte numero={1} etiquette="pour les familles" titre="Entrée famille" ton="vive" pose="accueil">
           <p className="font-titre text-5xl font-semibold tracking-tight">{euros(BILLET_ENFANT.prix)}</p>
           <p className="text-sm font-bold">par enfant de 6 à 10 ans · {euros(BILLET_PARENT.prix)} par parent</p>
           <p className="leading-relaxed">Toute la journée : les 4 zones et les 10 ateliers, à son cran.</p>
           <div>
-            <Bouton href={RESERVER}>
-              Réserver <ArrowRight size={18} aria-hidden />
+            <Bouton href={INFORME} onClick={() => choisir('journee')}>
+              Être prévenu <ArrowRight size={18} aria-hidden />
             </Bouton>
           </div>
         </Carte>
@@ -351,7 +437,7 @@ function Tarifs() {
           const prix = o.formules.map((f) => f.prix)
           const min = Math.min(...prix)
           return (
-            <Carte key={o.id} numero={i + 2} etiquette={o.reglement === 'en-ligne' ? 'en ligne' : 'sur demande'} titre={o.nom}>
+            <Carte key={o.id} numero={i + 2} etiquette={o.id === 'anniversaire' ? 'entre copains' : 'en groupe'} titre={o.nom}>
               <p className="flex items-baseline gap-2 font-titre text-3xl font-semibold tracking-tight">
                 <Icone size={24} aria-hidden className="shrink-0 self-center text-primaire" />
                 {`Dès ${euros(min)}`}
@@ -359,15 +445,15 @@ function Tarifs() {
               <p className="text-sm font-bold">par {o.participant}, à partir de {o.min}</p>
               <p className="leading-relaxed">{o.accroche}</p>
               <div>
-                <Bouton href={`${RESERVER}?offre=${o.id}`} variante="secondaire">
-                  {o.reglement === 'en-ligne' ? 'Réserver un anniversaire' : 'Faire une demande'} <ArrowRight size={18} aria-hidden />
+                <Bouton href={INFORME} onClick={() => choisir(o.id)} variante="secondaire">
+                  {o.id === 'anniversaire' ? 'Être prévenu pour un anniversaire' : 'Être prévenu pour une classe'} <ArrowRight size={18} aria-hidden />
                 </Bouton>
               </div>
             </Carte>
           )
         })}
       </div>
-      <p className="mt-4 text-sm text-texte-doux">Prix indicatifs (maquette).</p>
+      <p className="mt-4 text-sm text-texte-doux">Prix indicatifs, susceptibles d’évoluer d’ici l’ouverture (maquette).</p>
     </Section>
   )
 }
@@ -426,45 +512,17 @@ function Infos() {
   )
 }
 
-function Inscription() {
-  const [envoye, setEnvoye] = useState(false)
-  const [email, setEmail] = useState('')
-  const envoyer = (e: FormEvent) => {
-    e.preventDefault()
-    setEnvoye(true)
-    setEmail('')
-  }
+function Inscription(choix: Choix) {
   return (
     <section className="bg-gradient-to-br from-degrade-debut via-degrade-milieu to-degrade-fin px-5 py-16 text-center md:py-24">
       <div className="mx-auto flex max-w-2xl flex-col items-center gap-5">
         <Surtitre fonce>Bienvenue au Tcap’Club</Surtitre>
         <h2 className="font-affiche text-4xl font-bold leading-tight md:text-6xl">Prêts à oser ?</h2>
         <Manuscrit className="text-4xl">Cap ou pas cap ?</Manuscrit>
-        <p className="text-lg">Réservez votre journée, ou laissez votre e-mail pour être prévenus de l’ouverture.</p>
-        <Bouton href={RESERVER}>
-          Réserver une journée <ArrowRight size={18} aria-hidden />
-        </Bouton>
-        <form onSubmit={envoyer} className="mt-4 flex w-full flex-col gap-3 sm:flex-row">
-          <label htmlFor="email" className="sr-only">
-            Adresse e-mail
-          </label>
-          <input
-            id="email"
-            type="email"
-            required
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder="Votre adresse e-mail"
-            autoComplete="email"
-            className="min-h-12 flex-1 rounded-bouton border border-ligne bg-blanc px-5"
-          />
-          <button type="submit" className="min-h-12 rounded-bouton bg-texte px-6 font-bold text-blanc">
-            Me prévenir
-          </button>
-        </form>
-        <p role="status" className="text-sm">
-          {envoye ? 'Merci ! (démo : aucune donnée n’a été envoyée)' : 'Formulaire de démonstration : aucune donnée n’est transmise.'}
-        </p>
+        <p className="text-lg">Le parc ouvre bientôt. Laissez votre e-mail pour être prévenus de l’ouverture des réservations.</p>
+        <div className="w-full rounded-carte bg-surface p-6 shadow-carte md:p-7">
+          <FormulaireInfo id="fin" {...choix} />
+        </div>
       </div>
     </section>
   )
@@ -496,6 +554,11 @@ function PiedDePage() {
 }
 
 export default function App() {
+  // Centres d'intérêt partagés par les deux formulaires et présélectionnés par les cartes de tarifs
+  const [interets, setInterets] = useState<Interet[]>([])
+  const basculer = (i: Interet) => setInterets((l) => (l.includes(i) ? l.filter((x) => x !== i) : [...l, i]))
+  const choisir = (i: Interet) => setInterets((l) => (l.includes(i) ? l : [...l, i]))
+  const choix = { interets, basculer }
   return (
     <>
       <a href="#concept" className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-30 focus:rounded-bouton focus:bg-blanc focus:px-4 focus:py-2">
@@ -503,16 +566,16 @@ export default function App() {
       </a>
       <EnTete />
       <main>
-        <Hero />
+        <Hero {...choix} />
         <Concept />
         <Zones />
         <CommentCaMarche />
         <App_ />
         <Programme />
-        <Tarifs />
+        <Tarifs choisir={choisir} />
         <Mission />
         <Infos />
-        <Inscription />
+        <Inscription {...choix} />
       </main>
       <PiedDePage />
     </>

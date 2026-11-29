@@ -5,7 +5,7 @@ Deux maquettes React sans back-end : le **site vitrine** (`site/`) et l'**applic
 Le périmètre fonctionnel de l'app vient du Google Doc « Fonctionnalités Pauloland » (sections A à I, côté visiteur). Sa partie back-end n'est pas construite : tout est simulé côté front. Les espaces Admin et Employé sont *(hors démo)*.
 
 ## 1. Principes
-- **Site** : desktop d'abord, responsive, lecture et conversion. Un seul appel à l'action principal par écran : « Réserver ».
+- **Site** : desktop d'abord, responsive, lecture et conversion. Un seul appel à l'action principal : « Me tenir informé » (le parc n'est pas encore ouvert, pas de réservation sur le site).
 - **App** : mobile d'abord (375 px). Sur desktop, elle s'affiche dans un **cadre de téléphone centré** pour la démo devant le jury. Barre d'onglets en bas.
 - Une seule action principale par écran, la mascotte sur les écrans d'émotion (accueil, badge gagné, fin de visite).
 - **Simulé, jamais branché** : connexion (Google / Apple / Facebook connectent la famille de démo), paiement (« Payer (démo) », aucun champ de carte), géolocalisation (autorisation demandée puis position fictive), temps d'attente « en direct » (variation aléatoire), notifications push (toasts), PDF (impression du navigateur).
@@ -34,24 +34,23 @@ Types principaux : `Niveau = 'plus' | 'plusplus' | 'plusplusplus'`, `ZoneId = 'e
 Actions du reducer : `CONNEXION`, `DECONNEXION`, `MAJ_PROFIL`, `MAJ_PREFERENCES`, `AJOUTER_MEMBRE`, `RETIRER_MEMBRE`, `AJOUTER_MOYEN_PAIEMENT`, `AJOUTER_AU_PANIER`, `RETIRER_DU_PANIER`, `VIDER_PANIER`, `PAYER`, `ANNULER_BILLET`, `RESERVER`, `ANNULER_RESERVATION`, `RELEVER_DEFI` (attribue le badge de la zone dès le premier essai), `CHOISIR_MEMBRE`, `BASCULER_FAVORI`, `POUSSER_NOTIFICATION`, `LIRE_NOTIFICATIONS`, `PASSER_JOUR_J`, `LOCALISER`, `REINITIALISER_DEMO`.
 
 ## 4. Site vitrine (`site/`)
-Une **landing page** unique (`/`), desktop d'abord et responsive (bascule à 900 px). Elle présente la proposition ; la réservation se fait sur le site lui-même, page `/reserver` (voir plus bas). Sections, dans l'ordre (ancres de la navigation) :
+Une **landing page** unique (`/`), desktop d'abord et responsive (bascule à 900 px). Elle présente la proposition et recueille les e-mails des familles intéressées : le parc n'est pas encore ouvert, on ne réserve pas sur le site. Sections, dans l'ordre (ancres de la navigation) :
 
 | Ancre | Section | Contenu |
 |---|---|---|
-| `#haut` | Couverture (dégradé, diapo 1) | Titre serif « Agir ensemble, en confiance. », « Cap ou pas cap ? » manuscrit, promesse « apprendre à oser, s’affirmer et croire en soi », grand Capy, CTA « Réserver une journée » et « Découvrir le concept » |
+| `#haut` | Couverture (dégradé, diapo 1) | Titre serif « Agir ensemble, en confiance. », « Cap ou pas cap ? » manuscrit, promesse « apprendre à oser, s’affirmer et croire en soi », grand Capy, carte « Soyez les premiers prévenus ! » (ancre `#informe`, étiquette « bientôt ») : e-mail avec libellé visible, centres d'intérêt facultatifs en puces cochables (journée en famille, anniversaire, sortie de classe), puis lien « Découvrir le concept » |
 | `#concept` | Le concept | L'échelle de confiance (+, ++, +++) en trois cartes de la diapo 4 (« 01 » à « 03 », titre manuscrit, Capy), « essayer à sa façon compte aussi », pilules « pas de classement » |
 | `#zones` | Les zones | « 4 zones · 10 ateliers · 4 badges » : une carte de la diapo 4 par zone (étiquette = badge), ses ateliers, depuis `zones.ts`, `badges.ts` et `attractions.ts` |
 | `#defis` | Comment ça marche (cartes de la diapo 4) | Choisir son cran → oser → scanner → badge ; les parents encouragent |
-| `#app` | L'app compagnon (dégradé) | Fonctions de l'app, aperçu de téléphone, lien vers l'app |
+| `#app` | L'app compagnon (dégradé) | Fonctions de l'app (au futur : « À l’ouverture, l’app vous permettra… »), aperçu de téléphone, lien vers l'app |
 | — | Programme | Spectacles et ateliers du jour (`spectacles.ts`) |
-| `#tarifs` | Tarifs | Trois cartes (« Nos trois entrées » du deck) : entrée famille (15 € par enfant, 7 € par parent), anniversaire (dès 28 €, `/reserver?offre=anniversaire`), classes et centres de loisirs (dès 10 €, `/reserver?offre=classe`) |
+| `#tarifs` | Tarifs | Trois cartes (« Nos trois entrées » du deck) : entrée famille (15 € par enfant, 7 € par parent), anniversaire (dès 28 €), classes et centres de loisirs (dès 10 €), présentés comme tarifs envisagés. Chaque bouton « Être prévenu » remonte à `#informe` et coche le centre d'intérêt correspondant |
 | `#mission` | Notre mission (dégradé ciel) | Pourquoi la confiance en soi, origine du projet (harcèlement scolaire en toile de fond, vocabulaire du CLAUDE.md), sans numéro d’aide |
 | `#infos` | Bon à savoir | Horaires, accès, accessibilité, FAQ (`infos.ts`) |
-| — | Prêts à oser ? (dégradé ciel) | CTA « Réserver » et formulaire e-mail de démonstration (rien n'est envoyé) |
+| — | Prêts à oser ? (dégradé ciel) | Deuxième formulaire « Se tenir informé » (mêmes centres d'intérêt que celui du héros, rien n'est envoyé) |
 
-Pied de page (blanc) : logo du deck, « Cap ou pas cap ? », liens, boutons d'app fictifs, mention « Maquette : données fictives ». Tous les boutons « Réserver » mènent à `/reserver` (sur le site).
+Pied de page (blanc) : logo du deck, « Cap ou pas cap ? », liens, boutons d'app fictifs, mention « Maquette : données fictives ». Le bouton de l'en-tête « Me tenir informé » mène à `#informe`.
 
-**Parcours de réservation `/reserver`** (`site/src/Reservation.tsx`, fond dégradé, récapitulatif collant à droite). En tête, le choix « Une journée / Un anniversaire / Une classe ou un centre de loisirs » (`?offre=anniversaire|classe` le présélectionne). 1. date (28 prochains jours) ; 2. journée : nombre d'entrées enfant et parent (au moins un enfant) et code promo ; offre spéciale : formule, nombre de participants (min/max de `tarifs.ts`), heure d'arrivée ; 3. coordonnées (prénom, nom, e-mail, plus le prénom de l'enfant fêté ou l'établissement ; bouton « Remplir avec la famille de démo », rien n'est envoyé) ; 4. journée et anniversaire : conditions d'annulation, « Payer (démo) », aucun champ de carte ; classe : « Envoyer la demande (démo) », devis promis sous 48 h. Confirmation : numéro de commande, billets avec QR fictif (un billet de groupe pour l'anniversaire), PDF (impression du navigateur), encart « Découvrir l'app ». Le site et l'app ne partagent pas d'état (pas de back-end).
 *(hors démo)* : espace presse, recrutement.
 
 ## 5. Application (`app/`)
@@ -93,9 +92,9 @@ La démo s'ouvre connectée sur la famille Guérin. « Se déconnecter » mène 
 ## 6. Scénario de démo cliquable
 État de départ : famille Guérin connectée, sans billet. **Réinitialiser la démo** (`/plus`) remet cet état.
 
-1. **Site** : héros → « Les zones » → « Tarifs » → « Réserver » (`/reserver`) : une date dans 7 jours, 2 entrées enfant et 1 entrée parent, code `CAPY10`, « Remplir avec la famille de démo », « Payer (démo) ». Montrer aussi « Un anniversaire » (formule, 6 enfants, heure d'arrivée).
-2. Confirmation sur le site : billets avec QR, PDF, puis « Découvrir l'app (démo) ».
-3. **App** : le site et l'app ne partagent pas d'état, on refait un achat rapide dans l'app (`/billets/acheter` → panier → paiement fictif) pour retrouver les billets dans `/billets`.
+1. **Site** : héros et carte « Soyez les premiers prévenus ! » → « Les zones » → « Tarifs » → « Être prévenu pour un anniversaire » (remonte au formulaire, puce cochée) → e-mail → « Me tenir informé » (message de remerciement, rien n'est envoyé).
+2. « Ouvrir l’app (démo) » depuis la section L’app : on montre le parc tel qu'il sera une fois ouvert.
+3. **App** : achat dans l'app (`/billets/acheter` → panier → paiement fictif) pour retrouver les billets dans `/billets`.
 4. Réserver l'atelier « Petits comédiens » (`/programme`).
 5. **Jour J** (bouton de démo sur l'accueil) : `/carte`, « Me localiser », itinéraire vers La Scène du Capybara.
 6. Onglet « J'ai osé ! » → « Scanner (démo) » : La Scène du Capybara est reconnue → Lou → *Confiance +* → « Valider le défi » → badge « Grande Voix ».

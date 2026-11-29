@@ -7,7 +7,7 @@ export { Autocollant, Etiquette, Logo, Manuscrit, Numero, Surtitre } from '@comm
 // Briques du design system (docs/design.md §2) : diapo 1 du deck pour le thème principal
 // (dégradé, titre serif, manuscrit), diapo 4 pour le contenu (surtitre, titre, cartes).
 
-/** URL de l'app (bouton « Réserver ») : CLAUDE.md, section Déploiement. */
+/** URL de l'app (« Ouvrir l’app », boutons de store fictifs) : CLAUDE.md, section Déploiement. */
 export const URL_APP = (import.meta.env.VITE_URL_APP as string | undefined) ?? 'http://localhost:5174'
 
 const POSES = import.meta.glob('../../commun/assets/mascotte/*.webp', { eager: true, import: 'default' }) as Record<string, string>
@@ -26,10 +26,23 @@ const STYLES_BOUTON = {
   secondaire: 'border-2 border-primaire bg-blanc text-primaire hover:bg-secondaire',
 }
 
-export function Bouton({ href, children, variante = 'principal', externe }: { href: string; children: ReactNode; variante?: keyof typeof STYLES_BOUTON; externe?: boolean }) {
+export function Bouton({
+  href,
+  children,
+  variante = 'principal',
+  externe,
+  onClick,
+}: {
+  href: string
+  children: ReactNode
+  variante?: keyof typeof STYLES_BOUTON
+  externe?: boolean
+  onClick?: () => void
+}) {
   return (
     <a
       href={href}
+      onClick={onClick}
       target={externe ? '_blank' : undefined}
       rel={externe ? 'noreferrer' : undefined}
       className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-bouton px-6 font-bold transition-colors ${STYLES_BOUTON[variante]}`}

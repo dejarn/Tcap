@@ -22,7 +22,8 @@ h3 {
 }
 
 /* Ancres : on laisse la place de l'en-tête collant */
-section[id] {
+section[id],
+#informe {
   scroll-margin-top: 5rem;
 }
 
