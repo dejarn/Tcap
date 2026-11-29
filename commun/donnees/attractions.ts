@@ -3,7 +3,7 @@ import type { Attraction } from '../types'
 // Les 10 ateliers du pitch deck (docs/pitch.md §3), répartis dans les 4 zones.
 // Pensés pour les 6-10 ans : chaque atelier se vit à trois crans (ou en équipe) ; « j'ai essayé » compte toujours.
 // Seules les restrictions plus strictes que la cible (âge, taille) sont indiquées.
-// Positions dans le repère PLAN (zones.ts).
+// Positions dans le repère PLAN (zones.ts), calées sur commun/assets/plan-parc.jpg.
 export const attractions: Attraction[] = [
   // Oser s’exprimer
   {
@@ -21,7 +21,7 @@ export const attractions: Attraction[] = [
     sensations: 'plusplus',
     restrictions: {},
     duree: '10 min',
-    plan: { x: 16, y: 22 },
+    plan: { x: 19, y: 27 },
     attenteBase: 20,
     pose: 'dialogue',
     avis: [
@@ -44,7 +44,7 @@ export const attractions: Attraction[] = [
     sensations: 'plus',
     restrictions: {},
     duree: '10 min',
-    plan: { x: 34, y: 50 },
+    plan: { x: 30, y: 12 },
     attenteBase: 10,
     pose: 'ecoute',
     avis: [{ auteur: 'Julie', note: 5, texte: 'Ma fille a réécouté sa chronique dix fois dans la voiture !', ilYaJours: 3 }],
@@ -64,7 +64,7 @@ export const attractions: Attraction[] = [
     sensations: 'plusplus',
     restrictions: { tailleMin: 115 },
     duree: '15 min',
-    plan: { x: 62, y: 20 },
+    plan: { x: 92, y: 15 },
     attenteBase: 25,
     pose: 'reussite',
     avis: [{ auteur: 'Léa', note: 4, texte: 'Moniteurs top, ils encouragent sans pousser.', ilYaJours: 4 }],
@@ -84,7 +84,7 @@ export const attractions: Attraction[] = [
     sensations: 'plusplus',
     restrictions: { accompagne: 'À 6 ans, on peut tenir la main d’un animateur' },
     duree: '8 min',
-    plan: { x: 70, y: 54 },
+    plan: { x: 64, y: 17 },
     attenteBase: 15,
     pose: 'recherche',
     avis: [{ auteur: 'Sophie', note: 5, texte: 'Mon fils est ressorti tellement fier de lui.', ilYaJours: 6 }],
@@ -104,7 +104,7 @@ export const attractions: Attraction[] = [
     sensations: 'plusplusplus',
     restrictions: { ageMin: 7, tailleMin: 125 },
     duree: '10 min',
-    plan: { x: 86, y: 30 },
+    plan: { x: 51, y: 8 },
     attenteBase: 35,
     pose: 'idee',
     avis: [{ auteur: 'Hugo', note: 5, texte: 'J’ai attendu d’être prêt, et je suis parti tout seul !', ilYaJours: 1 }],
@@ -125,7 +125,7 @@ export const attractions: Attraction[] = [
     sensations: 'plus',
     restrictions: {},
     duree: '20 min',
-    plan: { x: 14, y: 88 },
+    plan: { x: 37, y: 58 },
     attenteBase: 10,
     pose: 'idee',
     avis: [{ auteur: 'Karim', note: 5, texte: 'La carte est accrochée au frigo depuis.', ilYaJours: 12 }],
@@ -145,7 +145,7 @@ export const attractions: Attraction[] = [
     sensations: 'plusplus',
     restrictions: {},
     duree: '10 min',
-    plan: { x: 36, y: 94 },
+    plan: { x: 30, y: 40 },
     attenteBase: 10,
     pose: 'bienveillance',
     avis: [{ auteur: 'Claire', note: 5, texte: 'J’ai découvert ce que sa sœur pensait d’elle : très émouvant.', ilYaJours: 7 }],
@@ -165,7 +165,7 @@ export const attractions: Attraction[] = [
     sensations: 'plus',
     restrictions: {},
     duree: '15 min',
-    plan: { x: 22, y: 112 },
+    plan: { x: 28, y: 52 },
     attenteBase: 5,
     pose: 'lecture',
     avis: [{ auteur: 'Marc', note: 4, texte: 'Un joli souvenir à ouvrir les jours où l’on doute.', ilYaJours: 15 }],
@@ -183,7 +183,7 @@ export const attractions: Attraction[] = [
     sensations: 'plusplus',
     restrictions: { accompagne: 'En équipe d’enfants, à partir de 3 joueurs' },
     duree: '30 min',
-    plan: { x: 64, y: 88 },
+    plan: { x: 89, y: 44 },
     attenteBase: 20,
     pose: 'communaute',
     avis: [{ auteur: 'Inès', note: 5, texte: 'Mon fils a donné la solution finale, il était aux anges.', ilYaJours: 2 }],
@@ -200,7 +200,7 @@ export const attractions: Attraction[] = [
     sensations: 'plus',
     restrictions: { accompagne: 'En équipe d’enfants, un animateur par équipe' },
     duree: '25 min',
-    plan: { x: 86, y: 98 },
+    plan: { x: 75, y: 35 },
     attenteBase: 15,
     pose: 'prise',
     avis: [{ auteur: 'Paul', note: 5, texte: 'Mes deux enfants ont bâti la cabane avec des copains rencontrés sur place.', ilYaJours: 8 }],

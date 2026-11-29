@@ -19,7 +19,12 @@ export interface Zone {
   /** Nom du badge de la zone. */
   badge: string
   description: string
-  rect: { x: number; y: number; l: number; h: number }
+  /** Contour de la zone sur le plan (commun/assets/plan-parc.jpg). */
+  contour: Point[]
+  /** Points de passage depuis l’allée centrale pour y entrer (itinéraire). */
+  acces: Point[]
+  /** Position du nom de la zone sur le plan. */
+  etiquette: Point
 }
 
 export interface Avis {

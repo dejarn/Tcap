@@ -13,7 +13,7 @@ Le périmètre fonctionnel de l'app vient du Google Doc « Fonctionnalités Paul
 ## 2. Données fictives (`commun/donnees/`)
 | Fichier | Contenu |
 |---|---|
-| `zones.ts` | les 4 zones (s’exprimer, agir, s’aimer, rejoindre) : nom, badge, description, rectangle sur le plan ; `MESSAGE_CRANS` |
+| `zones.ts` | les 4 zones (s’exprimer, agir, s’aimer, rejoindre) : nom, badge, description, contour, accès et étiquette sur le plan (`commun/assets/plan-parc.jpg`) ; `MESSAGE_CRANS` |
 | `attractions.ts` | les 10 ateliers du deck (docs/vision.md §3) : zone, description, défis par cran ou moment d’équipe, restrictions au-delà de la cible 6-10 ans (âge, taille), sensations, position sur le plan, attente de base, avis |
 | `lieux.ts` | restaurants, boutiques, toilettes, secours, infirmerie, parking, accueil : catégorie et position |
 | `spectacles.ts` | spectacles, animations et ateliers du jour (heures relatives à l'ouverture) |
