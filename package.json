@@ -1,0 +1,10 @@
+{
+  "name": "paulo-land",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": ["app"],
+  "scripts": {
+    "dev:app": "npm run dev -w app",
+    "build": "npm run build -w app"
+  }
+}

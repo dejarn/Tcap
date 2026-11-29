@@ -1,0 +1,11 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  @apply bg-fond font-texte text-texte antialiased;
+}
+
+:focus-visible {
+  @apply outline outline-2 outline-offset-2 outline-primaire;
+}
