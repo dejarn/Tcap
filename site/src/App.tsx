@@ -10,6 +10,7 @@ import {
   Footprints,
   Handshake,
   Heart,
+  Loader2,
   Map,
   Mic,
   Mountain,
@@ -30,16 +31,16 @@ import { spectacles } from '@commun/donnees/spectacles'
 import { BILLET_ENFANT, BILLET_PARENT, offresSpeciales } from '@commun/donnees/tarifs'
 import { LIBELLES_NIVEAU, MESSAGE_CRANS, NIVEAUX, zones } from '@commun/donnees/zones'
 import type { Niveau, ZoneId } from '@commun/types'
+import { CONTACT_DONNEES, ENVOI_REEL, inscrire, type Interet } from './inscription'
 import { Bouton, Carte, Etiquette, ListeCarte, Logo, Manuscrit, Mascotte, Pilule, Section, Surtitre, URL_APP } from './ui'
 
 // Landing page du parc (docs/frontend.md §4) : une seule page, sections ancrées.
 // Héros et sections « thème principal » = diapo 1 du deck ; sections de contenu = diapo 4 (docs/design.md §2).
 
 // Le parc n'est pas encore ouvert : pas de réservation sur le site, mais une inscription « Se tenir informé »
-// (carte du héros, ancre #informe) reprise en fin de page. Formulaire de démonstration : rien n'est envoyé.
+// (carte du héros, ancre #informe) reprise en fin de page. Les e-mails partent vers un Google Form (src/inscription.ts).
 const INFORME = '#informe'
 
-type Interet = 'journee' | 'anniversaire' | 'classe'
 const INTERETS: { id: Interet; libelle: string; icone: LucideIcon }[] = [
   { id: 'journee', libelle: 'Une journée en famille', icone: Ticket },
   { id: 'anniversaire', libelle: 'Un anniversaire', icone: PartyPopper },
@@ -53,13 +54,34 @@ const STYLES_INTERET = {
 type Choix = { interets: Interet[]; basculer: (i: Interet) => void }
 
 /** Inscription e-mail + centres d'intérêt facultatifs (puces cochables). Partagée par le héros et la fin de page. */
+type Etat = 'saisie' | 'envoi' | 'envoye' | 'erreur'
+
+const MESSAGES: Record<Exclude<Etat, 'envoi'>, string> = ENVOI_REEL
+  ? {
+      saisie: 'Un seul e-mail à l’ouverture, pas de publicité.',
+      envoye: 'Merci, c’est noté ! Nous vous écrirons dès l’ouverture des réservations.',
+      erreur: 'L’envoi n’a pas abouti. Vérifiez votre connexion et réessayez.',
+    }
+  : {
+      saisie: 'Un seul e-mail à l’ouverture, pas de publicité. Démo : rien n’est transmis.',
+      envoye: 'Merci ! Vous serez parmi les premiers prévenus. (Démo : aucune donnée n’a été envoyée.)',
+      erreur: 'L’envoi n’a pas abouti. Vérifiez votre connexion et réessayez.',
+    }
+
 function FormulaireInfo({ id, interets, basculer }: { id: string } & Choix) {
   const [email, setEmail] = useState('')
-  const [envoye, setEnvoye] = useState(false)
-  const envoyer = (e: FormEvent) => {
+  const [etat, setEtat] = useState<Etat>('saisie')
+  const envoyer = async (e: FormEvent) => {
     e.preventDefault()
-    setEnvoye(true)
-    setEmail('')
+    if (etat === 'envoi') return
+    setEtat('envoi')
+    try {
+      await inscrire(email.trim(), interets)
+      setEtat('envoye')
+      setEmail('')
+    } catch {
+      setEtat('erreur')
+    }
   }
   return (
     <form onSubmit={envoyer} className="flex flex-col gap-4 text-left">
@@ -75,14 +97,19 @@ function FormulaireInfo({ id, interets, basculer }: { id: string } & Choix) {
             value={email}
             onChange={(e) => {
               setEmail(e.target.value)
-              setEnvoye(false)
+              if (etat !== 'envoi') setEtat('saisie')
             }}
             placeholder="prenom@exemple.fr"
             autoComplete="email"
             className="min-h-12 min-w-0 flex-1 rounded-bouton border border-ligne bg-blanc px-5"
           />
-          <button type="submit" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-bouton bg-primaire px-6 font-bold text-blanc transition-colors hover:bg-primaire-fonce">
-            <Bell size={18} aria-hidden /> Me tenir informé
+          <button
+            type="submit"
+            disabled={etat === 'envoi'}
+            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-bouton bg-primaire px-6 font-bold text-blanc transition-colors hover:bg-primaire-fonce disabled:cursor-wait disabled:opacity-80"
+          >
+            {etat === 'envoi' ? <Loader2 size={18} aria-hidden className="animate-spin motion-reduce:animate-none" /> : <Bell size={18} aria-hidden />}
+            {etat === 'envoi' ? 'Envoi…' : 'Me tenir informé'}
           </button>
         </div>
       </div>
@@ -105,8 +132,14 @@ function FormulaireInfo({ id, interets, basculer }: { id: string } & Choix) {
           })}
         </div>
       </fieldset>
-      <p role="status" className="text-sm text-texte-doux">
-        {envoye ? 'Merci ! Vous serez parmi les premiers prévenus. (Démo : aucune donnée n’a été envoyée.)' : 'Un seul e-mail à l’ouverture, pas de publicité. Démo : rien n’est transmis.'}
+      <p role={etat === 'erreur' ? 'alert' : 'status'} className={`text-sm ${etat === 'erreur' ? 'font-bold text-texte' : 'text-texte-doux'}`}>
+        {etat === 'envoi' ? 'Envoi en cours…' : MESSAGES[etat]}
+      </p>
+      <p className="text-xs leading-relaxed text-texte-doux">
+        Votre e-mail sert uniquement à vous prévenir de l’ouverture du Tcap’Club. Désinscription à tout moment.{' '}
+        <a href="#confidentialite" onClick={() => document.getElementById('confidentialite')?.setAttribute('open', '')} className="underline">
+          Données personnelles
+        </a>
       </p>
     </form>
   )
@@ -548,6 +581,26 @@ function PiedDePage() {
           <a href={URL_APP} className="flex min-h-11 items-center rounded-bouton border-2 border-primaire px-4 font-bold text-primaire">Google Play (démo)</a>
         </div>
       </div>
+      <details id="confidentialite" className="mx-auto mt-6 max-w-6xl text-sm">
+        <summary className="flex min-h-11 cursor-pointer items-center font-bold">Données personnelles</summary>
+        <div className="flex max-w-3xl flex-col gap-2 pb-2 leading-relaxed text-texte-doux">
+          <p>
+            Le formulaire « Se tenir informé » recueille votre adresse e-mail et, si vous les cochez, vos centres d’intérêt (journée, anniversaire, sortie de classe). Ces données servent uniquement à vous prévenir de l’ouverture du Tcap’Club.
+          </p>
+          <p>
+            Elles sont enregistrées dans un formulaire Google (Google Forms), ne sont ni vendues ni partagées, et seront supprimées une fois l’ouverture annoncée.
+          </p>
+          {CONTACT_DONNEES && (
+            <p>
+              Pour vous désinscrire ou faire supprimer vos données à tout moment :{' '}
+              <a href={`mailto:${CONTACT_DONNEES}`} className="underline">
+                {CONTACT_DONNEES}
+              </a>
+              .
+            </p>
+          )}
+        </div>
+      </details>
       <p className="mx-auto mt-6 max-w-6xl text-xs text-texte-doux">Maquette Startup Weekend · Données, prix et lieux fictifs · Capy le capybara</p>
     </footer>
   )

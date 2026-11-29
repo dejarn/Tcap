@@ -47,7 +47,7 @@ Une **landing page** unique (`/`), desktop d'abord et responsive (bascule à 900
 | `#tarifs` | Tarifs | Trois cartes (« Nos trois entrées » du deck) : entrée famille (15 € par enfant, 7 € par parent), anniversaire (dès 28 €), classes et centres de loisirs (dès 10 €), présentés comme tarifs envisagés. Chaque bouton « Être prévenu » remonte à `#informe` et coche le centre d'intérêt correspondant |
 | `#mission` | Notre mission (dégradé ciel) | Pourquoi la confiance en soi, origine du projet (harcèlement scolaire en toile de fond, vocabulaire du CLAUDE.md), sans numéro d’aide |
 | `#infos` | Bon à savoir | Horaires, accès, accessibilité, FAQ (`infos.ts`) |
-| — | Prêts à oser ? (dégradé ciel) | Deuxième formulaire « Se tenir informé » (mêmes centres d'intérêt que celui du héros, rien n'est envoyé) |
+| — | Prêts à oser ? (dégradé ciel) | Deuxième formulaire « Se tenir informé » (mêmes centres d'intérêt que celui du héros). Les deux envoient à un Google Form (`site/src/inscription.ts`) : question « Adresse e-mail » et cases « Une journée en famille », « Un anniversaire », « Une sortie de classe » ; mention sous le bouton, détail « Données personnelles » (`#confidentialite`) en pied de page ; en local, mode démo |
 
 Pied de page (blanc) : logo du deck, « Cap ou pas cap ? », liens, boutons d'app fictifs, mention « Maquette : données fictives ». Le bouton de l'en-tête « Me tenir informé » mène à `#informe`.
 
@@ -92,7 +92,7 @@ La démo s'ouvre connectée sur la famille Guérin. « Se déconnecter » mène 
 ## 6. Scénario de démo cliquable
 État de départ : famille Guérin connectée, sans billet. **Réinitialiser la démo** (`/plus`) remet cet état.
 
-1. **Site** : héros et carte « Soyez les premiers prévenus ! » → « Les zones » → « Tarifs » → « Être prévenu pour un anniversaire » (remonte au formulaire, puce cochée) → e-mail → « Me tenir informé » (message de remerciement, rien n'est envoyé).
+1. **Site** : héros et carte « Soyez les premiers prévenus ! » → « Les zones » → « Tarifs » → « Être prévenu pour un anniversaire » (remonte au formulaire, puce cochée) → e-mail → « Me tenir informé » (en local, mode démo ; en production, vraie inscription dans le Google Form : utiliser une adresse de l'équipe).
 2. « Ouvrir l’app (démo) » depuis la section L’app : on montre le parc tel qu'il sera une fois ouvert.
 3. **App** : achat dans l'app (`/billets/acheter` → panier → paiement fictif) pour retrouver les billets dans `/billets`.
 4. Réserver l'atelier « Petits comédiens » (`/programme`).
