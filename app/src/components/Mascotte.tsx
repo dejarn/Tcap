@@ -1,4 +1,4 @@
-// Paulo le capybara : toujours décoratif (alt="", aria-hidden). Poses : docs/design.md §3.
+// Capy le capybara : toujours décoratif (alt="", aria-hidden). Poses : docs/design.md §3.
 const POSES = import.meta.glob('../../../commun/assets/mascotte/*.webp', { eager: true, import: 'default' }) as Record<string, string>
 
 const urlPose = (pose: string) =>

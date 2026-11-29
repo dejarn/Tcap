@@ -1,10 +1,8 @@
 import { useEffect, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { CreditCard, Loader2, ShoppingCart, Trash2 } from 'lucide-react'
-import { REMISE_PASS } from '@commun/donnees/tarifs'
 import Ecran from '../components/Ecran'
 import Mascotte from '../components/Mascotte'
-import { EncartPass } from '../components/metier'
 import { Autocollant, Bouton, Carte, Champ, Compteur, Manuscrit, Section } from '../components/ui'
 import { calculerPanier, trouverCode } from '../store/calculs'
 import { useNotifier, useStore, useToasts } from '../store/Store'
@@ -13,7 +11,7 @@ import { euros } from '../format'
 
 function Totaux() {
   const { etat } = useStore()
-  const t = calculerPanier(etat.panier, etat.codePromo, etat.abonnement !== null)
+  const t = calculerPanier(etat.panier, etat.codePromo)
   const code = trouverCode(etat.codePromo)
   return (
     <Carte className="flex flex-col gap-1 text-sm">
@@ -21,12 +19,6 @@ function Totaux() {
         <span>Sous-total</span>
         <span>{euros(t.sousTotal)}</span>
       </div>
-      {t.remisePass > 0 && (
-        <div className="flex justify-between text-succes">
-          <span>Remise Paulo Pass</span>
-          <span>-{euros(t.remisePass)}</span>
-        </div>
-      )}
       {t.remisePromo > 0 && code && (
         <div className="flex justify-between text-succes">
           <span>Code {code.code}</span>
@@ -45,10 +37,6 @@ export function Panier() {
   const { etat, dispatch } = useStore()
   const { afficher } = useToasts()
   const [saisie, setSaisie] = useState(etat.codePromo ?? '')
-  const abonne = etat.abonnement !== null
-  const avecPass = calculerPanier(etat.panier, etat.codePromo, true)
-  const sansPass = calculerPanier(etat.panier, etat.codePromo, false)
-  const economie = sansPass.total - avecPass.total
 
   const appliquer = () => {
     const code = trouverCode(saisie)
@@ -76,7 +64,7 @@ export function Panier() {
   }
 
   return (
-    <Ecran titre="Panier" retour pied={<Bouton vers="/paiement">Passer au paiement · {euros(calculerPanier(etat.panier, etat.codePromo, abonne).total)}</Bouton>}>
+    <Ecran titre="Panier" retour pied={<Bouton vers="/paiement">Passer au paiement · {euros(calculerPanier(etat.panier, etat.codePromo).total)}</Bouton>}>
       <Section titre="Articles">
         <Carte className="flex flex-col divide-y divide-ligne p-0">
           {etat.panier.map((a) => (
@@ -106,14 +94,11 @@ export function Panier() {
         </Carte>
       </Section>
 
-      {!abonne && economie > 0 && (
-        <EncartPass texte={`Avec le Paulo Pass, vous économisez ${euros(economie)} sur cette commande (-${REMISE_PASS} % sur les billets).`} />
-      )}
 
       <Section titre="Code promo">
         <div className="flex items-end gap-2">
           <div className="flex-1">
-            <Champ libelle="Votre code" valeur={saisie} onChange={setSaisie} placeholder="Ex. PAULO10" />
+            <Champ libelle="Votre code" valeur={saisie} onChange={setSaisie} placeholder="Ex. CAPY10" />
           </div>
           <Bouton onClick={appliquer} variante="secondaire" pleineLargeur={false}>
             Appliquer
@@ -214,7 +199,7 @@ export function Confirmation() {
         {billets && <Manuscrit className="text-3xl">Cap ou pas cap ?</Manuscrit>}
         <p>
           {billets
-            ? 'Vos billets sont dans l’app. Paulo a hâte de vous voir oser !'
+            ? 'Vos billets sont dans l’app. Capy a hâte de vous voir oser !'
             : 'Votre commande est payée. Vous recevrez une notification quand elle sera prête.'}
         </p>
       </div>

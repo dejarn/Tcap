@@ -17,7 +17,7 @@ export const ICONES_CATEGORIE: Record<CategorieLieu, LucideIcon> = {
 const STYLES_POINT: Record<CategorieLieu, string> = {
   attraction: 'fill-primaire',
   restaurant: 'fill-niveau-plusplus',
-  boutique: 'fill-zone-college',
+  boutique: 'fill-zone-rejoindre',
   toilettes: 'fill-secondaire',
   secours: 'fill-alerte',
   service: 'fill-info',
@@ -59,7 +59,6 @@ export default function PlanParc({ lieux, selection, onSelection, position, dest
       })}
       {/* Allées */}
       <path d={`M${ALLEE_X} 6 V${PLAN.hauteur} M4 ${ALLEE_Y} H96`} className="stroke-plan-allee" strokeWidth={2.6} fill="none" />
-      <ellipse cx={78} cy={104} rx={12} ry={6} className="fill-plan-eau" aria-hidden />
       <text x={ALLEE_X + 2} y={PLAN.hauteur - 2} fontSize={2.6} className="fill-texte-doux">
         Entrée
       </text>

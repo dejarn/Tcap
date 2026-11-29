@@ -3,8 +3,7 @@ import type { Allergene, Restaurant } from '../types'
 export const restaurants: Restaurant[] = [
   {
     id: 'cantine',
-    nom: 'La Cantine de Paulo',
-    zone: 'primaire',
+    nom: 'La Cantine de Capy',
     type: 'Restaurant familial',
     description: 'Des plats simples et gourmands, des chaises hautes et un coin calme.',
     horaires: '11:30 – 15:00',
@@ -23,7 +22,7 @@ export const restaurants: Restaurant[] = [
         categorie: 'Desserts',
         plats: [
           { id: 'compote', nom: 'Compote de pommes', description: 'Sans sucre ajouté', prix: 2.5, allergenes: [], vegetarien: true },
-          { id: 'cookie', nom: 'Cookie Paulo', description: 'Chocolat et noisettes', prix: 3, allergenes: ['gluten', 'lait', 'oeuf', 'fruits-a-coque'], vegetarien: true },
+          { id: 'cookie', nom: 'Cookie Capy', description: 'Chocolat et noisettes', prix: 3, allergenes: ['gluten', 'lait', 'oeuf', 'fruits-a-coque'], vegetarien: true },
         ],
       },
       {
@@ -33,11 +32,11 @@ export const restaurants: Restaurant[] = [
     ],
   },
   {
-    id: 'self',
-    nom: 'Le Self du collège',
-    zone: 'college',
-    type: 'Self-service',
-    description: 'On compose son plateau, on mange vite, on repart grimper.',
+    id: 'snack',
+    nom: 'Le Snack des Audacieux',
+    zone: 'agir',
+    type: 'Snack',
+    description: 'Sandwichs, wraps et boissons, à manger vite avant de repartir grimper.',
     horaires: '11:30 – 16:00',
     table: false,
     emporter: true,

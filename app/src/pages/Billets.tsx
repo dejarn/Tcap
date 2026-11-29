@@ -2,13 +2,12 @@ import { useState } from 'react'
 import { createPortal } from 'react-dom'
 import { useNavigate, useParams } from 'react-router-dom'
 import { differenceInHours, parseISO } from 'date-fns'
-import { Download, Gift, Maximize2, Ticket, XCircle, Zap } from 'lucide-react'
+import { Download, Gift, Maximize2, Ticket, XCircle } from 'lucide-react'
 import { CONDITIONS_ANNULATION, tauxRemboursement, typeBilletParId } from '@commun/donnees/tarifs'
 import type { Billet } from '@commun/types'
 import Ecran from '../components/Ecran'
 import Mascotte from '../components/Mascotte'
 import QrFictif from '@commun/composants/QrFictif'
-import { EncartPass } from '../components/metier'
 import { Bouton, Carte, Modale, Pastille, Section } from '../components/ui'
 import { useStore, useToasts } from '../store/Store'
 import { dateCourte, euros, jourVisite, pluriel } from '../format'
@@ -24,11 +23,6 @@ function CarteBillet({ billet }: { billet: Billet }) {
         <span className="text-sm first-letter:uppercase text-texte-doux">{jourVisite(billet.date)}</span>
       </div>
       <div className="flex flex-col items-end gap-1">
-        {type.coupeFile && (
-          <Pastille ton="info">
-            <Zap size={12} aria-hidden /> Coupe-file
-          </Pastille>
-        )}
         {billet.cadeau && (
           <Pastille>
             <Gift size={12} aria-hidden /> Cadeau
@@ -52,7 +46,7 @@ export function Billets() {
         <div className="flex flex-col items-center gap-3 py-6 text-center">
           <Mascotte pose="calendrier" taille="l" />
           <p className="font-semibold">Pas encore de billet</p>
-          <p className="text-sm text-texte-doux">Choisissez votre date : Paulo vous attend au parc.</p>
+          <p className="text-sm text-texte-doux">Choisissez votre date : Capy vous attend au parc.</p>
         </div>
       ) : (
         dates.map((d) => (
@@ -72,7 +66,6 @@ export function Billets() {
           ))}
         </Section>
       )}
-      {!etat.abonnement && <EncartPass />}
       {annules.length > 0 && (
         <Section titre="Billets annulés">
           {annules.map((b) => (

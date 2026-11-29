@@ -4,13 +4,17 @@ import {
   ArrowRight,
   ArrowUpRight,
   Award,
-  Backpack,
-  BookOpen,
   CalendarDays,
   Footprints,
+  Handshake,
+  Heart,
   Map,
+  Mic,
+  Mountain,
   Phone,
+  PartyPopper,
   Rocket,
+  School,
   Sprout,
   Ticket,
   Timer,
@@ -19,11 +23,11 @@ import {
   type LucideIcon,
 } from 'lucide-react'
 import { attractions } from '@commun/donnees/attractions'
+import { badgeDeZone } from '@commun/donnees/badges'
 import { acces, accessibilite, faq, horaires } from '@commun/donnees/infos'
-import { avantagesPass, formules } from '@commun/donnees/pass'
 import { spectacles } from '@commun/donnees/spectacles'
-import { REMISE_PASS, typesBillet } from '@commun/donnees/tarifs'
-import { LIBELLES_NIVEAU, NIVEAUX, zones } from '@commun/donnees/zones'
+import { BILLET_ENTREE, offresSpeciales } from '@commun/donnees/tarifs'
+import { LIBELLES_NIVEAU, MESSAGE_CRANS, NIVEAUX, zones } from '@commun/donnees/zones'
 import type { Niveau, ZoneId } from '@commun/types'
 import { Bouton, Carte, ListeCarte, Logo, Manuscrit, Mascotte, Pilule, Section, Surtitre, URL_APP } from './ui'
 
@@ -63,12 +67,14 @@ const TEXTES_NIVEAU: Record<Niveau, string> = {
 }
 const POSES_NIVEAU: Record<Niveau, string> = { plus: 'encouragement', plusplus: 'idee', plusplusplus: 'reussite' }
 
-const ICONES_ZONE: Record<ZoneId, LucideIcon> = { primaire: Backpack, college: BookOpen }
+const ICONES_ZONE: Record<ZoneId, LucideIcon> = { exprimer: Mic, agir: Mountain, aimer: Heart, rejoindre: Handshake }
 const TEXTES_ZONE: Record<ZoneId, string> = {
-  primaire: 'bg-zone-primaire-clair text-zone-primaire',
-  college: 'bg-zone-college-clair text-zone-college',
+  exprimer: 'bg-zone-exprimer-clair text-zone-exprimer',
+  agir: 'bg-zone-agir-clair text-zone-agir',
+  aimer: 'bg-zone-aimer-clair text-zone-aimer',
+  rejoindre: 'bg-zone-rejoindre-clair text-zone-rejoindre',
 }
-const POSES_ZONE: Record<ZoneId, string> = { primaire: 'encouragement', college: 'dialogue' }
+const POSES_ZONE: Record<ZoneId, string> = { exprimer: 'dialogue', agir: 'reussite', aimer: 'bienveillance', rejoindre: 'communaute' }
 
 function NiveauPastille({ niveau }: { niveau: Niveau }) {
   const Icone = ICONES_NIVEAU[niveau]
@@ -116,7 +122,7 @@ function Hero() {
           </h1>
           <Manuscrit className="text-4xl md:text-5xl">Cap ou pas cap ?</Manuscrit>
           <p className="max-w-lg text-lg leading-relaxed md:text-xl">
-            Le parc ludo-éducatif pour apprendre à oser, s’affirmer et croire en soi. Chaque attraction est un défi à son niveau : chacun choisit son cran, et chaque petit pas compte.
+            Le parc ludo-éducatif pour apprendre à oser, s’affirmer et croire en soi. Quatre zones, onze ateliers : chacun choisit son cran, et chaque petit pas compte.
           </p>
           <div className="flex flex-wrap gap-3">
             <Bouton href={RESERVER}>
@@ -141,20 +147,23 @@ function Concept() {
       id="concept"
       surtitre="Le concept"
       titre="Pas besoin d’être le plus fort pour être fier de soi."
-      intro="Les parcs classiques misent sur les sensations fortes. Tcap’Club mise sur le défi choisi : chaque attraction se vit à trois crans de confiance. On choisit le sien, on peut revenir monter d’un cran, et aucun cran ne vaut plus qu’un autre."
+      intro="Les parcs classiques misent sur les sensations fortes. Tcap’Club mise sur le défi choisi : chaque atelier se vit à trois crans de confiance. On choisit le sien, sans se comparer, et le badge se gagne en essayant."
     >
       <div className="grid gap-5 md:grid-cols-3">
         {NIVEAUX.map((n, i) => (
-          <Carte key={n} numero={i + 1} etiquette="badge « J’ai osé ! »" titre={TITRES_NIVEAU[n]} pose={POSES_NIVEAU[n]}>
+          <Carte key={n} numero={i + 1} etiquette="même badge" titre={TITRES_NIVEAU[n]} pose={POSES_NIVEAU[n]}>
             <NiveauPastille niveau={n} />
             <p className="leading-relaxed">{TEXTES_NIVEAU[n]}</p>
           </Carte>
         ))}
       </div>
-      <div className="mt-8 flex flex-wrap gap-3">
+      <p className="mt-6 max-w-3xl leading-relaxed">
+        Et si l’on n’ose pas tout de suite ? Essayer à sa façon compte aussi : le badge est le même. {MESSAGE_CRANS}
+      </p>
+      <div className="mt-6 flex flex-wrap gap-3">
         <Pilule>Pas de classement</Pilule>
         <Pilule>Pas de score comparé</Pilule>
-        <Pilule>Des badges pour avoir osé</Pilule>
+        <Pilule>Le badge se gagne en essayant</Pilule>
         <Pilule>Des défis à vivre en famille</Pilule>
       </div>
     </Section>
@@ -165,18 +174,18 @@ function Zones() {
   return (
     <Section
       id="zones"
-      surtitre="Deux zones, une par âge"
-      titre="Six défis. Mille façons de les vivre."
-      intro="Le parc est organisé en deux zones, une pour la primaire et une pour le collège. Chaque zone a ses attractions, son restaurant et ses coins calmes."
+      surtitre="4 zones · 11 ateliers · 4 badges"
+      titre="Quatre façons d’oser. Un badge pour chacune."
+      intro="Le parc est organisé en quatre zones : s’exprimer, agir, s’aimer et rejoindre. Chacune a ses ateliers, ouverts aux enfants de 4 à 14 ans et à leurs parents, et son badge à gagner en essayant."
       fond="blanc"
     >
       <div className="grid gap-5 md:grid-cols-2">
         {zones.map((z, i) => {
           const Icone = ICONES_ZONE[z.id]
           return (
-            <Carte key={z.id} numero={i + 1} etiquette="3 crans par défi" titre={z.nom} pose={POSES_ZONE[z.id]} ton={i === 1 ? 'vive' : 'normale'}>
+            <Carte key={z.id} numero={i + 1} etiquette={`badge « ${badgeDeZone(z.id).nom} »`} titre={`${z.nom} !`} pose={POSES_ZONE[z.id]} ton={i === 1 || i === 2 ? 'vive' : 'normale'}>
               <span className={`inline-flex w-fit items-center gap-1 rounded-pastille px-3 py-1 text-xs font-bold ${TEXTES_ZONE[z.id]}`}>
-                <Icone size={14} aria-hidden /> {z.ages}
+                <Icone size={14} aria-hidden /> {z.nom}
               </span>
               <p className="leading-relaxed text-texte-doux">{z.description}</p>
               <ListeCarte
@@ -205,8 +214,8 @@ function Zones() {
 const ETAPES: { titre: string; texte: string }[] = [
   { titre: 'Je choisis mon cran !', texte: '+, ++ ou +++ : personne ne choisit à ma place.' },
   { titre: 'J’ose !', texte: 'Un animateur accompagne, la famille encourage.' },
-  { titre: 'Je scanne !', texte: 'Le QR code à la sortie de l’attraction valide le défi dans l’app.' },
-  { titre: 'Je gagne un badge !', texte: 'Paulo fête chaque défi, quel que soit le cran.' },
+  { titre: 'Je scanne !', texte: 'Le QR code à la sortie de l’atelier valide le défi dans l’app.' },
+  { titre: 'Je gagne un badge !', texte: 'Capy fête chaque essai, quel que soit le cran.' },
 ]
 
 function CommentCaMarche() {
@@ -223,7 +232,7 @@ function CommentCaMarche() {
       </ol>
       <Carte ton="vive" etiquette="badge « Équipage »" titre="Les parents osent aussi !" pose="communaute" className="mt-5">
         <p className="max-w-2xl leading-relaxed">
-          Les moments en famille, comme la Rivière à radeaux, se vivent ensemble. L’enfant voit que tout le monde a le trac, et que l’on s’encourage.
+          Les moments en famille, comme l’Escape game coopératif ou Construire ensemble, se vivent ensemble. L’enfant voit que tout le monde a le trac, et que l’on s’encourage.
         </p>
       </Carte>
     </Section>
@@ -258,7 +267,7 @@ function TelephoneApercu() {
       <div className="flex items-center gap-3 rounded-petit bg-surface p-3 shadow-carte">
         <Mascotte pose="reussite" taille="s" />
         <div className="text-sm">
-          <p className="font-bold">Premier pas sur le pont</p>
+          <p className="font-bold">Grande Voix</p>
           <p className="text-texte-doux">Badge de Lou</p>
         </div>
       </div>
@@ -275,7 +284,7 @@ function App_() {
           <Surtitre fonce>L’app compagnon</Surtitre>
           <h2 className="font-affiche text-4xl font-bold leading-tight md:text-5xl">Toute la journée dans la poche.</h2>
           <p className="max-w-xl text-lg leading-relaxed">
-            Réservez vos billets, suivez les temps d’attente, composez votre planning et retrouvez les badges de chaque enfant. Le jour J, l’app vous guide d’une attraction à l’autre.
+            Réservez vos billets, suivez les temps d’attente, composez votre planning et retrouvez les badges de chaque enfant. Le jour J, l’app vous guide d’un atelier à l’autre.
           </p>
           <ul className="mt-2 flex flex-wrap gap-3">
             {FONCTIONS_APP.map(({ icone: Icone, libelle }) => (
@@ -324,36 +333,42 @@ function Programme() {
 }
 
 function Tarifs() {
-  const billets = typesBillet.filter((t) => t.id !== 'groupe' && t.id !== 'gratuit')
+  const ICONES_OFFRE = { anniversaire: PartyPopper, classe: School }
   return (
-    <Section id="tarifs" surtitre="Venez une fois. Revenez quand vous voulez." titre="À chacun sa formule.">
+    <Section id="tarifs" surtitre="Une journée, un anniversaire, une sortie de classe" titre="À chacun sa façon de venir.">
       <div className="grid gap-5 md:grid-cols-3">
-        {billets.map((t, i) => (
-          <Carte key={t.id} numero={i + 1} etiquette="billet daté" titre={`Billet ${t.nom}`} ton={i === 1 ? 'vive' : 'normale'}>
-            <p className="font-titre text-5xl font-semibold tracking-tight">{euros(t.prix)}</p>
-            <p className="leading-relaxed">{t.detail}. Valable la journée.</p>
-          </Carte>
-        ))}
+        <Carte numero={1} etiquette="tarif unique" titre={`${BILLET_ENTREE.nom} à la journée`} ton="vive" pose="accueil">
+          <p className="font-titre text-5xl font-semibold tracking-tight">{euros(BILLET_ENTREE.prix)}</p>
+          <p className="leading-relaxed">Par personne, toute la journée : les 4 zones et les 11 ateliers, à son cran.</p>
+          <div>
+            <Bouton href={RESERVER}>
+              Réserver <ArrowRight size={18} aria-hidden />
+            </Bouton>
+          </div>
+        </Carte>
+        {offresSpeciales.map((o, i) => {
+          const Icone = ICONES_OFFRE[o.id]
+          const prix = o.formules.map((f) => f.prix)
+          const min = Math.min(...prix)
+          const max = Math.max(...prix)
+          return (
+            <Carte key={o.id} numero={i + 2} etiquette={o.reglement === 'en-ligne' ? 'en ligne' : 'sur demande'} titre={o.nom}>
+              <p className="flex items-baseline gap-2 font-titre text-3xl font-semibold tracking-tight">
+                <Icone size={24} aria-hidden className="shrink-0 self-center text-primaire" />
+                {o.id === 'anniversaire' ? `Dès ${euros(min)}` : `${euros(min)} à ${euros(max)}`}
+              </p>
+              <p className="text-sm font-bold">par {o.participant}, à partir de {o.min}</p>
+              <p className="leading-relaxed">{o.accroche}</p>
+              <div>
+                <Bouton href={`${RESERVER}?offre=${o.id}`} variante="secondaire">
+                  {o.reglement === 'en-ligne' ? 'Réserver un anniversaire' : 'Faire une demande'} <ArrowRight size={18} aria-hidden />
+                </Bouton>
+              </div>
+            </Carte>
+          )
+        })}
       </div>
-      <p className="mt-4 text-sm text-texte-doux">
-        Gratuit pour les moins de 4 ans · Tarif groupe {euros(typesBillet.find((t) => t.id === 'groupe')!.prix)} par personne à partir de 10 · Prix indicatifs (maquette).
-      </p>
-
-      <Carte ton="vive" etiquette={`-${REMISE_PASS} % sur les billets`} titre="Paulo Pass : revenez oser toute l’année !" pose="idee" className="mt-8">
-        <ListeCarte items={avantagesPass.map((a) => ({ nom: a.titre, texte: a.texte }))} />
-        <div className="flex flex-wrap gap-3">
-          {formules.map((f) => (
-            <span key={f.id} className="rounded-pastille bg-blanc px-5 py-3 font-bold">
-              {f.nom} · {euros(f.prix)} {f.periode}
-            </span>
-          ))}
-        </div>
-        <div>
-          <Bouton href={`${RESERVER}?pass=annuel`}>
-            Réserver avec le Paulo Pass <ArrowRight size={18} aria-hidden />
-          </Bouton>
-        </div>
-      </Carte>
+      <p className="mt-4 text-sm text-texte-doux">Prix indicatifs (maquette). Les tarifs des parents et accompagnateurs sont en cours de réflexion.</p>
     </Section>
   )
 }
@@ -484,7 +499,7 @@ function PiedDePage() {
           <a href={URL_APP} className="flex min-h-11 items-center rounded-bouton border-2 border-primaire px-4 font-bold text-primaire">Google Play (démo)</a>
         </div>
       </div>
-      <p className="mx-auto mt-6 max-w-6xl text-xs text-texte-doux">Maquette Startup Weekend · Données, prix et lieux fictifs · Paulo le capybara</p>
+      <p className="mx-auto mt-6 max-w-6xl text-xs text-texte-doux">Maquette Startup Weekend · Données, prix et lieux fictifs · Capy le capybara</p>
     </footer>
   )
 }

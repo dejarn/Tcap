@@ -14,7 +14,6 @@ import { Attractions, FicheAttraction, Parc } from './pages/Decouverte'
 import Notifications from './pages/Notifications'
 import Oser from './pages/Oser'
 import { Confirmation, Paiement, Panier } from './pages/Paiement'
-import Pass from './pages/Pass'
 import Plus from './pages/Plus'
 import { Planning, Programme } from './pages/Programme'
 import { Boutique, FicheRestaurant, Restaurants } from './pages/Restauration'
@@ -68,7 +67,6 @@ export default function App() {
         <Route path="/boutique" element={<Boutique />} />
         <Route path="/services" element={<Services />} />
         <Route path="/badges" element={<Badges />} />
-        <Route path="/pass" element={<Pass />} />
         <Route path="/visite/fin" element={<FinVisite />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

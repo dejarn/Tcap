@@ -20,25 +20,23 @@ export default function Achat() {
   const naviguer = useNavigate()
   const [etape, setEtape] = useState(0)
   const [date, setDate] = useState<string | null>(null)
-  const [quantites, setQuantites] = useState<Record<TypeBilletId, number>>({ adulte: 0, enfant: 0, gratuit: 0, groupe: 0, vip: 0 })
+  // Tarif unique : par défaut, une entrée par membre de la famille.
+  const [quantites, setQuantites] = useState<Record<TypeBilletId, number>>({ entree: etat.famille.length })
   const [offrir, setOffrir] = useState(false)
   const [pour, setPour] = useState('')
   const [message, setMessage] = useState('')
 
   const nombre = Object.values(quantites).reduce((s, n) => s + n, 0)
-  const groupeInvalide = quantites.groupe > 0 && quantites.groupe < 10
 
   /** Titulaires : d'abord les membres de la famille, puis des invités. */
   const articles = useMemo<Omit<ArticlePanier, 'id'>[]>(() => {
-    const parents = etat.famille.filter((m) => m.role === 'parent').map((m) => m.prenom)
-    const enfants = etat.famille.filter((m) => m.role === 'enfant').map((m) => m.prenom)
+    const membres = etat.famille.map((m) => m.prenom)
     let invite = 1
-    const nommer = (liste: string[], i: number) => (offrir ? `Invité ${invite++}` : liste[i] ?? `Invité ${invite++}`)
+    const nommer = (i: number) => (offrir ? `Invité ${invite++}` : membres[i] ?? `Invité ${invite++}`)
     return typesBillet
       .filter((t) => quantites[t.id] > 0)
       .map((t) => {
-        const source = t.id === 'adulte' ? parents : t.id === 'enfant' || t.id === 'gratuit' ? enfants : []
-        const titulaires = Array.from({ length: quantites[t.id] }, (_, i) => nommer(source, i))
+        const titulaires = Array.from({ length: quantites[t.id] }, (_, i) => nommer(i))
         return {
           source: 'billets' as const,
           libelle: `Billet ${t.nom}`,
@@ -52,7 +50,7 @@ export default function Achat() {
 
   const sousTotal = articles.reduce((s, a) => s + a.prixUnitaire * a.quantite, 0)
 
-  const suivantPossible = etape === 0 ? date !== null : etape === 1 ? nombre > 0 && !groupeInvalide : true
+  const suivantPossible = etape === 0 ? date !== null : etape === 1 ? nombre > 0 : true
 
   const valider = () => {
     dispatch({ type: 'AJOUTER_AU_PANIER', articles })
@@ -121,7 +119,7 @@ export default function Achat() {
 
       {etape === 1 && (
         <>
-          <Section titre="Types de billets">
+          <Section titre="Combien d’entrées ?">
             <Carte className="flex flex-col divide-y divide-ligne p-0">
               {typesBillet.map((t) => (
                 <div key={t.id} className="flex items-center justify-between gap-2 px-4 py-3">
@@ -130,11 +128,10 @@ export default function Achat() {
                     <span className="text-sm text-texte-doux">{t.detail}</span>
                     <span className="text-sm font-semibold">{t.prix === 0 ? 'Gratuit' : euros(t.prix)}</span>
                   </div>
-                  <Compteur libelle={t.nom} valeur={quantites[t.id]} onChange={(v) => setQuantites({ ...quantites, [t.id]: v })} max={t.id === 'groupe' ? 40 : 10} />
+                  <Compteur libelle={t.nom} valeur={quantites[t.id]} onChange={(v) => setQuantites({ ...quantites, [t.id]: v })} max={10} />
                 </div>
               ))}
             </Carte>
-            {groupeInvalide && <p className="text-sm text-alerte">Le tarif groupe s’applique à partir de 10 personnes.</p>}
           </Section>
           <Carte className="flex flex-col gap-3">
             <Interrupteur
@@ -180,7 +177,7 @@ export default function Achat() {
               </div>
             </Carte>
           </Section>
-          <p className="text-sm text-texte-doux">Code promo et Paulo Pass s’appliquent à l’étape suivante, dans le panier.</p>
+          <p className="text-sm text-texte-doux">Le code promo s’applique à l’étape suivante, dans le panier.</p>
         </>
       )}
     </Ecran>

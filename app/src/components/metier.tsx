@@ -1,21 +1,15 @@
 import { Link } from 'react-router-dom'
 import { Clock, Sparkles } from 'lucide-react'
 import { badgeParId } from '@commun/donnees/badges'
-import { REMISE_PASS } from '@commun/donnees/tarifs'
 import type { Attraction } from '@commun/types'
 import Mascotte from './Mascotte'
-import { NiveauBadge, ZoneBadge } from './Niveau'
-import { Autocollant, Bouton, Carte, Manuscrit, Surtitre } from './ui'
+import { NiveauBadge, STYLES_ZONE, ZoneBadge } from './Niveau'
+import { Autocollant, Bouton, Manuscrit, Surtitre } from './ui'
 
-/** Visuel d'attraction : la pose de Paulo sur un fond de zone (en attendant les photos). */
-const FONDS_ZONE = {
-  primaire: 'bg-zone-primaire-clair',
-  college: 'bg-zone-college-clair',
-}
-
+/** Visuel d'attraction : la pose de Capy sur un fond de zone (en attendant les photos). */
 export function VisuelAttraction({ attraction, hauteur = 'h-28' }: { attraction: Attraction; hauteur?: 'h-28' | 'h-44' }) {
   return (
-    <div className={`flex items-end justify-center overflow-hidden rounded-carte ${FONDS_ZONE[attraction.zone]} ${hauteur}`}>
+    <div className={`flex items-end justify-center overflow-hidden rounded-carte ${STYLES_ZONE[attraction.zone].visuel} ${hauteur}`}>
       <Mascotte pose={attraction.pose} taille={hauteur === 'h-44' ? 'l' : 'm'} />
     </div>
   )
@@ -24,7 +18,7 @@ export function VisuelAttraction({ attraction, hauteur = 'h-28' }: { attraction:
 export function CarteAttraction({ attraction, attente }: { attraction: Attraction; attente?: number }) {
   return (
     <Link to={`/attractions/${attraction.id}`} className="flex gap-3 rounded-carte bg-surface p-3 shadow-carte">
-      <div className={`flex h-20 w-20 shrink-0 items-end justify-center overflow-hidden rounded-petit ${FONDS_ZONE[attraction.zone]}`}>
+      <div className={`flex h-20 w-20 shrink-0 items-end justify-center overflow-hidden rounded-petit ${STYLES_ZONE[attraction.zone].visuel}`}>
         <Mascotte pose={attraction.pose} taille="s" />
       </div>
       <div className="flex min-w-0 flex-1 flex-col gap-1">
@@ -45,20 +39,9 @@ export function CarteAttraction({ attraction, attente }: { attraction: Attractio
   )
 }
 
-export function EncartPass({ texte }: { texte?: string }) {
-  return (
-    <Carte ton="vive" etiquette="toute l’année" titre="Paulo Pass" pose="idee">
-      <p className="text-sm leading-relaxed">{texte ?? `-${REMISE_PASS} % sur les billets, coupe-file et ateliers en priorité.`}</p>
-      <Bouton vers="/pass" pleineLargeur={false}>
-        Découvrir le Pass
-      </Bouton>
-    </Carte>
-  )
-}
-
 /**
  * Célébration plein écran d'un ou plusieurs badges gagnés.
- * Paulo tutoie l'enfant nommé, et dit « vous » quand c'est toute la famille (docs/design.md §4).
+ * Capy tutoie l'enfant nommé, et dit « vous » quand c'est toute la famille (docs/design.md §4).
  */
 export function BadgeGagne({ badgeIds, prenom, collectif = false, onFermer }: { badgeIds: string[]; prenom: string; collectif?: boolean; onFermer: () => void }) {
   const liste = badgeIds.map(badgeParId)
@@ -87,7 +70,7 @@ export function BadgeGagne({ badgeIds, prenom, collectif = false, onFermer }: { 
       ) : (
         <p className="text-texte-doux">Encore un petit pas de plus. Chaque fois compte !</p>
       )}
-      <p className="text-sm">{collectif ? 'Paulo est fier de vous.' : 'Paulo est fier de toi.'}</p>
+      <p className="text-sm">{collectif ? 'Capy est fier de vous.' : 'Capy est fier de toi.'}</p>
       <div className="w-full">
         <Bouton onClick={onFermer}>Continuer</Bouton>
       </div>

@@ -2,20 +2,20 @@
 export const horaires = {
   ouverture: '10:00',
   fermeture: '19:00',
-  jours: 'Ouvert tous les jours d’avril à novembre, les week-ends et vacances scolaires en hiver.',
+  jours: 'Parc couvert, ouvert toute l’année : mercredi, week-end et tous les jours pendant les vacances scolaires.',
 }
 
 export const presentation = {
   titre: 'Tcap’Club',
   texte:
-    'Un parc où chaque attraction est un défi à oser, à son niveau. Deux zones par âge, primaire et collège, une échelle de confiance de + à +++, et Paulo le capybara pour encourager chaque petit pas.',
-  adresse: '1 allée du Capybara, 44700 Orvault (adresse fictive)',
+    'Le parc ludo-éducatif pour apprendre à oser, s’affirmer et croire en soi. Quatre zones (s’exprimer, agir, s’aimer, rejoindre), onze ateliers à vivre à son cran, quatre badges à gagner en essayant, et Capy le capybara pour encourager chaque petit pas.',
+  adresse: 'Orvault Forum, 44700 Orvault (local pilote, adresse à confirmer)',
 }
 
 export const acces = [
-  { mode: 'Voiture', texte: 'Périphérique nantais, sortie Orvault, parking de 800 places sur place.' },
-  { mode: 'Train', texte: 'Gare de Nantes, puis navette gratuite toutes les 20 min.' },
-  { mode: 'Tram et bus', texte: 'Tram ligne 3 jusqu’à Orvault, puis bus jusqu’à l’arrêt « Tcap’Club ».' },
+  { mode: 'Voiture', texte: 'Périphérique nantais, sortie Orvault, stationnement sur place.' },
+  { mode: 'Train', texte: 'Gare de Nantes, puis tram jusqu’à Orvault.' },
+  { mode: 'Tram et bus', texte: 'Tram et bus à quelques minutes à pied du parc.' },
   { mode: 'Vélo', texte: 'Piste cyclable depuis le centre-ville, abri vélos à l’entrée.' },
 ]
 
@@ -24,7 +24,7 @@ export const accessibilite = [
   'Fauteuils roulants et poussettes en location à l’entrée.',
   'Casques anti-bruit prêtés gratuitement à l’accueil.',
   'Un espace calme dans chaque zone.',
-  'Accès prioritaire aux attractions pour les visiteurs en situation de handicap et leurs accompagnants.',
+  'Accès prioritaire aux ateliers pour les visiteurs en situation de handicap et leurs accompagnants.',
 ]
 
 export const locations = [
@@ -38,9 +38,10 @@ export const parking = { prix: 10, prixSurPlace: 12 }
 export const faq = [
   { q: 'Faut-il réserver sa date ?', r: 'Oui, les billets sont datés. Vous pouvez changer de date une fois gratuitement.' },
   { q: 'Mon enfant n’ose pas, que se passe-t-il ?', r: 'Rien du tout ! Chacun choisit son cran, et on peut revenir plus tard. Regarder, c’est déjà un premier pas.' },
-  { q: 'Peut-on pique-niquer ?', r: 'Oui, des aires de pique-nique sont prévues dans chaque zone.' },
+  { q: 'Peut-on pique-niquer ?', r: 'Oui, un espace pique-nique est prévu près de la Cantine de Capy.' },
   { q: 'Les animaux sont-ils acceptés ?', r: 'Seuls les chiens d’assistance sont acceptés.' },
-  { q: 'Comment fonctionne le coupe-file ?', r: 'Avec le billet VIP ou le Paulo Pass, réservez un créneau dans l’app et présentez-vous à l’entrée coupe-file.' },
+  { q: 'Combien coûte l’entrée ?', r: 'Pour l’instant, un tarif unique de 16 € par personne, valable toute la journée.' },
+  { q: 'Peut-on fêter un anniversaire ou venir avec sa classe ?', r: 'Oui ! Les anniversaires se réservent en ligne dès 28 € par enfant. Pour les classes et centres de loisirs, de 10 à 45 € par élève, envoyez une demande depuis la page de réservation.' },
 ]
 
 export const reponsesAssistance = [

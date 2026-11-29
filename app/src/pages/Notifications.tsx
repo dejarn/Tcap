@@ -21,7 +21,7 @@ const STYLES_TYPE: Record<TypeNotification, string> = {
   fermeture: 'bg-alerte-clair text-alerte',
   securite: 'bg-alerte-clair text-alerte',
   attente: 'bg-succes-clair text-succes',
-  spectacle: 'bg-zone-college-clair text-zone-college',
+  spectacle: 'bg-zone-rejoindre-clair text-zone-rejoindre',
   meteo: 'bg-info-clair text-info',
   promo: 'bg-niveau-plusplus-clair text-niveau-plusplus',
   reservation: 'bg-secondaire-clair text-primaire',

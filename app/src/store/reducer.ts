@@ -23,7 +23,6 @@ export const etatInitial = (): Etat => ({
   commandes: commandesPassees,
   panier: [],
   codePromo: null,
-  abonnement: null,
   defis: [],
   badgesGagnes: [],
   reservations: [],
@@ -87,7 +86,7 @@ export function reducer(etat: Etat, action: Action): Etat {
       return { ...etat, codePromo: action.code }
     case 'PAYER': {
       if (etat.panier.length === 0) return etat
-      const totaux = calculerPanier(etat.panier, etat.codePromo, etat.abonnement !== null)
+      const totaux = calculerPanier(etat.panier, etat.codePromo)
       const billets: Billet[] = etat.panier.flatMap((a) =>
         a.billet
           ? a.billet.titulaires.map((titulaire) => ({
@@ -118,7 +117,7 @@ export function reducer(etat: Etat, action: Action): Etat {
         date: maintenant,
         libelle,
         total: totaux.total,
-        remise: totaux.remisePass + totaux.remisePromo,
+        remise: totaux.remisePromo,
         articles: etat.panier.map((a) => ({ libelle: a.libelle, quantite: a.quantite, prix: a.prixUnitaire })),
         statut: 'payee',
       }
@@ -152,10 +151,6 @@ export function reducer(etat: Etat, action: Action): Etat {
         ),
       }
     }
-    case 'SOUSCRIRE_PASS':
-      return { ...etat, abonnement: { formule: action.formule, depuis: maintenant } }
-    case 'RESILIER_PASS':
-      return { ...etat, abonnement: null }
     case 'RESERVER':
       return { ...etat, reservations: [...etat.reservations, { ...action.reservation, id: nouvelId('resa') }] }
     case 'ANNULER_RESERVATION':

@@ -62,7 +62,7 @@ export function useAlerteTour() {
         notifier({
           type: 'reservation',
           titre: 'Votre tour approche',
-          texte: `${nomAttraction} : présentez-vous à l’entrée coupe-file dans 10 min.`,
+          texte: `${nomAttraction} : présentez-vous à l’entrée de l’atelier dans 10 min.`,
         }),
       8000,
     )

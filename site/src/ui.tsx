@@ -16,7 +16,7 @@ const urlPose = (pose: string) =>
 
 const TAILLES_MASCOTTE = { s: 'h-14 w-14', m: 'h-20 w-20', l: 'h-40 w-40', xl: 'h-64 w-64 md:h-96 md:w-96' }
 
-/** Paulo le capybara : toujours décoratif. */
+/** Capy le capybara : toujours décoratif. */
 export function Mascotte({ pose, taille = 'm', className = '' }: { pose: string; taille?: keyof typeof TAILLES_MASCOTTE; className?: string }) {
   return <img src={urlPose(pose)} alt="" aria-hidden className={`object-contain ${TAILLES_MASCOTTE[taille]} ${className}`} />
 }
@@ -43,7 +43,7 @@ const STYLES_CARTE = { normale: 'bg-surface', vive: 'bg-secondaire' }
 
 /**
  * Carte de contenu de la diapo 4 : fond pâle (ou ciel pour la carte mise en avant), grands coins,
- * en-tête « 01 » + étiquette, titre manuscrit avec Paulo à droite, puis le contenu.
+ * en-tête « 01 » + étiquette, titre manuscrit avec Capy à droite, puis le contenu.
  */
 export function Carte({
   numero,

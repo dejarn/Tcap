@@ -1,13 +1,12 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { CalendarClock, Sparkles, Zap } from 'lucide-react'
+import { CalendarClock, Sparkles } from 'lucide-react'
 import { attractions } from '@commun/donnees/attractions'
 import { zones } from '@commun/donnees/zones'
 import type { Attraction, ZoneId } from '@commun/types'
 import Ecran from '../components/Ecran'
 import { NiveauBadge, ZoneBadge } from '../components/Niveau'
-import { Bouton, Carte, Modale, Pastille, Puces, Section } from '../components/ui'
-import { coupeFileRestants } from '../store/calculs'
+import { Carte, Modale, Pastille, Puces, Section } from '../components/ui'
 import { useStore, useToasts } from '../store/Store'
 import { useAlerteTour, useTempsAttente } from '../store/simulations'
 
@@ -31,19 +30,18 @@ export default function Attente() {
   const [tri, setTri] = useState<Tri>('attente')
   const [zone, setZone] = useState<FiltreZone>('toutes')
   const [choix, setChoix] = useState<Attraction | null>(null)
-  const restants = coupeFileRestants(etat)
 
   const liste = attractions
     .filter((a) => zone === 'toutes' || a.zone === zone)
     .sort((a, b) => (tri === 'attente' ? attentes[a.id] - attentes[b.id] : a.nom.localeCompare(b.nom)))
   const suggestions = [...attractions].sort((a, b) => attentes[a.id] - attentes[b.id]).slice(0, 3)
 
-  const reserver = (a: Attraction, type: 'coupe-file' | 'creneau', heure: string) => {
+  const reserver = (a: Attraction, heure: string) => {
     dispatch({
       type: 'RESERVER',
-      reservation: { type, ref: a.id, libelle: `${type === 'coupe-file' ? 'Coupe-file' : 'Créneau'} · ${a.nom}`, heure },
+      reservation: { type: 'creneau', ref: a.id, libelle: `Créneau · ${a.nom}`, heure },
     })
-    afficher(type === 'coupe-file' ? 'Coupe-file réservé' : 'Créneau réservé', `${a.nom} à ${heure}. On vous prévient quand votre tour approche.`)
+    afficher('Créneau réservé', `${a.nom} à ${heure}. On vous prévient quand votre tour approche.`)
     alerteTour(a.nom)
     setChoix(null)
   }
@@ -86,7 +84,7 @@ export default function Attente() {
       <div className="flex flex-col gap-2">
         {liste.map((a) => {
           const min = attentes[a.id]
-          const reservee = etat.reservations.find((r) => r.ref === a.id && (r.type === 'coupe-file' || r.type === 'creneau'))
+          const reservee = etat.reservations.find((r) => r.ref === a.id && r.type === 'creneau')
           return (
             <Carte key={a.id} className="flex items-center gap-3 p-3">
               <span className={`flex h-14 w-14 shrink-0 flex-col items-center justify-center rounded-petit ${STYLES_ATTENTE[niveauAttente(min)]}`}>
@@ -120,28 +118,12 @@ export default function Attente() {
               <p className="text-sm text-texte-doux">Revenez à l’heure choisie, l’attente sera réduite.</p>
               <div className="grid grid-cols-3 gap-2">
                 {CRENEAUX.map((h) => (
-                  <button key={h} type="button" onClick={() => reserver(choix, 'creneau', h)} className="min-h-11 rounded-bouton border border-ligne">
+                  <button key={h} type="button" onClick={() => reserver(choix, h)} className="min-h-11 rounded-bouton border border-ligne">
                     {h}
                   </button>
                 ))}
               </div>
             </Section>
-            {choix.coupeFile && (
-              <Section titre="Coupe-file">
-                {restants === 0 ? (
-                  <>
-                    <p className="text-sm text-texte-doux">Avec le Paulo Pass ou un billet VIP, passez sans attendre.</p>
-                    <Bouton vers="/pass" variante="secondaire">
-                      Découvrir le Paulo Pass
-                    </Bouton>
-                  </>
-                ) : (
-                  <Bouton onClick={() => reserver(choix, 'coupe-file', 'dans 20 min')}>
-                    <Zap size={18} aria-hidden /> Coupe-file ({restants === 'illimite' ? 'illimité' : `${restants} restant${restants > 1 ? 's' : ''}`})
-                  </Bouton>
-                )}
-              </Section>
-            )}
           </>
         )}
       </Modale>

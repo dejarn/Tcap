@@ -1,14 +1,12 @@
-import type { Badge } from '../types'
+import type { Badge, ZoneId } from '../types'
 
-// Un badge par attraction (quel que soit le cran), un badge de progression, un badge famille.
+// 4 badges, un par zone (docs/pitch.md §3) : ils se gagnent en essayant, quel que soit le cran.
 export const badges: Badge[] = [
-  { id: 'b-pont', nom: 'Premier pas sur le pont', pose: 'encouragement', condition: 'Traverser Le Pont qui tangue', attractionId: 'pont', type: 'attraction' },
-  { id: 'b-tunnel', nom: 'Explorateur du tunnel', pose: 'ecoute', condition: 'Traverser Le Tunnel des bruits', attractionId: 'tunnel', type: 'attraction' },
-  { id: 'b-scene', nom: 'Voix de la Grande Scène', pose: 'dialogue', condition: 'Passer sur La Grande Scène', attractionId: 'scene', type: 'attraction' },
-  { id: 'b-mur', nom: 'Grimpeur courageux', pose: 'reussite', condition: 'Grimper Le Mur des grimpeurs', attractionId: 'mur', type: 'attraction' },
-  { id: 'b-tyrolienne', nom: 'Envol de Paulo', pose: 'idee', condition: 'Se lancer sur La Tyrolienne', attractionId: 'tyrolienne', type: 'attraction' },
-  { id: 'b-radeaux', nom: 'Équipage soudé', pose: 'communaute', condition: 'Moment en famille sur La Rivière à radeaux', attractionId: 'radeaux', type: 'famille' },
-  { id: 'b-cran', nom: 'J’ai monté d’un cran', pose: 'reussite', condition: 'Refaire une attraction au cran au-dessus', type: 'cran' },
+  { id: 'b-exprimer', nom: 'Grande Voix', pose: 'dialogue', condition: 'Essayer un atelier de la zone Oser s’exprimer', zone: 'exprimer' },
+  { id: 'b-agir', nom: 'Pas Cap ? Si !', pose: 'reussite', condition: 'Essayer un atelier de la zone Oser agir', zone: 'agir' },
+  { id: 'b-aimer', nom: 'Bien dans mes Pattes', pose: 'bienveillance', condition: 'Essayer un atelier de la zone Oser s’aimer', zone: 'aimer' },
+  { id: 'b-rejoindre', nom: 'Équipage', pose: 'communaute', condition: 'Essayer un atelier de la zone Oser rejoindre', zone: 'rejoindre' },
 ]
 
 export const badgeParId = (id: string) => badges.find((b) => b.id === id)!
+export const badgeDeZone = (zone: ZoneId) => badges.find((b) => b.zone === zone)!

@@ -4,9 +4,8 @@ import type {
   Billet,
   Commande,
   DefiReleve,
-  Formule,
   Membre,
-  Niveau,
+  Releve,
   Notification,
   Point,
   Reservation,
@@ -44,7 +43,6 @@ export interface Etat {
   commandes: Commande[]
   panier: ArticlePanier[]
   codePromo: string | null
-  abonnement: { formule: Formule['id']; depuis: string } | null
   defis: DefiReleve[]
   badgesGagnes: BadgeGagne[]
   reservations: Reservation[]
@@ -71,11 +69,9 @@ export type Action =
   | { type: 'APPLIQUER_CODE'; code: string | null }
   | { type: 'PAYER'; commandeId: string }
   | { type: 'ANNULER_BILLET'; id: string; taux: number }
-  | { type: 'SOUSCRIRE_PASS'; formule: Formule['id'] }
-  | { type: 'RESILIER_PASS' }
   | { type: 'RESERVER'; reservation: Omit<Reservation, 'id'> }
   | { type: 'ANNULER_RESERVATION'; id: string }
-  | { type: 'RELEVER_DEFI'; membreId: string; attractionId: string; niveau: Niveau | 'famille' }
+  | { type: 'RELEVER_DEFI'; membreId: string; attractionId: string; niveau: Releve }
   | { type: 'CHOISIR_MEMBRE'; id: string }
   | { type: 'BASCULER_FAVORI'; cle: string }
   | { type: 'POUSSER_NOTIFICATION'; notification: Omit<Notification, 'id' | 'date' | 'lue'> }

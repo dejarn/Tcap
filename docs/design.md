@@ -8,7 +8,7 @@
 
 ## 1. Ce qui est décidé
 - **Nom du parc** : « Tcap’Club » (apostrophe typographique ’, C majuscule, comme sur le logo). Signature : « Cap ou pas cap ? ». Promesse de couverture : « Agir ensemble, en confiance. »
-- **Marque et mascotte** : Paulo le capybara (« Capy » dans le deck). Il est calme, bienveillant et à l'aise partout : il encourage, il ne se moque jamais.
+- **Mascotte** : Capy le capybara (diapo 6 du deck : « Capy, la mascotte de la confiance »). Calme olympien, bien dans sa peau et à l'aise partout : il encourage, il ne se moque jamais. « Paulo » reste le nom du projet d'origine.
 - **Ton** : chaleureux et ludique, lisible et rassurant pour les parents.
 - **Portée** : le site vitrine et l'app appliquent tout le design system. Ils partagent les jetons (`commun/theme.ts`) et les briques de marque (`commun/composants/Marque.tsx`, §2.3).
 
@@ -44,7 +44,7 @@ Tous les jetons sont dans `commun/theme.ts`, importé dans les deux `tailwind.co
 ### 2.3 Composants (site : `site/src/ui.tsx`)
 - **Couverture** (héros, diapo 1) : dégradé ciel ; à gauche surtitre, titre serif sur deux lignes, « Cap ou pas cap ? » manuscrit, texte, boutons ; à droite le capybara 3D (`accueil`), très grand.
 - **Section** (diapo 4) : surtitre bleu, titre sans-serif, intro en `texte.doux`, contenu. Fonds : `fond` (par défaut) et `blanc` en alternance ; `degrade` pour les sections « thème principal » (le titre passe alors en serif).
-- **Carte** (diapo 4) : fond `surface` (ou `secondaire` avec `ton="vive"` pour la carte du milieu), coins de 24 px (`rounded-carte`), pas d'ombre (un filet `ligne` à peine visible, `shadow-carte`). Anatomie : en-tête « 01 » à gauche et **étiquette** manuscrite orange à droite ; **titre manuscrit** avec une pose de Paulo à droite ; puis le contenu.
+- **Carte** (diapo 4) : fond `surface` (ou `secondaire` avec `ton="vive"` pour la carte du milieu), coins de 24 px (`rounded-carte`), pas d'ombre (un filet `ligne` à peine visible, `shadow-carte`). Anatomie : en-tête « 01 » à gauche et **étiquette** manuscrite orange à droite ; **titre manuscrit** avec une pose de Capy à droite ; puis le contenu.
 - **ListeCarte** : liste à puces de la diapo 4, nom en gras puis « : » et le texte.
 - **Boutons** : pilules. Principal : fond `primaire`, texte blanc. Secondaire : contour bleu 2 px, texte bleu, fond blanc.
 - **Pilule** : fond blanc, texte encre, filet `ligne`.
@@ -54,7 +54,7 @@ Tous les jetons sont dans `commun/theme.ts`, importé dans les deux `tailwind.co
 
 ### 2.4 Briques partagées et app (`commun/composants/Marque.tsx`, `app/src/components/ui.tsx`)
 - **Partagées** par le site et l'app : `Logo`, `Manuscrit`, `Surtitre`, `Numero`, `Etiquette`, `Autocollant` (manuscrit, tailles `s` et `m`). `site/src/ui.tsx` et `app/src/components/ui.tsx` les ré-exportent.
-- **Couverture** (app) : version mobile du héros, en haut d'écran, pleine largeur : dégradé ciel, surtitre foncé, titre serif, « Cap ou pas cap ? » (prop `signature`), pose de Paulo à droite. Accueil, jour J, Paulo Pass, Le parc, fin de visite. La confirmation de réservation et le badge gagné reprennent le même dégradé.
+- **Couverture** (app) : version mobile du héros, en haut d'écran, pleine largeur : dégradé ciel, surtitre foncé, titre serif, « Cap ou pas cap ? » (prop `signature`), pose de Capy à droite. Accueil, jour J, Le parc, fin de visite. La confirmation de réservation et le badge gagné reprennent le même dégradé.
 - **Carte** (app) : mêmes props que celle du site (`numero`, `etiquette`, `titre` manuscrit, `pose`, `ton="vive"`), en plus de `vers` pour une carte cliquable. Pas de numéro sur les cartes d'enfants (pas de classement).
 - **Section** (app) : `surtitre` bleu facultatif au-dessus du titre Lexend.
 - **Boutons, puces, champs** : pilules du site (principal bleu, secondaire contour bleu 2 px ; puce inactive blanche à filet `ligne`).
@@ -70,9 +70,9 @@ Tous les jetons sont dans `commun/theme.ts`, importé dans les deux `tailwind.co
 |---|---|
 | Site : couverture (héros) | `accueil` |
 | Site : cartes du concept | `encouragement`, `idee`, `reussite` |
-| Site : cartes des zones | `encouragement`, `dialogue`, `recherche` |
+| Site : cartes des zones | `dialogue`, `reussite`, `bienveillance`, `communaute` (une par zone) |
 | Site : mission | `bienveillance` |
-| Site : tarifs et Paulo Pass | `reussite` |
+| Site : tarifs | `accueil` |
 | App : accueil | `accueil` |
 | App : achat de billets | `tablette` |
 | App : confirmation de réservation | `reussite` |
@@ -81,13 +81,12 @@ Tous les jetons sont dans `commun/theme.ts`, importé dans les deux `tailwind.co
 | App : badge gagné | `reussite` |
 | App : moment en famille | `communaute` |
 | App : fin de visite | `bienveillance` |
-| App : Paulo Pass | `idee` |
 
-Les poses du capybara datent du projet harcèlement. Le designer dira s'il faut des poses propres au parc : capybara sur la tyrolienne, au micro, sur un radeau.
+Les poses du capybara datent du projet harcèlement. Le designer dira s'il faut des poses propres au parc : capybara sur la tyrolienne, au micro, devant le miroir.
 
 ## 4. Règles indépendantes de la charte
-- **Échelle de confiance** : *+*, *++* et *+++* (« Confiance + », « Confiance ++ », « Confiance +++ ») ont chacun un libellé, une icône (lucide : `Sprout`, `Footprints`, `Rocket`, à valider) et une couleur. Jamais la couleur seule. Les zones (*primaire*, *collège*) aussi : libellé, icône (`Backpack`, `BookOpen`) et couleur.
-- **Qui on tutoie** : l'app parle au **parent**, qui tient le téléphone : vouvoiement partout (billets, réservations, compte, notifications, consignes). Seul Paulo tutoie, et seulement quand il félicite **un enfant nommé** (célébration de badge « Bravo Lou », « Tu as osé ! »). Dès que le message vise plusieurs enfants ou toute la famille (moment en famille, fin de visite), Paulo dit « vous ». Les textes communs à tous les enfants restent neutres (« à chacun son cran »). Les noms d'activités (« Construis ta cabane ») ne sont pas concernés.
+- **Échelle de confiance** : *+*, *++* et *+++* (« Confiance + », « Confiance ++ », « Confiance +++ ») ont chacun un libellé, une icône (lucide : `Sprout`, `Footprints`, `Rocket`, à valider) et une couleur. Jamais la couleur seule. Les 4 zones aussi : libellé, icône (`Mic` s’exprimer, `Mountain` agir, `Heart` s’aimer, `Handshake` rejoindre) et couleur. « J’ai essayé » (sans cran) a l’icône `Sparkles`.
+- **Qui on tutoie** : l'app parle au **parent**, qui tient le téléphone : vouvoiement partout (billets, réservations, compte, notifications, consignes). Seul Capy tutoie, et seulement quand il félicite **un enfant nommé** (célébration de badge « Bravo Lou », « Tu as osé ! »). Dès que le message vise plusieurs enfants ou toute la famille (moment en famille, fin de visite), Capy dit « vous ». Les textes communs à tous les enfants restent neutres (« à chacun son cran »). Les noms d'activités (« Construis ta cabane ») ne sont pas concernés.
 - **Badges** : visuellement célébrés (plein écran, mascotte) mais sans hiérarchie entre niveaux. Un badge *+* n'est ni plus petit ni plus terne qu'un badge *+++*.
 - **Contraste** AA minimum, **cibles tactiles** ≥ 44 px, focus visible.
 - **App** : mobile 375 px. Sur desktop, l'app s'affiche dans un cadre de téléphone (docs/frontend.md §1).

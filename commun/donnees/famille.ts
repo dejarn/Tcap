@@ -17,7 +17,7 @@ export const familleDemo: Membre[] = [
 
 /** Visites passées fictives (historique). */
 export const visitesPassees = [
-  { date: ilYA(64), membres: 3, defis: 4, souvenir: 'Lou a osé le Tunnel des bruits éclairé.' },
+  { date: ilYA(64), membres: 3, defis: 4, souvenir: 'Lou a osé le Parcours dans le noir, avec une lampe.' },
   { date: ilYA(180), membres: 2, defis: 2, souvenir: 'Première visite de Sacha.' },
 ]
 
@@ -25,12 +25,11 @@ export const commandesPassees: Commande[] = [
   {
     id: 'cmd-ancienne',
     date: ilYA(70),
-    libelle: 'Billets : 1 adulte, 2 enfants',
-    total: 84,
+    libelle: 'Billets : 3 entrées',
+    total: 48,
     remise: 0,
     articles: [
-      { libelle: 'Adulte', quantite: 1, prix: 32 },
-      { libelle: 'Enfant', quantite: 2, prix: 26 },
+      { libelle: 'Entrée', quantite: 3, prix: 16 },
     ],
     statut: 'payee',
   },

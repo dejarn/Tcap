@@ -56,13 +56,13 @@ interface PropsCarte {
   etiquette?: ReactNode
   /** Titre manuscrit de la carte. */
   titre?: ReactNode
-  /** Pose de Paulo à droite du titre. */
+  /** Pose de Capy à droite du titre. */
   pose?: string
   /** `vive` : carte mise en avant (carte « 02 » de la diapo 4). */
   ton?: keyof typeof STYLES_CARTE
 }
 
-/** Carte de la diapo 4 : fond pâle, grands coins, en-tête « 01 » + étiquette, titre manuscrit avec Paulo. */
+/** Carte de la diapo 4 : fond pâle, grands coins, en-tête « 01 » + étiquette, titre manuscrit avec Capy. */
 export function Carte({ children, vers, className = '', numero, etiquette, titre, pose, ton = 'normale' }: PropsCarte) {
   const anatomie = numero !== undefined || etiquette || titre || pose
   const classes = `rounded-carte p-4 shadow-carte ${STYLES_CARTE[ton]} ${anatomie ? 'flex flex-col gap-3' : 'block'} ${className}`
@@ -116,7 +116,7 @@ export function Section({ titre, surtitre, action, children }: { titre: string; 
 
 /**
  * Couverture mobile (diapo 1) : dégradé ciel pleine largeur en haut d'écran, surtitre foncé,
- * titre serif, « Cap ou pas cap ? » manuscrit et Paulo à droite.
+ * titre serif, « Cap ou pas cap ? » manuscrit et Capy à droite.
  */
 export function Couverture({
   surtitre,

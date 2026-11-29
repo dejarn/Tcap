@@ -17,7 +17,7 @@ import {
   User,
   Users,
   Utensils,
-  Zap,
+
 } from 'lucide-react'
 import Ecran from '../components/Ecran'
 import { Carte, LigneLien, Section } from '../components/ui'
@@ -37,7 +37,6 @@ export default function Plus() {
         <Carte className="flex flex-col divide-y divide-ligne py-1">
           <LigneLien icone={ic(Ticket)} titre="Mes billets" detail="QR code pour l’entrée, billets cadeaux" vers="/billets" />
           <LigneLien icone={ic(Award)} titre="Badges de courage" vers="/badges" />
-          <LigneLien icone={ic(Zap)} titre="Paulo Pass" detail={etat.abonnement ? 'Abonné' : 'Coupe-file, remises, ateliers'} vers="/pass" />
           <LigneLien icone={ic(Timer)} titre="Temps d’attente" vers="/attente" />
           <LigneLien icone={ic(Flag)} titre="Fin de visite" detail="Le récap de la journée" vers="/visite/fin" />
           <LigneLien icone={ic(ShoppingCart)} titre="Panier" detail={panier ? `${panier} article${panier > 1 ? 's' : ''}` : 'Vide'} vers="/panier" />
@@ -67,7 +66,7 @@ export default function Plus() {
           <LigneLien
             icone={ic(RotateCcw)}
             titre="Réinitialiser la démo"
-            detail="Famille Guérin, sans billet ni abonnement"
+            detail="Famille Guérin, sans billet"
             onClick={() => {
               dispatch({ type: 'REINITIALISER_DEMO' })
               afficher('Démo réinitialisée')

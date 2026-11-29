@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
-import { CircleCheck, Loader2, ScanLine, Users } from 'lucide-react'
+import { CircleCheck, Loader2, ScanLine, Sparkles, Users } from 'lucide-react'
 import { attractionParId } from '@commun/donnees/attractions'
-import { LIBELLES_NIVEAU, NIVEAUX } from '@commun/donnees/zones'
+import { LIBELLES_NIVEAU, MESSAGE_CRANS, NIVEAUX } from '@commun/donnees/zones'
 import type { Niveau } from '@commun/types'
 import Ecran from '../components/Ecran'
 import Mascotte from '../components/Mascotte'
@@ -13,7 +13,7 @@ import { badgesObtenus } from '../store/calculs'
 import { membreParId, useStore } from '../store/Store'
 
 /**
- * Valider un défi : membre, cran (ou moment en famille), scan du QR simulé, badge.
+ * Valider un défi : membre, cran (ou « j'ai essayé », ou moment en famille), scan du QR simulé, badge de la zone.
  * Depuis l'onglet « J'ai osé ! » (`?origine=scan` ou `choix`), l'attraction est déjà identifiée : pas de second scan.
  */
 export default function Oser() {
@@ -25,7 +25,8 @@ export default function Oser() {
   const origine = params.get('origine')
   const identifiee = origine === 'scan' || origine === 'choix'
   const famille = attraction?.momentFamille !== undefined
-  const [niveau, setNiveau] = useState<Niveau | null>(null)
+  // Un cran, ou « j'ai essayé » : essayer suffit, rien ne ressemble à un échec.
+  const [niveau, setNiveau] = useState<Niveau | 'essai' | null>(null)
   const [scan, setScan] = useState(false)
   const [gagnes, setGagnes] = useState<string[] | null>(null)
 
@@ -96,8 +97,18 @@ export default function Oser() {
                 <NiveauBadge niveau={n} court />
               </button>
             ))}
+            <button
+              type="button"
+              role="radio"
+              aria-checked={niveau === 'essai'}
+              onClick={() => setNiveau('essai')}
+              className={`flex min-h-14 items-center justify-between gap-3 rounded-carte border-2 bg-surface px-4 py-3 text-left ${niveau === 'essai' ? 'border-primaire' : 'border-ligne'}`}
+            >
+              <span className="text-sm">J’ai essayé, à ma façon</span>
+              <Sparkles size={18} aria-hidden className="shrink-0 text-primaire" />
+            </button>
           </div>
-          <p className="text-sm text-texte-doux">Chaque cran compte autant. L’important, c’est d’avoir osé.</p>
+          <p className="text-sm text-texte-doux">{MESSAGE_CRANS}</p>
         </Section>
       )}
 

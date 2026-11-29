@@ -2,7 +2,9 @@
 
 /** Échelle de confiance : un cran ne vaut pas plus qu'un autre. */
 export type Niveau = 'plus' | 'plusplus' | 'plusplusplus'
-export type ZoneId = 'primaire' | 'college'
+
+/** Les 4 zones du parc, une par façon d'oser (docs/pitch.md §3). */
+export type ZoneId = 'exprimer' | 'agir' | 'aimer' | 'rejoindre'
 
 /** Position sur le plan, en unités du repère de `PLAN` (commun/donnees/zones.ts). */
 export interface Point {
@@ -12,8 +14,10 @@ export interface Point {
 
 export interface Zone {
   id: ZoneId
+  /** « Oser s’exprimer », etc. */
   nom: string
-  ages: string
+  /** Nom du badge de la zone. */
+  badge: string
   description: string
   rect: { x: number; y: number; l: number; h: number }
 }
@@ -34,13 +38,12 @@ export interface Attraction {
   /** Défi proposé à chaque cran (vide pour un moment en famille seul). */
   defis: Partial<Record<Niveau, string>>
   momentFamille?: string
-  /** Sensations globales de l'attraction, sur la même échelle. */
+  /** Sensations globales de l'atelier, sur la même échelle. */
   sensations: Niveau
   restrictions: { ageMin?: number; tailleMin?: number; accompagne?: string }
   duree: string
   plan: Point
   attenteBase: number
-  coupeFile: boolean
   avis: Avis[]
   /** Pose de la mascotte affichée sur la fiche (docs/design.md §3). */
   pose: string
@@ -70,7 +73,7 @@ export interface Spectacle {
   /** Heures de la journée, au format HH:mm. */
   horaires: string[]
   duree: number
-  /** Les ateliers se réservent ; accès prioritaire pour les abonnés. */
+  /** Les ateliers encadrés se réservent. */
   places?: number
   interets: string[]
 }
@@ -106,15 +109,40 @@ export interface Produit {
   categorie: string
 }
 
-export type TypeBilletId = 'adulte' | 'enfant' | 'gratuit' | 'groupe' | 'vip'
+/** Tarif unique pour l'instant (docs/pitch.md §10) : un seul type de billet. */
+export type TypeBilletId = 'entree'
 
 export interface TypeBillet {
   id: TypeBilletId
   nom: string
   detail: string
   prix: number
-  /** Le billet VIP inclut le coupe-file. */
-  coupeFile?: boolean
+}
+
+/** Réservations spéciales du site : anniversaires, classes et centres de loisirs. */
+export type TypeOffreSpeciale = 'anniversaire' | 'classe'
+
+export interface FormuleSpeciale {
+  id: string
+  nom: string
+  /** Prix par participant. */
+  prix: number
+  inclus: string[]
+}
+
+export interface OffreSpeciale {
+  id: TypeOffreSpeciale
+  nom: string
+  accroche: string
+  /** « enfant », « élève » : unité des participants. */
+  participant: string
+  min: number
+  max: number
+  /** Heures d'arrivée proposées. */
+  creneaux: string[]
+  /** Anniversaire payé en ligne ; classe sur demande (devis simulé). */
+  reglement: 'en-ligne' | 'demande'
+  formules: FormuleSpeciale[]
 }
 
 export interface CodePromo {
@@ -164,7 +192,7 @@ export interface Commande {
   statut: 'payee' | 'remboursee' | 'partiellement remboursee'
 }
 
-export type TypeReservation = 'coupe-file' | 'creneau' | 'atelier' | 'table' | 'parking' | 'location'
+export type TypeReservation = 'creneau' | 'atelier' | 'table' | 'parking' | 'location'
 
 export interface Reservation {
   id: string
@@ -175,11 +203,17 @@ export interface Reservation {
   detail?: string
 }
 
+/**
+ * Ce que l'enfant a osé : un cran, un moment en famille, ou « j'ai essayé » (sans cran).
+ * Essayer suffit à gagner le badge : rien ne ressemble à un échec.
+ */
+export type Releve = Niveau | 'famille' | 'essai'
+
 export interface DefiReleve {
   id: string
   membreId: string
   attractionId: string
-  niveau: Niveau | 'famille'
+  niveau: Releve
   date: string
 }
 
@@ -188,8 +222,8 @@ export interface Badge {
   nom: string
   pose: string
   condition: string
-  attractionId?: string
-  type: 'attraction' | 'cran' | 'famille'
+  /** Un badge par zone, gagné en essayant n'importe quel atelier de la zone. */
+  zone: ZoneId
 }
 
 export interface BadgeGagne {
@@ -207,12 +241,4 @@ export interface Notification {
   texte: string
   date: string
   lue: boolean
-}
-
-export interface Formule {
-  id: 'mensuel' | 'annuel'
-  nom: string
-  prix: number
-  periode: string
-  detail: string
 }

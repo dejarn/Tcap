@@ -1,17 +1,16 @@
 import { useState } from 'react'
 import { useParams, useSearchParams } from 'react-router-dom'
-import { Bath, Clock, Cross, Info, Map, ParkingCircle, Ruler, ShoppingBag, SlidersHorizontal, Star, Timer, Users, Utensils, Zap } from 'lucide-react'
+import { Bath, Clock, Cross, Info, Map, ParkingCircle, Ruler, ShoppingBag, SlidersHorizontal, Sparkles, Star, Timer, Users, Utensils } from 'lucide-react'
 import { attractionParId, attractions } from '@commun/donnees/attractions'
 import { horaires, presentation } from '@commun/donnees/infos'
-import { LIBELLES_NIVEAU, NIVEAUX, zones } from '@commun/donnees/zones'
+import { LIBELLES_NIVEAU, MESSAGE_CRANS, NIVEAUX, zones } from '@commun/donnees/zones'
 import type { Avis, Niveau, ZoneId } from '@commun/types'
 import Ecran from '../components/Ecran'
 import { CarteAttraction, VisuelAttraction } from '../components/metier'
 import { ICONES_ZONE, NiveauBadge, STYLES_ZONE, ZoneBadge } from '../components/Niveau'
 import { Bouton, Carte, Champ, Couverture, LigneLien, Modale, Puces, Section } from '../components/ui'
-import { coupeFileRestants } from '../store/calculs'
 import { useStore, useToasts } from '../store/Store'
-import { useAlerteTour, useTempsAttente } from '../store/simulations'
+import { useTempsAttente } from '../store/simulations'
 
 export function Parc() {
   return (
@@ -27,7 +26,7 @@ export function Parc() {
           <p className="text-sm text-texte-doux">{horaires.jours}</p>
         </div>
       </Carte>
-      <Section titre="Deux zones, une par âge">
+      <Section titre="Quatre zones, une par façon d’oser">
         {zones.map((z) => {
           const Icone = ICONES_ZONE[z.id]
           return (
@@ -37,7 +36,7 @@ export function Parc() {
               </span>
               <div>
                 <p className="font-semibold">
-                  {z.nom} · {z.ages}
+                  {z.nom} · badge « {z.badge} »
                 </p>
                 <p className="text-sm text-texte-doux">{z.description}</p>
               </div>
@@ -47,7 +46,7 @@ export function Parc() {
       </Section>
       <Section titre="L’échelle de confiance">
         <Carte className="flex flex-col gap-2 text-sm">
-          <p>Chaque attraction se vit à trois crans. Chacun choisit le sien, et chaque cran vaut autant que les autres.</p>
+          <p>Chaque atelier se vit à trois crans, ou simplement en essayant. {MESSAGE_CRANS}</p>
           <div className="flex flex-wrap gap-2">
             {NIVEAUX.map((n) => (
               <NiveauBadge key={n} niveau={n} />
@@ -57,9 +56,9 @@ export function Parc() {
       </Section>
       <Section titre="Sur place">
         <Carte className="flex flex-col divide-y divide-ligne py-1">
-          <LigneLien icone={<Utensils size={20} aria-hidden />} titre="Restaurants" detail="3 restaurants, menus et allergènes" vers="/restaurants" />
-          <LigneLien icone={<ShoppingBag size={20} aria-hidden />} titre="Boutiques" detail="Souvenirs de Paulo" vers="/boutique" />
-          <LigneLien icone={<Bath size={20} aria-hidden />} titre="Toilettes" detail="Dans chaque zone" vers="/carte?categorie=toilettes" />
+          <LigneLien icone={<Utensils size={20} aria-hidden />} titre="Restaurants" detail="Cantine et snack, menus et allergènes" vers="/restaurants" />
+          <LigneLien icone={<ShoppingBag size={20} aria-hidden />} titre="Boutiques" detail="Souvenirs de Capy" vers="/boutique" />
+          <LigneLien icone={<Bath size={20} aria-hidden />} titre="Toilettes" detail="Près des zones" vers="/carte?categorie=toilettes" />
           <LigneLien icone={<Cross size={20} aria-hidden />} titre="Infirmerie et secours" detail="Au centre du parc" vers="/carte?categorie=secours" />
           <LigneLien icone={<ParkingCircle size={20} aria-hidden />} titre="Parking et accès" vers="/services" />
           <LigneLien icone={<Info size={20} aria-hidden />} titre="Tous les services" vers="/services" />
@@ -143,9 +142,8 @@ function Etoiles({ note }: { note: number }) {
 export function FicheAttraction() {
   const { attractionId } = useParams()
   const attraction = attractionParId(attractionId ?? '')
-  const { etat, dispatch } = useStore()
+  const { etat } = useStore()
   const { afficher } = useToasts()
-  const alerteTour = useAlerteTour()
   const attentes = useTempsAttente()
   const [avisLocaux, setAvisLocaux] = useState<Avis[]>([])
   const [ecrireAvis, setEcrireAvis] = useState(false)
@@ -163,18 +161,8 @@ export function FicheAttraction() {
 
   const avis = [...avisLocaux, ...attraction.avis]
   const moyenne = avis.reduce((s, a) => s + a.note, 0) / avis.length
-  const restants = coupeFileRestants(etat)
-  const dejaReserve = etat.reservations.some((r) => r.ref === attraction.id && r.type === 'coupe-file')
   const defisDuMembre = etat.defis.filter((d) => d.attractionId === attraction.id)
 
-  const reserverCoupeFile = () => {
-    dispatch({
-      type: 'RESERVER',
-      reservation: { type: 'coupe-file', ref: attraction.id, libelle: `Coupe-file · ${attraction.nom}`, heure: 'Dans 20 min' },
-    })
-    afficher('Coupe-file réservé', `${attraction.nom} : présentez-vous à l’entrée coupe-file.`)
-    alerteTour(attraction.nom)
-  }
 
   return (
     <Ecran titre={attraction.nom} retour pied={<Bouton vers={`/attractions/${attraction.id}/oser`}>J’ai osé !</Bouton>}>
@@ -229,6 +217,12 @@ export function FicheAttraction() {
             </Carte>
           ))
         )}
+        {!attraction.momentFamille && (
+          <p className="flex items-start gap-2 text-sm text-texte-doux">
+            <Sparkles size={16} aria-hidden className="mt-0.5 shrink-0" />
+            {MESSAGE_CRANS}
+          </p>
+        )}
         {defisDuMembre.length > 0 && (
           <p className="text-sm text-succes">
             Déjà osé par {[...new Set(defisDuMembre.map((d) => etat.famille.find((m) => m.id === d.membreId)?.prenom))].join(', ')}.
@@ -236,27 +230,6 @@ export function FicheAttraction() {
         )}
       </Section>
 
-      {attraction.coupeFile && (
-        <Carte className="flex flex-col gap-2">
-          <p className="flex items-center gap-2 font-semibold">
-            <Zap size={18} aria-hidden /> Coupe-file
-          </p>
-          {dejaReserve ? (
-            <p className="text-sm text-succes">Réservé : présentez-vous à l’entrée coupe-file.</p>
-          ) : restants === 0 ? (
-            <>
-              <p className="text-sm text-texte-doux">Réservé aux abonnés Paulo Pass et aux billets VIP.</p>
-              <Bouton vers="/pass" variante="secondaire">
-                Découvrir le Paulo Pass
-              </Bouton>
-            </>
-          ) : (
-            <Bouton onClick={reserverCoupeFile} variante="secondaire">
-              Réserver un coupe-file ({restants === 'illimite' ? 'illimité' : `${restants} restant${restants > 1 ? 's' : ''}`})
-            </Bouton>
-          )}
-        </Carte>
-      )}
 
       <Bouton vers={`/carte?lieu=${attraction.id}`} variante="secondaire">
         <Map size={18} aria-hidden /> Voir sur la carte

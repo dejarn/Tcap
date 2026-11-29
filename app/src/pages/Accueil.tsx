@@ -7,7 +7,6 @@ import { horaires } from '@commun/donnees/infos'
 import { spectacles } from '@commun/donnees/spectacles'
 import Ecran from '../components/Ecran'
 import Mascotte from '../components/Mascotte'
-import { EncartPass } from '../components/metier'
 import { Bouton, Carte, Couverture, Puces, Section } from '../components/ui'
 import { minutesAPied } from '../store/calculs'
 import { membreParId, useStore } from '../store/Store'
@@ -151,7 +150,7 @@ export default function Accueil() {
           <Couverture
             surtitre={`Bonjour ${etat.utilisateur.prenom}`}
             titre="Chacun ose à sa façon."
-            texte="Deux zones, trois crans de confiance, et Paulo pour encourager chaque petit pas."
+            texte="Quatre zones, onze ateliers à vivre à son cran, et Capy pour encourager chaque petit pas."
             pose="accueil"
           />
 
@@ -183,7 +182,6 @@ export default function Accueil() {
           )}
 
           <Raccourcis />
-          {!etat.abonnement && <EncartPass />}
           <BadgesRecents />
         </>
       )}

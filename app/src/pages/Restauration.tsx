@@ -8,7 +8,6 @@ import Ecran from '../components/Ecran'
 import Mascotte from '../components/Mascotte'
 import { ZoneBadge } from '../components/Niveau'
 import { Bouton, Carte, Compteur, Modale, Pastille, Puces, Section } from '../components/ui'
-import { REMISE_PASS_BOUTIQUE } from '../store/calculs'
 import { useStore, useToasts } from '../store/Store'
 import { euros } from '../format'
 
@@ -77,7 +76,6 @@ export function FicheRestaurant() {
           Réserver une table
         </Bouton>
       )}
-      {etat.abonnement && <p className="text-sm text-succes">Paulo Pass : -{REMISE_PASS_BOUTIQUE} % appliqués au paiement.</p>}
 
       <Puces<FiltreAllergene>
         libelle="Masquer les plats contenant"
@@ -141,13 +139,13 @@ export function FicheRestaurant() {
 }
 
 export function Boutique() {
-  const { etat, dispatch } = useStore()
+  const { dispatch } = useStore()
   const { afficher } = useToasts()
   const categories = ['Tout', ...new Set(produits.map((p) => p.categorie))]
   const [categorie, setCategorie] = useState('Tout')
   return (
     <Ecran titre="Boutique" retour pied={<PiedPanier />}>
-      <Carte ton="vive" titre="La Boutique de Paulo" pose="accueil" etiquette={etat.abonnement ? `Pass : -${REMISE_PASS_BOUTIQUE} %` : undefined}>
+      <Carte ton="vive" titre="La Boutique de Capy" pose="accueil">
         <p className="text-sm">Commandez en ligne et récupérez vos souvenirs à la sortie.</p>
       </Carte>
       <Puces libelle="Catégorie" valeur={categorie} onChange={setCategorie} options={categories.map((c) => ({ id: c, libelle: c }))} />

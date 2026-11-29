@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { CalendarCheck, MapPin, Route, Sparkles, Star, Wand2, Zap } from 'lucide-react'
+import { CalendarCheck, MapPin, Route, Sparkles, Star, Wand2 } from 'lucide-react'
 import { attractions } from '@commun/donnees/attractions'
 import { spectacles } from '@commun/donnees/spectacles'
 import { PLAN } from '@commun/donnees/zones'
@@ -41,33 +41,18 @@ function BoutonAtelier({ spectacle, heure }: { spectacle: Spectacle; heure: stri
   const { etat, dispatch } = useStore()
   const { afficher } = useToasts()
   const deja = etat.reservations.some((r) => r.type === 'atelier' && r.ref === spectacle.id && r.heure === heure)
-  const ouvert = etat.abonnement !== null || etat.jourJ
   if (deja) return <Pastille ton="succes">Réservé</Pastille>
   return (
-    <div className="flex flex-col items-start gap-1">
-      <Bouton
-        pleineLargeur={false}
-        variante="secondaire"
-        desactive={!ouvert}
-        onClick={() => {
-          dispatch({ type: 'RESERVER', reservation: { type: 'atelier', ref: spectacle.id, libelle: spectacle.nom, heure, detail: spectacle.lieu } })
-          afficher('Atelier réservé', `${spectacle.nom} à ${heure}, ${spectacle.lieu}.`)
-        }}
-      >
-        Réserver
-      </Bouton>
-      {etat.abonnement ? (
-        <span className="flex items-center gap-1 text-xs text-succes">
-          <Zap size={12} aria-hidden /> Accès prioritaire
-        </span>
-      ) : (
-        !etat.jourJ && (
-          <span className="text-xs text-texte-doux">
-            Ouvert à tous le jour J. <Link to="/pass" className="underline">En priorité avec le Pass</Link>
-          </span>
-        )
-      )}
-    </div>
+    <Bouton
+      pleineLargeur={false}
+      variante="secondaire"
+      onClick={() => {
+        dispatch({ type: 'RESERVER', reservation: { type: 'atelier', ref: spectacle.id, libelle: spectacle.nom, heure, detail: spectacle.lieu } })
+        afficher('Atelier réservé', `${spectacle.nom} à ${heure}, ${spectacle.lieu}.`)
+      }}
+    >
+      Réserver
+    </Bouton>
   )
 }
 
