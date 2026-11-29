@@ -148,7 +148,7 @@ export default function CarteParc() {
 
       <Modale titre="Autoriser la localisation ?" ouverte={autorisation} onFermer={() => setAutorisation(false)}>
         <p className="text-sm">
-          Tcap utilise votre position uniquement pendant la visite, pour vous guider dans le parc. Elle n’est ni stockée ni partagée.
+          Tcap’Club utilise votre position uniquement pendant la visite, pour vous guider dans le parc. Elle n’est ni stockée ni partagée.
         </p>
         <Bouton
           onClick={() => {

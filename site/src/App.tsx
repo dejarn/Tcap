@@ -1,24 +1,22 @@
 import { useState, type FormEvent } from 'react'
 import {
   ArrowDown,
+  ArrowRight,
   ArrowUpRight,
   Award,
   Backpack,
   BookOpen,
   CalendarDays,
-  Clock,
   Footprints,
   GraduationCap,
   Map,
   Phone,
-  QrCode,
   Rocket,
   Sprout,
   Ticket,
   Timer,
   Users,
   Utensils,
-  Zap,
   type LucideIcon,
 } from 'lucide-react'
 import { attractions } from '@commun/donnees/attractions'
@@ -28,11 +26,13 @@ import { spectacles } from '@commun/donnees/spectacles'
 import { REMISE_PASS, typesBillet } from '@commun/donnees/tarifs'
 import { LIBELLES_NIVEAU, NIVEAUX, zones } from '@commun/donnees/zones'
 import type { Niveau, ZoneId } from '@commun/types'
-import { Autocollant, Bandeau, Bouton, Mascotte, Pilule, Section, Surtitre, URL_APP } from './ui'
+import { Bouton, Carte, ListeCarte, Logo, Manuscrit, Mascotte, Pilule, Section, Surtitre, URL_APP } from './ui'
 
 // Landing page du parc (docs/frontend.md §4) : une seule page, sections ancrées.
+// Héros et sections « thème principal » = diapo 1 du deck ; sections de contenu = diapo 4 (docs/design.md §2).
 
-const RESERVER = `${URL_APP}/billets/acheter`
+/** Parcours de réservation du site (src/Reservation.tsx) : on réserve sans passer par l'app. */
+const RESERVER = '/reserver'
 
 const euros = (n: number) =>
   n.toLocaleString('fr-FR', { style: 'currency', currency: 'EUR', minimumFractionDigits: n % 1 === 0 ? 0 : 2 })
@@ -52,23 +52,25 @@ const STYLES_NIVEAU: Record<Niveau, string> = {
   plusplus: 'bg-niveau-plusplus-clair text-niveau-plusplus',
   plusplusplus: 'bg-niveau-plusplusplus-clair text-niveau-plusplusplus',
 }
+const TITRES_NIVEAU: Record<Niveau, string> = {
+  plus: 'Je me lance !',
+  plusplus: 'Je vais plus loin !',
+  plusplusplus: 'Je me surprends !',
+}
 const TEXTES_NIVEAU: Record<Niveau, string> = {
   plus: 'Le premier pas. On essaie, accompagné, à son rythme.',
   plusplus: 'On se lance un peu plus loin, quand on se sent prêt.',
   plusplusplus: 'Le grand saut, pour ceux qui veulent se surprendre.',
 }
+const POSES_NIVEAU: Record<Niveau, string> = { plus: 'encouragement', plusplus: 'idee', plusplusplus: 'reussite' }
 
 const ICONES_ZONE: Record<ZoneId, LucideIcon> = { primaire: Backpack, college: BookOpen, lycee: GraduationCap }
-const STYLES_ZONE: Record<ZoneId, string> = {
-  primaire: 'bg-zone-primaire-clair',
-  college: 'bg-zone-college-clair',
-  lycee: 'bg-zone-lycee-clair',
-}
 const TEXTES_ZONE: Record<ZoneId, string> = {
-  primaire: 'text-zone-primaire',
-  college: 'text-zone-college',
-  lycee: 'text-zone-lycee',
+  primaire: 'bg-zone-primaire-clair text-zone-primaire',
+  college: 'bg-zone-college-clair text-zone-college',
+  lycee: 'bg-zone-lycee-clair text-zone-lycee',
 }
+const POSES_ZONE: Record<ZoneId, string> = { primaire: 'encouragement', college: 'dialogue', lycee: 'recherche' }
 
 function NiveauPastille({ niveau }: { niveau: Niveau }) {
   const Icone = ICONES_NIVEAU[niveau]
@@ -82,51 +84,54 @@ function NiveauPastille({ niveau }: { niveau: Niveau }) {
 
 function EnTete() {
   return (
-    <header className="sticky top-0 z-20 border-b border-ligne bg-fond/95 backdrop-blur">
+    <header className="sticky top-0 z-20 border-b border-ligne bg-blanc/90 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-3">
-        <a href="#haut" className="flex items-center gap-2" aria-label="Tcap, retour en haut">
-          <span className="font-titre text-2xl font-black tracking-tighter md:text-3xl">Tcap</span>
+        <a href="#haut" className="flex min-h-11 items-center" aria-label="Tcap’Club, retour en haut">
+          <Logo />
         </a>
         <nav aria-label="Sections" className="hidden gap-6 text-sm font-bold md:flex">
           {NAV.map((n) => (
-            <a key={n.href} href={n.href} className="flex min-h-11 items-center hover:underline">
+            <a key={n.href} href={n.href} className="flex min-h-11 items-center hover:text-primaire">
               {n.libelle}
             </a>
           ))}
         </nav>
         <Bouton href={RESERVER}>
-          Réserver <ArrowUpRight size={18} aria-hidden />
+          Réserver <ArrowRight size={18} aria-hidden />
         </Bouton>
       </div>
     </header>
   )
 }
 
+/** Couverture (diapo 1) : dégradé ciel, surtitre, titre serif, manuscrit, grand capybara. */
 function Hero() {
   return (
-    <div id="haut" className="grid bg-secondaire md:grid-cols-2">
-      <div className="flex flex-col gap-6 px-5 py-14 md:py-24 md:pl-12 lg:pl-24">
-        <Surtitre>Parc d’attraction · 4–18 ans et leurs parents</Surtitre>
-        <h1 className="text-5xl leading-none tracking-tighter md:text-6xl lg:text-7xl">
-          Ici, chacun ose à sa façon<span className="text-primaire">.</span>
-        </h1>
-        <p className="max-w-md text-lg leading-relaxed md:text-xl">
-          Tcap, c’est le parc où chaque attraction est un défi à oser, à son niveau. Pas de course aux sensations : chacun choisit son cran, et chaque petit pas compte.
-        </p>
-        <div className="flex flex-wrap gap-3">
-          <Bouton href={RESERVER}>
-            Réserver une journée <ArrowUpRight size={18} aria-hidden />
-          </Bouton>
-          <Bouton href="#concept" variante="secondaire">
-            Découvrir le concept <ArrowDown size={18} aria-hidden />
-          </Bouton>
+    <div id="haut" className="bg-gradient-to-br from-degrade-debut via-degrade-milieu to-degrade-fin">
+      <div className="mx-auto grid max-w-6xl items-center gap-6 px-5 py-14 md:grid-cols-[1.2fr_1fr] md:px-12 md:py-24">
+        <div className="flex flex-col gap-5">
+          <Surtitre fonce>Parc ludo-éducatif · 4–18 ans et leurs parents</Surtitre>
+          <h1 className="font-affiche text-5xl font-bold leading-tight md:text-7xl">
+            Agir ensemble,
+            <br />
+            en confiance.
+          </h1>
+          <Manuscrit className="text-4xl md:text-5xl">Cap ou pas cap ?</Manuscrit>
+          <p className="max-w-lg text-lg leading-relaxed md:text-xl">
+            Le parc ludo-éducatif pour apprendre à oser, s’affirmer et croire en soi. Chaque attraction est un défi à son niveau : chacun choisit son cran, et chaque petit pas compte.
+          </p>
+          <div className="flex flex-wrap gap-3">
+            <Bouton href={RESERVER}>
+              Réserver une journée <ArrowRight size={18} aria-hidden />
+            </Bouton>
+            <Bouton href="#concept" variante="secondaire">
+              Découvrir le concept <ArrowDown size={18} aria-hidden />
+            </Bouton>
+          </div>
         </div>
-      </div>
-      <div className="relative flex min-h-80 items-center justify-center overflow-hidden bg-primaire py-10">
-        <span aria-hidden className="absolute -left-10 top-10 h-48 w-48 rounded-pastille bg-primaire-clair opacity-20" />
-        <span aria-hidden className="absolute -right-16 bottom-24 h-64 w-64 rounded-pastille bg-secondaire opacity-30" />
-        <Mascotte pose="accueil" taille="xl" className="relative" />
-        <Autocollant className="absolute bottom-8 right-8">Bravo, tu as osé !</Autocollant>
+        <div className="flex justify-center">
+          <Mascotte pose="accueil" taille="xl" />
+        </div>
       </div>
     </div>
   )
@@ -138,21 +143,15 @@ function Concept() {
       id="concept"
       surtitre="Le concept"
       titre="Pas besoin d’être le plus fort pour être fier de soi."
-      intro="Les parcs classiques misent sur les sensations fortes. Tcap mise sur le défi choisi : chaque attraction se vit à trois crans de confiance. On choisit le sien, on peut revenir monter d’un cran, et aucun cran ne vaut plus qu’un autre."
+      intro="Les parcs classiques misent sur les sensations fortes. Tcap’Club mise sur le défi choisi : chaque attraction se vit à trois crans de confiance. On choisit le sien, on peut revenir monter d’un cran, et aucun cran ne vaut plus qu’un autre."
     >
       <div className="grid gap-5 md:grid-cols-3">
-        {NIVEAUX.map((n) => {
-          const Icone = ICONES_NIVEAU[n]
-          return (
-            <article key={n} className="flex flex-col gap-3 rounded-carte bg-surface p-7 shadow-carte">
-              <span className={`flex h-14 w-14 items-center justify-center rounded-pastille ${STYLES_NIVEAU[n]}`}>
-                <Icone size={28} aria-hidden />
-              </span>
-              <h3 className="text-3xl">{LIBELLES_NIVEAU[n].long}</h3>
-              <p className="leading-relaxed">{TEXTES_NIVEAU[n]}</p>
-            </article>
-          )
-        })}
+        {NIVEAUX.map((n, i) => (
+          <Carte key={n} numero={i + 1} etiquette="badge « J’ai osé ! »" titre={TITRES_NIVEAU[n]} pose={POSES_NIVEAU[n]}>
+            <NiveauPastille niveau={n} />
+            <p className="leading-relaxed">{TEXTES_NIVEAU[n]}</p>
+          </Carte>
+        ))}
       </div>
       <div className="mt-8 flex flex-wrap gap-3">
         <Pilule>Pas de classement</Pilule>
@@ -173,42 +172,31 @@ function Zones() {
       intro="Le parc est organisé en trois zones, de la primaire au lycée. Chaque zone a ses attractions, son restaurant et ses coins calmes."
       fond="blanc"
     >
-      <div className="grid gap-6 md:grid-cols-3">
+      <div className="grid gap-5 md:grid-cols-3">
         {zones.map((z, i) => {
           const Icone = ICONES_ZONE[z.id]
           return (
-            <article key={z.id} className="flex flex-col overflow-hidden rounded-carte bg-surface shadow-carte">
-              <div className={`flex h-48 items-end justify-center ${STYLES_ZONE[z.id]}`}>
-                <Mascotte pose={['encouragement', 'dialogue', 'recherche'][i]} taille="l" />
-              </div>
-              <div className="flex flex-1 flex-col gap-3 p-6">
-                <span className={`flex items-center gap-2 text-xs font-black uppercase tracking-widest ${TEXTES_ZONE[z.id]}`}>
-                  <Icone size={16} aria-hidden /> 0{i + 1} / {z.ages}
-                </span>
-                <h3 className="text-3xl">{z.nom}</h3>
-                <p className="leading-relaxed">{z.description}</p>
-                <ul className="mt-2 flex flex-col divide-y divide-ligne border-t border-ligne">
-                  {attractions
-                    .filter((a) => a.zone === z.id)
-                    .map((a) => (
-                      <li key={a.id} className="flex flex-col gap-1 py-3">
-                        <span className="font-bold">{a.nom}</span>
-                        <span className="text-sm text-texte-doux">{a.accroche}</span>
-                        {a.momentFamille ? (
-                          <span className="inline-flex w-fit items-center gap-1 rounded-pastille bg-secondaire px-3 py-1 text-xs font-bold">
-                            <Users size={14} aria-hidden /> Moment en famille
-                          </span>
-                        ) : (
-                          <span className="flex flex-col items-start gap-1">
-                            <NiveauPastille niveau={a.sensations} />
-                            <span className="text-xs text-texte-doux">Trois crans : {NIVEAUX.map((n) => a.defis[n]).filter(Boolean).join(' · ')}</span>
-                          </span>
-                        )}
-                      </li>
-                    ))}
-                </ul>
-              </div>
-            </article>
+            <Carte key={z.id} numero={i + 1} etiquette="3 crans par défi" titre={z.nom} pose={POSES_ZONE[z.id]} ton={i === 1 ? 'vive' : 'normale'}>
+              <span className={`inline-flex w-fit items-center gap-1 rounded-pastille px-3 py-1 text-xs font-bold ${TEXTES_ZONE[z.id]}`}>
+                <Icone size={14} aria-hidden /> {z.ages}
+              </span>
+              <p className="leading-relaxed text-texte-doux">{z.description}</p>
+              <ListeCarte
+                items={attractions
+                  .filter((a) => a.zone === z.id)
+                  .map((a) => ({
+                    nom: a.nom,
+                    texte: a.accroche,
+                    extra: a.momentFamille ? (
+                      <span className="inline-flex items-center gap-1 rounded-pastille bg-blanc px-3 py-1 text-xs font-bold">
+                        <Users size={14} aria-hidden /> Moment en famille
+                      </span>
+                    ) : (
+                      <NiveauPastille niveau={a.sensations} />
+                    ),
+                  }))}
+              />
+            </Carte>
           )
         })}
       </div>
@@ -216,35 +204,30 @@ function Zones() {
   )
 }
 
-const ETAPES: { icone: LucideIcon; titre: string; texte: string }[] = [
-  { icone: Sprout, titre: 'Je choisis mon cran', texte: '+, ++ ou +++ : personne ne choisit à ma place.' },
-  { icone: Rocket, titre: 'J’ose', texte: 'Un animateur accompagne, la famille encourage.' },
-  { icone: QrCode, titre: 'Je scanne', texte: 'Le QR code à la sortie de l’attraction valide le défi dans l’app.' },
-  { icone: Award, titre: 'Je gagne un badge', texte: 'Paulo fête chaque défi, quel que soit le cran.' },
+const ETAPES: { titre: string; texte: string }[] = [
+  { titre: 'Je choisis mon cran !', texte: '+, ++ ou +++ : personne ne choisit à ma place.' },
+  { titre: 'J’ose !', texte: 'Un animateur accompagne, la famille encourage.' },
+  { titre: 'Je scanne !', texte: 'Le QR code à la sortie de l’attraction valide le défi dans l’app.' },
+  { titre: 'Je gagne un badge !', texte: 'Paulo fête chaque défi, quel que soit le cran.' },
 ]
 
 function CommentCaMarche() {
   return (
-    <Section id="defis" surtitre="Comment ça marche" titre="Un défi, quatre petits pas." fond="jaune">
+    <Section id="defis" surtitre="Comment ça marche" titre="Un défi, quatre petits pas.">
       <ol className="grid gap-5 md:grid-cols-4">
         {ETAPES.map((e, i) => (
-          <li key={e.titre} className="flex flex-col gap-3 rounded-carte bg-surface p-6 shadow-carte">
-            <span className="font-titre text-5xl font-black text-primaire">{i + 1}</span>
-            <e.icone size={28} aria-hidden />
-            <h3 className="text-2xl">{e.titre}</h3>
-            <p>{e.texte}</p>
+          <li key={e.titre} className="flex">
+            <Carte numero={i + 1} titre={e.titre} className="w-full">
+              <p className="leading-relaxed">{e.texte}</p>
+            </Carte>
           </li>
         ))}
       </ol>
-      <div className="mt-8 flex flex-col items-start gap-4 rounded-carte bg-surface p-6 shadow-carte md:flex-row md:items-center">
-        <Mascotte pose="communaute" taille="m" />
-        <div className="flex flex-col gap-2">
-          <h3 className="text-2xl">Les parents osent aussi.</h3>
-          <p className="max-w-2xl leading-relaxed">
-            Les moments en famille, comme la Rivière à radeaux, se vivent ensemble. L’enfant voit que tout le monde a le trac, et que l’on s’encourage.
-          </p>
-        </div>
-      </div>
+      <Carte ton="vive" etiquette="badge « Équipage »" titre="Les parents osent aussi !" pose="communaute" className="mt-5">
+        <p className="max-w-2xl leading-relaxed">
+          Les moments en famille, comme la Rivière à radeaux, se vivent ensemble. L’enfant voit que tout le monde a le trac, et que l’on s’encourage.
+        </p>
+      </Carte>
     </Section>
   )
 }
@@ -261,10 +244,10 @@ const FONCTIONS_APP: { icone: LucideIcon; libelle: string }[] = [
 function TelephoneApercu() {
   return (
     <div aria-hidden className="mx-auto flex w-72 flex-col gap-3 rounded-telephone border-8 border-contour bg-fond p-4 text-texte shadow-telephone">
-      <p className="font-titre text-lg font-black">Bonjour Camille</p>
+      <Logo className="self-start !h-7" />
       <div className="flex flex-col gap-1 rounded-petit bg-secondaire p-3">
-        <span className="text-xs font-black uppercase tracking-widest">C’est le grand jour</span>
-        <span className="font-titre text-xl font-black leading-none">Qui ose aujourd’hui ?</span>
+        <span className="text-xs font-bold uppercase tracking-wide text-primaire">C’est le grand jour</span>
+        <span className="font-manuscrit text-3xl font-bold leading-none">Qui ose aujourd’hui ?</span>
       </div>
       {attractions.slice(0, 3).map((a, i) => (
         <div key={a.id} className="flex items-center justify-between rounded-petit bg-surface p-3 text-sm shadow-carte">
@@ -281,18 +264,18 @@ function TelephoneApercu() {
           <p className="text-texte-doux">Badge de Lou</p>
         </div>
       </div>
-      <span className="rounded-bouton bg-primaire py-3 text-center text-sm font-extrabold text-surface">J’ai osé !</span>
+      <span className="rounded-bouton bg-primaire py-3 text-center text-sm font-bold text-blanc">J’ai osé !</span>
     </div>
   )
 }
 
 function App_() {
   return (
-    <section id="app" className="bg-primaire px-5 py-16 text-surface md:px-12 md:py-24">
+    <section id="app" className="bg-gradient-to-br from-degrade-debut via-degrade-milieu to-degrade-fin px-5 py-16 md:px-12 md:py-20">
       <div className="mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-2">
         <div className="flex flex-col gap-4">
-          <Surtitre>L’app compagnon</Surtitre>
-          <h2 className="text-4xl leading-none md:text-6xl">Toute la journée dans la poche.</h2>
+          <Surtitre fonce>L’app compagnon</Surtitre>
+          <h2 className="font-affiche text-4xl font-bold leading-tight md:text-5xl">Toute la journée dans la poche.</h2>
           <p className="max-w-xl text-lg leading-relaxed">
             Réservez vos billets, suivez les temps d’attente, composez votre planning et retrouvez les badges de chaque enfant. Le jour J, l’app vous guide d’une attraction à l’autre.
           </p>
@@ -306,7 +289,7 @@ function App_() {
             ))}
           </ul>
           <div className="mt-4 flex flex-wrap gap-3">
-            <Bouton href={URL_APP} variante="inverse" externe>
+            <Bouton href={URL_APP} externe>
               Ouvrir l’app (démo) <ArrowUpRight size={18} aria-hidden />
             </Bouton>
           </div>
@@ -323,11 +306,11 @@ function Programme() {
     .sort((a, b) => a.h.localeCompare(b.h))
     .slice(0, 6)
   return (
-    <Section surtitre="Toujours une bonne raison de revenir" titre="Même parc. Nouvelles aventures." intro="Spectacles, animations et ateliers encadrés par des comédiens et des coachs, tous les jours." fond="fond">
-      <ul className="max-w-3xl">
+    <Section surtitre="Toujours une bonne raison de revenir" titre="Même parc. Nouvelles aventures." intro="Spectacles, animations et ateliers encadrés par des comédiens et des coachs, tous les jours." fond="blanc">
+      <ul className="grid gap-4 md:grid-cols-2">
         {seances.map(({ s, h }) => (
-          <li key={`${s.id}-${h}`} className="grid grid-cols-[5rem_1fr] gap-4 border-t border-contour/30 py-5 md:grid-cols-[7rem_1fr]">
-            <span className="font-titre text-xl font-black">{h}</span>
+          <li key={`${s.id}-${h}`} className="grid grid-cols-[4.5rem_1fr] items-start gap-4 rounded-carte bg-surface p-5 shadow-carte">
+            <span className="font-titre text-xl font-semibold text-primaire">{h}</span>
             <div>
               <p className="text-lg font-bold">
                 {s.nom}
@@ -342,86 +325,61 @@ function Programme() {
   )
 }
 
-const TUILES_TARIF = ['bg-secondaire', 'bg-primaire-clair', 'bg-accent-clair']
-
 function Tarifs() {
   const billets = typesBillet.filter((t) => t.id !== 'groupe' && t.id !== 'gratuit')
   return (
-    <Section id="tarifs" surtitre="Venez une fois. Revenez quand vous voulez." titre="À chacun sa formule." fond="blanc">
+    <Section id="tarifs" surtitre="Venez une fois. Revenez quand vous voulez." titre="À chacun sa formule.">
       <div className="grid gap-5 md:grid-cols-3">
         {billets.map((t, i) => (
-          <article key={t.id} className={`flex flex-col gap-3 rounded-carte p-7 shadow-carte ${TUILES_TARIF[i]}`}>
-            <h3 className="text-3xl">Billet {t.nom}</h3>
-            <p className="font-titre text-5xl font-black tracking-tighter">{euros(t.prix)}</p>
-            <p>{t.detail}. Billet daté, valable la journée.</p>
-          </article>
+          <Carte key={t.id} numero={i + 1} etiquette="billet daté" titre={`Billet ${t.nom}`} ton={i === 1 ? 'vive' : 'normale'}>
+            <p className="font-titre text-5xl font-semibold tracking-tight">{euros(t.prix)}</p>
+            <p className="leading-relaxed">{t.detail}. Valable la journée.</p>
+          </Carte>
         ))}
       </div>
       <p className="mt-4 text-sm text-texte-doux">
         Gratuit pour les moins de 4 ans · Tarif groupe {euros(typesBillet.find((t) => t.id === 'groupe')!.prix)} par personne à partir de 10 · Prix indicatifs (maquette).
       </p>
 
-      <div className="mt-10 grid items-center gap-8 rounded-carte bg-primaire p-8 text-surface md:grid-cols-[1fr_auto] md:p-12">
-        <div className="flex flex-col gap-4">
-          <span className="flex items-center gap-2 text-xs font-black uppercase tracking-widest">
-            <Zap size={16} aria-hidden /> Paulo Pass
-          </span>
-          <h3 className="text-4xl leading-none md:text-5xl">Revenez oser toute l’année, en famille.</h3>
-          <ul className="grid gap-3 md:grid-cols-2">
-            {avantagesPass.map((a) => (
-              <li key={a.titre}>
-                <p className="font-bold">{a.titre}</p>
-                <p className="text-sm">{a.texte}</p>
-              </li>
-            ))}
-          </ul>
-          <div className="flex flex-wrap gap-3">
-            {formules.map((f) => (
-              <span key={f.id} className="rounded-pastille bg-surface px-5 py-3 font-bold text-texte">
-                {f.nom} · {euros(f.prix)} {f.periode}
-              </span>
-            ))}
-          </div>
-          <div>
-            <Bouton href={`${URL_APP}/pass`} variante="inverse">
-              S’abonner dans l’app <ArrowUpRight size={18} aria-hidden />
-            </Bouton>
-          </div>
+      <Carte ton="vive" etiquette={`-${REMISE_PASS} % sur les billets`} titre="Paulo Pass : revenez oser toute l’année !" pose="idee" className="mt-8">
+        <ListeCarte items={avantagesPass.map((a) => ({ nom: a.titre, texte: a.texte }))} />
+        <div className="flex flex-wrap gap-3">
+          {formules.map((f) => (
+            <span key={f.id} className="rounded-pastille bg-blanc px-5 py-3 font-bold">
+              {f.nom} · {euros(f.prix)} {f.periode}
+            </span>
+          ))}
         </div>
-        <div className="relative hidden md:block">
-          <Mascotte pose="idee" taille="l" />
-          <Autocollant className="absolute -right-4 -top-4">-{REMISE_PASS} % billets</Autocollant>
+        <div>
+          <Bouton href={`${RESERVER}?pass=annuel`}>
+            Réserver avec le Paulo Pass <ArrowRight size={18} aria-hidden />
+          </Bouton>
         </div>
-      </div>
+      </Carte>
     </Section>
   )
 }
 
 function Mission() {
   return (
-    <Section
-      id="mission"
-      surtitre="Notre mission"
-      titre="Donner confiance à tous les enfants, par le plaisir."
-      fond="jaune"
-    >
+    <Section id="mission" surtitre="Notre mission" titre="Donner confiance à tous les enfants, par le plaisir." fond="degrade">
       <div className="grid gap-10 md:grid-cols-[1fr_auto]">
         <div className="flex max-w-2xl flex-col gap-4 text-lg leading-relaxed">
           <p>
             Beaucoup d’enfants n’osent pas lever la main, essayer une activité ou dire non. Nous croyons que la confiance se construit en essayant, en étant encouragé et en voyant que les autres ont le trac aussi.
           </p>
           <p>
-            Notre équipe vient de Paulo, un outil d’accompagnement face au harcèlement scolaire. Un élève ciblé perd souvent confiance en lui. Avec Tcap, nous prenons le sujet en amont et par le loisir : renforcer la confiance de tous les enfants, en famille, sans jamais les étiqueter.
+            Notre équipe vient de Paulo, un outil d’accompagnement face au harcèlement scolaire. Un élève ciblé perd souvent confiance en lui. Avec le Tcap’Club, nous prenons le sujet en amont et par le loisir : renforcer la confiance de tous les enfants, en famille, sans jamais les étiqueter.
           </p>
-          <p className="text-base">Tcap est un parc de loisirs, pas un lieu de soin.</p>
-          <div className="mt-2 flex flex-col gap-2 rounded-carte bg-surface p-6 shadow-carte">
-            <p className="flex items-center gap-2 font-titre text-2xl font-black">
+          <p className="text-base">Tcap’Club est un parc de loisirs, pas un lieu de soin.</p>
+          <Carte className="mt-2">
+            <p className="flex items-center gap-2 font-titre text-2xl font-semibold">
               <Phone size={24} aria-hidden /> Besoin d’aide ? Appelez le 3018
             </p>
             <p className="text-base">
               Le 3018 est le numéro national, gratuit et anonyme, contre le harcèlement et les violences numériques. Il est joignable 7 jours sur 7, et aussi sur l’application 3018.
             </p>
-          </div>
+          </Carte>
         </div>
         <Mascotte pose="bienveillance" taille="l" className="hidden md:block" />
       </div>
@@ -431,41 +389,30 @@ function Mission() {
 
 function Infos() {
   return (
-    <Section id="infos" surtitre="Les questions des parents" titre="Bon à savoir." fond="fond">
+    <Section id="infos" surtitre="Les questions des parents" titre="Bon à savoir." fond="blanc">
       <div className="grid gap-10 md:grid-cols-2">
-        <div className="flex flex-col gap-6">
-          <div className="rounded-carte bg-surface p-6 shadow-carte">
-            <h3 className="flex items-center gap-2 text-2xl">
-              <Clock size={22} aria-hidden /> Horaires
-            </h3>
-            <p className="mt-2 font-bold">
+        <div className="flex flex-col gap-5">
+          <Carte numero={1} titre="Horaires">
+            <p className="font-bold">
               {horaires.ouverture} – {horaires.fermeture}
             </p>
             <p>{horaires.jours}</p>
-          </div>
-          <div className="rounded-carte bg-surface p-6 shadow-carte">
-            <h3 className="text-2xl">Accès</h3>
-            <ul className="mt-2 flex flex-col gap-1">
-              {acces.map((a) => (
-                <li key={a.mode}>
-                  <strong>{a.mode}</strong> : {a.texte}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="rounded-carte bg-surface p-6 shadow-carte">
-            <h3 className="text-2xl">Accessibilité</h3>
-            <ul className="mt-2 list-disc pl-5">
+          </Carte>
+          <Carte numero={2} titre="Accès">
+            <ListeCarte items={acces.map((a) => ({ nom: a.mode, texte: a.texte }))} />
+          </Carte>
+          <Carte numero={3} titre="Accessibilité">
+            <ul className="flex list-disc flex-col gap-2 pl-5">
               {accessibilite.map((a) => (
                 <li key={a}>{a}</li>
               ))}
             </ul>
-          </div>
+          </Carte>
         </div>
         <div>
           {faq.map((f) => (
-            <details key={f.q} className="border-t border-contour/30 py-5">
-              <summary className="cursor-pointer text-lg font-extrabold">{f.q}</summary>
+            <details key={f.q} className="border-t border-ligne py-5">
+              <summary className="cursor-pointer text-lg font-bold">{f.q}</summary>
               <p className="mt-3 leading-relaxed">{f.r}</p>
             </details>
           ))}
@@ -484,13 +431,14 @@ function Inscription() {
     setEmail('')
   }
   return (
-    <section className="bg-accent px-5 py-16 text-center md:py-24">
+    <section className="bg-gradient-to-br from-degrade-debut via-degrade-milieu to-degrade-fin px-5 py-16 text-center md:py-24">
       <div className="mx-auto flex max-w-2xl flex-col items-center gap-5">
-        <Surtitre>Bienvenue à Tcap</Surtitre>
-        <h2 className="text-4xl leading-none md:text-6xl">Prêts à oser ?</h2>
+        <Surtitre fonce>Bienvenue au Tcap’Club</Surtitre>
+        <h2 className="font-affiche text-4xl font-bold leading-tight md:text-6xl">Prêts à oser ?</h2>
+        <Manuscrit className="text-4xl">Cap ou pas cap ?</Manuscrit>
         <p className="text-lg">Réservez votre journée, ou laissez votre e-mail pour être prévenus de l’ouverture.</p>
         <Bouton href={RESERVER}>
-          Réserver une journée <ArrowUpRight size={18} aria-hidden />
+          Réserver une journée <ArrowRight size={18} aria-hidden />
         </Bouton>
         <form onSubmit={envoyer} className="mt-4 flex w-full flex-col gap-3 sm:flex-row">
           <label htmlFor="email" className="sr-only">
@@ -504,9 +452,9 @@ function Inscription() {
             onChange={(e) => setEmail(e.target.value)}
             placeholder="Votre adresse e-mail"
             autoComplete="email"
-            className="min-h-12 flex-1 rounded-bouton border border-contour bg-surface px-5"
+            className="min-h-12 flex-1 rounded-bouton border border-ligne bg-blanc px-5"
           />
-          <button type="submit" className="min-h-12 rounded-bouton bg-texte px-6 font-extrabold text-surface">
+          <button type="submit" className="min-h-12 rounded-bouton bg-texte px-6 font-bold text-blanc">
             Me prévenir
           </button>
         </form>
@@ -520,26 +468,25 @@ function Inscription() {
 
 function PiedDePage() {
   return (
-    <footer className="bg-texte px-5 py-10 text-surface">
+    <footer className="border-t border-ligne bg-blanc px-5 py-10">
       <div className="mx-auto flex max-w-6xl flex-col gap-6 md:flex-row md:items-center md:justify-between">
-        <span className="-rotate-3 font-titre text-2xl font-black leading-none tracking-tighter">
-          PAULO
-          <br />
-          LAND ✳
+        <span className="flex flex-col gap-2">
+          <Logo className="w-fit" />
+          <Manuscrit className="text-2xl">Cap ou pas cap ?</Manuscrit>
         </span>
         <nav aria-label="Pied de page" className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
           {NAV.map((n) => (
-            <a key={n.href} href={n.href} className="flex min-h-11 items-center underline">
+            <a key={n.href} href={n.href} className="flex min-h-11 items-center underline hover:text-primaire">
               {n.libelle}
             </a>
           ))}
         </nav>
         <div className="flex gap-2 text-sm" aria-label="Télécharger l’app (boutons fictifs)">
-          <a href={URL_APP} className="flex min-h-11 items-center rounded-bouton border border-surface px-4 font-bold">App Store (démo)</a>
-          <a href={URL_APP} className="flex min-h-11 items-center rounded-bouton border border-surface px-4 font-bold">Google Play (démo)</a>
+          <a href={URL_APP} className="flex min-h-11 items-center rounded-bouton border-2 border-primaire px-4 font-bold text-primaire">App Store (démo)</a>
+          <a href={URL_APP} className="flex min-h-11 items-center rounded-bouton border-2 border-primaire px-4 font-bold text-primaire">Google Play (démo)</a>
         </div>
       </div>
-      <p className="mx-auto mt-6 max-w-6xl text-xs">Maquette Startup Weekend · Données, prix et lieux fictifs · Paulo le capybara</p>
+      <p className="mx-auto mt-6 max-w-6xl text-xs text-texte-doux">Maquette Startup Weekend · Données, prix et lieux fictifs · Paulo le capybara</p>
     </footer>
   )
 }
@@ -547,13 +494,12 @@ function PiedDePage() {
 export default function App() {
   return (
     <>
-      <a href="#concept" className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-30 focus:rounded-bouton focus:bg-surface focus:px-4 focus:py-2">
+      <a href="#concept" className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-30 focus:rounded-bouton focus:bg-blanc focus:px-4 focus:py-2">
         Aller au contenu
       </a>
       <EnTete />
       <main>
         <Hero />
-        <Bandeau mots={['Oser', 'Grandir', 'Ensemble']} />
         <Concept />
         <Zones />
         <CommentCaMarche />

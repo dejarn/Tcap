@@ -35,22 +35,24 @@ Types principaux : `Niveau = 'plus' | 'plusplus' | 'plusplusplus'`, `ZoneId = 'p
 Actions du reducer : `CONNEXION`, `DECONNEXION`, `MAJ_PROFIL`, `MAJ_PREFERENCES`, `AJOUTER_MEMBRE`, `RETIRER_MEMBRE`, `AJOUTER_MOYEN_PAIEMENT`, `AJOUTER_AU_PANIER`, `RETIRER_DU_PANIER`, `VIDER_PANIER`, `PAYER`, `ANNULER_BILLET`, `SOUSCRIRE_PASS`, `RESERVER`, `ANNULER_RESERVATION`, `RELEVER_DEFI` (attribue les badges), `CHOISIR_MEMBRE`, `BASCULER_FAVORI`, `POUSSER_NOTIFICATION`, `LIRE_NOTIFICATIONS`, `PASSER_JOUR_J`, `LOCALISER`, `REINITIALISER_DEMO`.
 
 ## 4. Site vitrine (`site/`)
-Une **landing page** unique (`/`), desktop d'abord et responsive (bascule à 900 px). Elle présente la proposition et renvoie vers l'app pour réserver. Sections, dans l'ordre (ancres de la navigation) :
+Une **landing page** unique (`/`), desktop d'abord et responsive (bascule à 900 px). Elle présente la proposition ; la réservation se fait sur le site lui-même, page `/reserver` (voir plus bas). Sections, dans l'ordre (ancres de la navigation) :
 
 | Ancre | Section | Contenu |
 |---|---|---|
-| `#haut` | Héros (jaune) | Promesse « Ici, chacun ose à sa façon. », Paulo, autocollant, CTA « Réserver une journée » et « Découvrir le concept », puis bandeau « Oser ✳ Grandir ✳ Ensemble » |
-| `#concept` | Le concept | L'échelle de confiance (+, ++, +++) en trois tuiles, pilules « pas de classement » |
-| `#zones` | Les zones | Les 3 zones et leurs attractions, depuis `zones.ts` et `attractions.ts` |
-| `#defis` | Comment ça marche (jaune) | Choisir son cran → oser → scanner → badge ; moments en famille |
-| `#app` | L'app compagnon (bleu) | Fonctions de l'app, aperçu de téléphone, lien vers l'app |
+| `#haut` | Couverture (dégradé, diapo 1) | Titre serif « Agir ensemble, en confiance. », « Cap ou pas cap ? » manuscrit, promesse « apprendre à oser, s’affirmer et croire en soi », grand Paulo, CTA « Réserver une journée » et « Découvrir le concept » |
+| `#concept` | Le concept | L'échelle de confiance (+, ++, +++) en trois cartes de la diapo 4 (« 01 » à « 03 », titre manuscrit, Paulo), pilules « pas de classement » |
+| `#zones` | Les zones | Les 3 zones et leurs attractions, depuis `zones.ts` et `attractions.ts`, en cartes de la diapo 4 (carte du milieu en ciel) |
+| `#defis` | Comment ça marche (cartes de la diapo 4) | Choisir son cran → oser → scanner → badge ; moments en famille |
+| `#app` | L'app compagnon (dégradé) | Fonctions de l'app, aperçu de téléphone, lien vers l'app |
 | — | Programme | Spectacles et ateliers du jour (`spectacles.ts`) |
-| `#tarifs` | Tarifs et Paulo Pass | Billets (`tarifs.ts`), encart Paulo Pass (`pass.ts`), CTA vers `/pass` de l'app |
-| `#mission` | Notre mission (jaune) | Pourquoi la confiance en soi, origine du projet (harcèlement scolaire en toile de fond, vocabulaire du CLAUDE.md), encart 3018 |
+| `#tarifs` | Tarifs et Paulo Pass | Billets (`tarifs.ts`), encart Paulo Pass (`pass.ts`), CTA « Réserver avec le Paulo Pass » (`/reserver?pass=annuel`) |
+| `#mission` | Notre mission (dégradé ciel) | Pourquoi la confiance en soi, origine du projet (harcèlement scolaire en toile de fond, vocabulaire du CLAUDE.md), encart 3018 |
 | `#infos` | Bon à savoir | Horaires, accès, accessibilité, FAQ (`infos.ts`) |
-| — | Prêts à oser ? (orange) | CTA « Réserver » et formulaire e-mail de démonstration (rien n'est envoyé) |
+| — | Prêts à oser ? (dégradé ciel) | CTA « Réserver » et formulaire e-mail de démonstration (rien n'est envoyé) |
 
-Pied de page : liens, boutons d'app fictifs, mention « Maquette : données fictives ». Tous les boutons « Réserver » mènent à `VITE_URL_APP/billets/acheter`.
+Pied de page (blanc) : logo du deck, « Cap ou pas cap ? », liens, boutons d'app fictifs, mention « Maquette : données fictives ». Tous les boutons « Réserver » mènent à `/reserver` (sur le site).
+
+**Parcours de réservation `/reserver`** (`site/src/Reservation.tsx`, fond dégradé, récapitulatif collant à droite) : 1. date (28 prochains jours) ; 2. billets (`tarifs.ts`, groupe à partir de 10), option Paulo Pass mensuel ou annuel (-20 % sur les billets, prix du Pass ajouté), code promo (`PAULO10`, `FAMILLE`) ; 3. coordonnées (prénom, nom, e-mail, bouton « Remplir avec la famille de démo », rien n'est envoyé) ; 4. paiement : conditions d'annulation, bouton « Payer (démo) », aucun champ de carte. Confirmation : numéro de commande, billets avec QR fictif, PDF (impression du navigateur), encart « Découvrir l'app » pour le jour J. Le site et l'app ne partagent pas d'état (pas de back-end).
 *(hors démo)* : groupes et écoles, espace presse, recrutement.
 
 ## 5. Application (`app/`)
@@ -92,9 +94,9 @@ La démo s'ouvre connectée sur la famille Moreau. « Se déconnecter » mène �
 ## 6. Scénario de démo cliquable
 État de départ : famille Moreau connectée, sans billet ni abonnement. **Réinitialiser la démo** (`/plus`) remet cet état.
 
-1. **Site** : héros → section « Notre mission » → « Tarifs et Paulo Pass » → clic sur « Réserver » : ouverture de l'app sur `/billets/acheter`.
-2. **App** : choisir une date (dans 7 jours), puis 1 adulte et 2 enfants, code promo `PAULO10`. Le récapitulatif propose le Paulo Pass : on souscrit (`/pass`) et la remise s'applique.
-3. Panier → paiement fictif → confirmation → billets avec QR visibles dans `/billets`, PDF.
+1. **Site** : héros → section « Notre mission » → « Tarifs et Paulo Pass » → « Réserver » (`/reserver`) : une date dans 7 jours, 1 adulte et 2 enfants, Paulo Pass annuel (la remise s'applique), code `PAULO10`, « Remplir avec la famille de démo », « Payer (démo) ».
+2. Confirmation sur le site : billets avec QR, PDF, puis « Découvrir l'app (démo) ».
+3. **App** : le site et l'app ne partagent pas d'état, on refait un achat rapide dans l'app (`/billets/acheter` → panier → paiement fictif) pour retrouver les billets dans `/billets`.
 4. Réserver l'atelier « Petits comédiens » en accès prioritaire (`/programme`).
 5. **Jour J** (bouton de démo sur l'accueil) : `/carte`, « Me localiser », itinéraire vers Le Pont qui tangue.
 6. Choisir Lou → Le Pont qui tangue → « J'ai osé ! » → *Confiance +* → scan simulé → badge « Premier pas sur le pont ».
@@ -103,4 +105,4 @@ La démo s'ouvre connectée sur la famille Moreau. « Se déconnecter » mène �
 9. `/visite/fin` : récapitulatif, puis `/badges`.
 
 ## 7. Composants
-`CadreTelephone`, `BarreOnglets`, `EnTete`, `Ecran`, `Mascotte`, `NiveauBadge` (libellé et icône), `ZoneBadge`, `CarteAttraction`, `PlanParc`, `BadgeGagne` (plein écran), `EncartPass`, `QrFictif`, `Bouton` (table `STYLES_BOUTON`), `Modale`, `Toast`, `Champ`, `Interrupteur`, `Compteur`, `Carte`, `Surtitre`, `Autocollant`, `Bandeau` (docs/design.md §2.3).
+`CadreTelephone`, `BarreOnglets`, `EnTete`, `Ecran`, `Mascotte`, `NiveauBadge` (libellé et icône), `ZoneBadge`, `CarteAttraction`, `PlanParc`, `BadgeGagne` (plein écran), `EncartPass`, `QrFictif` (partagé, `commun/composants/`), `Bouton` (table `STYLES_BOUTON`), `Modale`, `Toast`, `Champ`, `Interrupteur`, `Compteur`, `Carte`, `Surtitre`, `Autocollant`, `Bandeau` (docs/design.md §2.3).

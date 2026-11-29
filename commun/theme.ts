@@ -1,53 +1,66 @@
-// Jetons de la direction artistique PROVISOIRE (docs/design.md §2), reprise de la maquette
-// de référence docs/da/capi.html : encre marine, bleu vif, crème, jaune soleil, orange.
-// C'est le seul fichier à modifier quand la charte définitive arrive.
-const encre = '#17254B'
+// Design system Tcap’Club (docs/design.md §2), relevé dans le pitch deck « Pitchdeck V2 » :
+// - diapo 1 (couverture) = thème principal : dégradé ciel, titre serif, touches manuscrites ;
+// - diapo 4 (« La solution ») = contenu : fond ciel pâle, surtitre bleu, titre sans-serif,
+//   cartes pâles à grands coins, numéros « 01 », titres de carte manuscrits, étiquettes orange.
+// C'est le seul fichier à modifier quand la charte évolue (avec les polices des index.html).
+const encre = '#15224B'
 
 export const couleurs = {
-  // Action principale (boutons pilule, liens, onglet actif)
-  primaire: { DEFAULT: '#263ED8', clair: '#DCE1FF' },
-  // Jaune soleil : bandeaux, encarts, pastilles d'icônes
-  secondaire: { DEFAULT: '#FFE179', clair: '#FFF3C4' },
-  // Orange : autocollants, mises en avant (texte en encre dessus, jamais en blanc)
-  accent: { DEFAULT: '#FF7849', clair: '#FFC9B4' },
-  fond: '#FFF9ED',
-  surface: '#FFFFFF',
-  texte: { DEFAULT: encre, doux: '#4A5577' },
-  // Filets légers (séparateurs) ; les cartes ont un contour encre plein (ombre `carte`)
-  ligne: '#D5D3CF',
+  // Bleu roi du deck : surtitres, numéros, boutons, liens
+  primaire: { DEFAULT: '#2F55B5', clair: '#DCEAFE', fonce: '#22408F' },
+  // Ciel : carte mise en avant (carte « 02 » de la diapo 4), pastilles, encarts
+  secondaire: { DEFAULT: '#DCEAFE', clair: '#EAF2FE' },
+  // Orange pêche des étiquettes « badge « … » ». Décor uniquement ; en texte, `accent.texte` (contraste AA)
+  accent: { DEFAULT: '#EC9B66', clair: '#FBE3D3', texte: '#A4561F' },
+  // Fond des pages de contenu (diapo 4) et cartes (diapo 4)
+  fond: '#F0F6FD',
+  surface: '#F8FAFE',
+  blanc: '#FFFFFF',
+  texte: { DEFAULT: encre, doux: '#4A5A80' },
+  // Dégradé de la couverture (diapo 1), du coin haut gauche vers le bas
+  degrade: { debut: '#7DB5F8', milieu: '#C9DFFB', fin: '#F0F6FD' },
+  ligne: '#DCE6F5',
   contour: encre,
   succes: { DEFAULT: '#1D6B45', clair: '#DDF3E6' },
-  placeholder: { DEFAULT: '#F1EADA', fonce: '#CFC5AE' },
+  placeholder: { DEFAULT: '#E3ECF9', fonce: '#B9C6E0' },
   // Échelle de confiance et zones : toujours avec libellé et icône (CLAUDE.md)
   niveau: {
     plus: '#1D6B45', 'plus-clair': '#DDF3E6',
-    plusplus: '#9A3B12', 'plusplus-clair': '#FFE2D6',
-    plusplusplus: '#263ED8', 'plusplusplus-clair': '#DCE1FF',
+    plusplus: '#9A3B12', 'plusplus-clair': '#FBE3D3',
+    plusplusplus: '#2F55B5', 'plusplusplus-clair': '#DCEAFE',
   },
   zone: {
-    primaire: '#7A5700', 'primaire-clair': '#FFF0B8',
-    college: '#263ED8', 'college-clair': '#DCE1FF',
-    lycee: '#A23A10', 'lycee-clair': '#FFD9C9',
+    primaire: '#7A5700', 'primaire-clair': '#FFF0C2',
+    college: '#2F55B5', 'college-clair': '#DCEAFE',
+    lycee: '#A23A10', 'lycee-clair': '#FBE3D3',
   },
   // Plan du parc
-  plan: { sol: '#FFF3D6', allee: '#FFFFFF', eau: '#BFD4FF', vous: '#FF7849' },
+  plan: { sol: '#EAF2FE', allee: '#FFFFFF', eau: '#BFD4FF', vous: '#EC9B66' },
   alerte: { DEFAULT: '#B3261E', clair: '#FDE2DE' },
-  info: { DEFAULT: '#263ED8', clair: '#DCE1FF' },
+  info: { DEFAULT: '#2F55B5', clair: '#DCEAFE' },
 }
 
-// Typo de la maquette : Arial / Helvetica, titres très gras et serrés.
+// Polices (Google Fonts, chargées dans site/index.html et app/index.html).
+// Le deck les affiche en tracés : ce sont les plus proches à l'œil.
 export const polices = {
-  titre: ['"Arial Black"', 'Arial', 'Helvetica', 'sans-serif'],
-  texte: ['Arial', 'Helvetica', 'sans-serif'],
+  // Titre de couverture (diapo 1) : « Agir ensemble, en confiance. »
+  affiche: ['"Source Serif 4"', 'Georgia', 'serif'],
+  // Titres de contenu (diapo 4) : « Parc ludo-éducatif de la confiance en soi »
+  titre: ['Lexend', 'Arial', 'sans-serif'],
+  // Surtitres, numéros, paragraphes
+  texte: ['"Nunito Sans"', 'Arial', 'Helvetica', 'sans-serif'],
+  // « Cap ou pas cap ? », « Oser s’exprimer ! », étiquettes « badge « … » »
+  manuscrit: ['"Amatic SC"', '"Comic Sans MS"', 'cursive'],
 }
 
-export const rayons = { carte: '1.25rem', bouton: '9999px', petit: '0.75rem', pastille: '9999px' }
+// Cartes de la diapo 4 : coins d'environ 24 px
+export const rayons = { carte: '1.5rem', bouton: '9999px', petit: '0.75rem', pastille: '9999px' }
 
 export const ombres = {
-  // Pas d'ombre portée : un contour encre de 1 px, comme les cartes de la maquette
-  carte: `0 0 0 1px ${encre}`,
-  autocollant: `0 0 0 3px ${encre}`,
-  telephone: '0 20px 60px rgba(23, 37, 75, 0.3)',
+  // Le deck n'a ni ombre ni contour : un filet à peine visible garde les cartes lisibles dans l'app
+  carte: `0 0 0 1px ${couleurs.ligne}`,
+  autocollant: '0 6px 16px rgba(21, 34, 75, 0.18)',
+  telephone: '0 20px 60px rgba(21, 34, 75, 0.3)',
 }
 
 // Cadre de téléphone de la démo sur desktop (docs/frontend.md §1)

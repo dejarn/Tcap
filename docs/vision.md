@@ -1,12 +1,12 @@
-# Vision produit : Tcap
+# Vision produit : Tcap’Club
 
 ## 1. En une phrase
-**Tcap est un parc d'attraction familial où chaque attraction est un défi à oser, à son niveau, avec Paulo le capybara.** Les enfants repartent avec des souvenirs, des badges de courage et l'envie d'oser à nouveau.
+**Tcap’Club est un parc d'attraction familial où chaque attraction est un défi à oser, à son niveau, avec Paulo le capybara.** Les enfants repartent avec des souvenirs, des badges de courage et l'envie d'oser à nouveau.
 
 ## 2. Pourquoi
 - Beaucoup d'enfants manquent de confiance en eux : ils n'osent pas lever la main, essayer une activité ou dire non.
-- **Origine du projet (toile de fond)** : l'équipe vient de Paulo, un outil de suivi du harcèlement scolaire. Un élève ciblé perd souvent confiance en lui. Tcap prend le sujet en amont et par le plaisir : on renforce la confiance de tous les enfants, en famille, sans les stigmatiser.
-- Les parcs existants misent sur les sensations fortes. Tcap mise sur le **défi choisi** : chacun décide jusqu'où il va, et chaque pas compte.
+- **Origine du projet (toile de fond)** : l'équipe vient de Paulo, un outil de suivi du harcèlement scolaire. Un élève ciblé perd souvent confiance en lui. Tcap’Club prend le sujet en amont et par le plaisir : on renforce la confiance de tous les enfants, en famille, sans les stigmatiser.
+- Les parcs existants misent sur les sensations fortes. Tcap’Club mise sur le **défi choisi** : chacun décide jusqu'où il va, et chaque pas compte.
 
 ## 3. Le parc
 - **Public** : les familles, avec des enfants de 4 à 18 ans (les moins de 6 ans accompagnés en zone primaire).
@@ -53,19 +53,19 @@
 - **Accès prioritaire aux ateliers** : réservation de créneaux avant tout le monde.
 
 ## 6. Livrables pour le jury
-1. **Site vitrine** (`site/`) : il donne envie et explique le concept, les tarifs et le Paulo Pass, puis renvoie vers l'app pour réserver.
+1. **Site vitrine** (`site/`) : il donne envie et explique le concept, les tarifs et le Paulo Pass, et permet de réserver directement (`/reserver`, paiement fictif).
 2. **Application** (`app/`) : billetterie, compagnon de visite (plan, niveaux, badges, moments en famille, fast pass) et souscription au Paulo Pass.
 
 ## 7. Scénario de démo (résumé)
 La famille fictive **Moreau** : Camille (parent), Lou (7 ans) et Sacha (11 ans). Les étapes cliquables sont détaillées dans docs/frontend.md §6.
-1. **Découvrir** : sur le site, Camille découvre Tcap, lit la mission et compare les tarifs.
+1. **Découvrir** : sur le site, Camille découvre Tcap’Club, lit la mission et compare les tarifs.
 2. **Réserver** : dans l'app, Camille achète les billets de la famille, souscrit au Paulo Pass (réduction immédiate sur les billets) et réserve un créneau d'atelier en priorité.
 3. **Vivre la visite** : le jour J, Lou traverse le Pont qui tangue en *+* et gagne son premier badge. Sacha monte en *++* sur la Grande Scène. La famille réserve un coupe-file pour la Tyrolienne et relève un moment en famille sur la Rivière à radeaux.
 4. **Repartir** : l'écran de fin de visite récapitule les badges de chacun, avec un mot de Paulo et l'envie de revenir.
 
 ## 8. Questions ouvertes
 - Bornes d'âge exactes des zones : §3.
-- Nom définitif : « Tcap » (décidé).
+- Nom définitif : « Tcap’Club » (décidé).
 - Tranche d'âge exacte, lieu et capacité du parc.
 - Charte graphique : en attente du designer (docs/design.md).
 - Validation d'un défi sur place : QR code à la sortie de l'attraction, scanné par l'animateur ou par la famille (hypothèse de la maquette : la famille scanne le QR code).

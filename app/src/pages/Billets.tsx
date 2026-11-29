@@ -7,7 +7,7 @@ import { CONDITIONS_ANNULATION, tauxRemboursement, typeBilletParId } from '@comm
 import type { Billet } from '@commun/types'
 import Ecran from '../components/Ecran'
 import Mascotte from '../components/Mascotte'
-import QrFictif from '../components/QrFictif'
+import QrFictif from '@commun/composants/QrFictif'
 import { EncartPass } from '../components/metier'
 import { Bouton, Carte, Modale, Pastille, Section } from '../components/ui'
 import { useStore, useToasts } from '../store/Store'
@@ -176,7 +176,7 @@ export function DetailBillet() {
       {/* Version imprimable (PDF via l'impression du navigateur) */}
       {createPortal(
         <div className="zone-impression hidden p-8 font-texte text-texte">
-          <h1 className="text-2xl font-bold">Tcap · Billet</h1>
+          <h1 className="text-2xl font-bold">Tcap’Club · Billet</h1>
           <p className="mt-2">
             {billet.titulaire} · {type.nom} · {jourVisite(billet.date)}
           </p>

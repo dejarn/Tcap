@@ -10,10 +10,11 @@ body {
   @apply bg-fond font-texte text-texte antialiased;
 }
 
+/* Titres de contenu (diapo 4) : sans-serif semi-grasse. Le titre de couverture prend `font-affiche`. */
 h1,
 h2,
 h3 {
-  @apply font-titre font-black tracking-tight;
+  @apply font-titre font-semibold tracking-tight;
 }
 
 :focus-visible {
@@ -23,4 +24,14 @@ h3 {
 /* Ancres : on laisse la place de l'en-tête collant */
 section[id] {
   scroll-margin-top: 5rem;
+}
+
+/* Billets en PDF : seule la version imprimable sort à l'impression */
+@media print {
+  #root {
+    display: none;
+  }
+  .zone-impression {
+    display: block !important;
+  }
 }

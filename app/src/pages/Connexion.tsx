@@ -27,7 +27,7 @@ export default function Connexion({ inscription = false }: { inscription?: boole
       <div className="flex flex-col items-center gap-2 pt-4 text-center">
         <img src={logo} alt="Paulo" className="h-10" />
         <Mascotte pose="accueil" taille="m" />
-        <h1 className="font-titre text-2xl font-black">{inscription ? 'Créer un compte' : 'Bienvenue à Tcap'}</h1>
+        <h1 className="font-titre text-2xl font-black">{inscription ? 'Créer un compte' : 'Bienvenue au Tcap’Club'}</h1>
         <p className="text-sm text-texte-doux">Billets, carte du parc et défis de la famille, au même endroit.</p>
       </div>
 

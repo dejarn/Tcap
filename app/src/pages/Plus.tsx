@@ -74,7 +74,7 @@ export default function Plus() {
           />
         </Carte>
       </Section>
-      <p className="text-center text-xs text-texte-doux">Maquette Tcap · données fictives</p>
+      <p className="text-center text-xs text-texte-doux">Maquette Tcap’Club · données fictives</p>
     </Ecran>
   )
 }

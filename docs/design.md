@@ -1,50 +1,68 @@
-# Design UI : Tcap
+# Design system : Tcap’Club
 
-> **Direction artistique provisoire** : on reprend la DA de la maquette de référence [docs/da/capi.html](da/capi.html) (couleurs, typographie, formes), en attendant la charte définitive du designer. On n'en reprend **ni le nom, ni les textes, ni les photos** : la marque reste Paulo et la mascotte le capybara.
+> **Source unique** : le pitch deck « Pitchdeck V2 » (Google Slides : https://docs.google.com/presentation/d/1OeS6Sma14i63evCI1uiQxYuTRST-LTDBmQzeSAwuMew).
+> - **Diapo 1 (couverture)** = le **thème principal** : dégradé ciel, titre serif, écriture manuscrite, grand capybara 3D.
+> - **Diapo 4 (« La solution »)** = le **contenu** : fond ciel pâle, surtitre bleu, titre sans-serif, cartes pâles numérotées.
+>
+> Les valeurs ci-dessous ont été relevées dans le rendu des diapos (couleurs exactes ; polices identifiées à l'œil, car le deck les affiche en tracés). Si le deck évolue, on met à jour `commun/theme.ts` et ce document.
 
 ## 1. Ce qui est décidé
-- **Marque** : Paulo. Le parc s’appelle « Tcap ».
-- **Mascotte** : Paulo le capybara. Il est calme, bienveillant et à l'aise partout : il encourage, il ne se moque jamais.
-- **Ton** : festif et chaleureux, plus ludique que l'ancien Paulo (Educare). On reste lisible et rassurant pour les parents.
-- **Nouvelle charte** : pas de reprise de la charte bleue d'Educare (`../Educare/docs/design.md`).
+- **Nom du parc** : « Tcap’Club » (apostrophe typographique ’, C majuscule, comme sur le logo). Signature : « Cap ou pas cap ? ». Promesse de couverture : « Agir ensemble, en confiance. »
+- **Marque et mascotte** : Paulo le capybara (« Capy » dans le deck). Il est calme, bienveillant et à l'aise partout : il encourage, il ne se moque jamais.
+- **Ton** : chaleureux et ludique, lisible et rassurant pour les parents.
+- **Portée** : le site vitrine applique tout le design system. L'app partage les mêmes jetons (`commun/theme.ts`) et en hérite donc couleurs, polices et rayons ; ses écrans ne sont pas encore recomposés avec les briques de la diapo 4.
 
-## 2. Direction artistique provisoire (d'après capi.html)
-Tous les jetons sont dans `commun/theme.ts`, importé dans les `tailwind.config`. **Interdit dans les composants** : valeurs hexadécimales, `font-family` ou tailles arbitraires (`text-[13px]`) en dur. Quand la charte définitive arrive, on ne modifie que `theme.ts` et les assets.
+## 2. Design system
+Tous les jetons sont dans `commun/theme.ts`, importé dans les deux `tailwind.config` ; les polices sont chargées dans `site/index.html` et `app/index.html`. **Interdit dans les composants** : valeurs hexadécimales, `font-family`, tailles ou interlignes arbitraires (`text-[13px]`) en dur.
 
 ### 2.1 Couleurs
-| Jeton | Valeur | Usage |
-|---|---|---|
-| `texte` (encre) | `#17254B` | Texte, contours des cartes, cadre du téléphone |
-| `texte.doux` | `#4A5577` | Texte secondaire |
-| `primaire` (bleu) | `#263ED8`, clair `#DCE1FF` | Boutons, liens, onglet actif, bandeau slogan |
-| `secondaire` (jaune soleil) | `#FFE179`, clair `#FFF3C4` | Héros d'accueil, encarts (Paulo Pass), écrans d'émotion |
-| `accent` (orange) | `#FF7849`, clair `#FFC9B4` | Autocollants, position « vous » sur le plan. **Texte en encre dessus, jamais en blanc** (contraste) |
-| `fond` (crème) | `#FFF9ED` | Fond des écrans |
-| `surface` | `#FFFFFF` | Cartes |
-| `ligne` / `contour` | `#D5D3CF` / encre | Séparateurs légers / contours des cartes, champs et boutons secondaires |
-| `niveau.*`, `zone.*` | voir `theme.ts` | Échelle de confiance et zones, toujours avec libellé et icône (§4) |
+| Jeton | Valeur | Où dans le deck | Usage |
+|---|---|---|---|
+| `texte` (encre) | `#15224B` | titres des diapos 1 et 4 | Texte, titres |
+| `texte.doux` | `#4A5A80` | pied de la diapo 1 | Texte secondaire (jamais sur le dégradé) |
+| `primaire` | `#2F55B5`, foncé `#22408F` | « LA SOLUTION », « 01 » | Surtitres, numéros, boutons, liens. Sur le dégradé : `primaire.fonce` (contraste AA) |
+| `secondaire` | `#DCEAFE`, clair `#EAF2FE` | carte « 02 » de la diapo 4 | Carte mise en avant (`ton="vive"`), pastilles, encarts |
+| `fond` | `#F0F6FD` | fond de la diapo 4 | Fond des pages et sections de contenu |
+| `surface` | `#F8FAFE` | cartes « 01 » et « 03 » | Cartes |
+| `blanc` | `#FFFFFF` | — | En-tête, pied de page, sections alternées, champs, pilules |
+| `accent` | `#EC9B66`, clair `#FBE3D3`, texte `#A4561F` | étiquettes « badge « … » » | Décor orange (autocollant, « vous » sur le plan). En **texte**, toujours `accent.texte` (contraste AA) |
+| `degrade` | `#7DB5F8` → `#C9DFFB` (45 %) → `#F0F6FD` | fond de la diapo 1 | Héros, sections « thème principal » : `bg-gradient-to-br from-degrade-debut via-degrade-milieu to-degrade-fin` |
+| `ligne` | `#DCE6F5` | — | Séparateurs, filet des cartes |
+| `niveau.*`, `zone.*` | voir `theme.ts` | — | Échelle de confiance et zones, toujours avec libellé et icône (§4) |
 
 ### 2.2 Typographie
-- Arial / Helvetica partout. Titres en **Arial Black**, très gras (`font-black`) et serrés (`tracking-tight`, `tracking-tighter` pour le héros).
-- **Surtitre** (composant `Surtitre`) : petites capitales espacées (`uppercase tracking-widest font-black`, 12 px).
+| Jeton | Police | Où dans le deck | Usage |
+|---|---|---|---|
+| `font-affiche` | Source Serif 4, 700 | « Agir ensemble, en confiance. » (diapo 1) | h1 du héros et h2 des sections « thème principal » (dégradé) |
+| `font-titre` | Lexend, 600 | « Parc ludo-éducatif de la confiance en soi » (diapo 4) | h2 et h3 de contenu (règle de base dans `index.css`), prix, horaires |
+| `font-texte` | Nunito Sans | surtitres, « 01 », paragraphes | Texte courant, boutons, surtitres |
+| `font-manuscrit` | Amatic SC, 700 | « Cap ou pas cap ? », « Oser s’exprimer ! », « badge « Grande Voix » » | Titres de carte, étiquettes, signature. Jamais pour un paragraphe |
 
-### 2.3 Formes et motifs
-- **Boutons** : pilules (`rounded-bouton` = 9999 px), texte très gras. Principal : fond bleu, texte blanc. Secondaire : fond blanc, contour encre.
-- **Cartes** : blanches, coins de 20 px (`rounded-carte`), **contour encre de 1 px** au lieu d'une ombre (`shadow-carte`). Tuiles et vignettes : `rounded-petit` (12 px).
-- **Puces et champs** : pilules à contour encre.
-- **Autocollant** (composant `Autocollant`) : disque orange penché, cerclé d'encre (3 px), texte en capitales. Sur les écrans de célébration (badge gagné, confirmation).
-- **Bandeau** (composant `Bandeau`) : bande bleue, slogan en capitales séparé par ✳ (« Oser ✳ Grandir ✳ Ensemble »).
-- **Héros** : bloc jaune pleine largeur, surtitre, grand titre terminé par un point bleu, mascotte.
-- Pas d'ombre portée, sauf le cadre du téléphone de démo.
+- **Surtitre** (`Surtitre`) : capitales bleues, gras, 14 px (`uppercase tracking-wide font-bold`). Prop `fonce` sur le dégradé.
+- **Numéro** (`Numero`) : « 01 », « 02 » en bleu, gras, 18 px.
 
-## 3. Logo et mascotte (provisoires)
-- Assets repris d'Educare dans `commun/assets/` : `logo-paulo.svg`, `logo-paulo-blanc.svg` et 15 poses du capybara en WebP (`mascotte/`). Le designer pourra les remplacer.
+### 2.3 Composants (site : `site/src/ui.tsx`)
+- **Couverture** (héros, diapo 1) : dégradé ciel ; à gauche surtitre, titre serif sur deux lignes, « Cap ou pas cap ? » manuscrit, texte, boutons ; à droite le capybara 3D (`accueil`), très grand.
+- **Section** (diapo 4) : surtitre bleu, titre sans-serif, intro en `texte.doux`, contenu. Fonds : `fond` (par défaut) et `blanc` en alternance ; `degrade` pour les sections « thème principal » (le titre passe alors en serif).
+- **Carte** (diapo 4) : fond `surface` (ou `secondaire` avec `ton="vive"` pour la carte du milieu), coins de 24 px (`rounded-carte`), pas d'ombre (un filet `ligne` à peine visible, `shadow-carte`). Anatomie : en-tête « 01 » à gauche et **étiquette** manuscrite orange à droite ; **titre manuscrit** avec une pose de Paulo à droite ; puis le contenu.
+- **ListeCarte** : liste à puces de la diapo 4, nom en gras puis « : » et le texte.
+- **Boutons** : pilules. Principal : fond `primaire`, texte blanc. Secondaire : contour bleu 2 px, texte bleu, fond blanc.
+- **Pilule** : fond blanc, texte encre, filet `ligne`.
+- **Logo** : celui de la couverture (§3), en en-tête et en pied de page, tous deux sur fond blanc.
+- **Rythme de la page** : couverture (dégradé) → sections de contenu (`fond` / `blanc`) → app compagnon (dégradé) → … → mission (dégradé) → appel final (dégradé) → pied de page blanc.
+- Pas de sections sombres ni de bandeau défilant : ils n'existent pas dans les diapos 1 et 4.
+
+## 3. Logo et mascotte
+- **Logo** (`Logo`) : celui de la couverture du deck, en haut à gauche (capybara bleu et noir + « Tcap’Club » en italique très gras, liseré blanc). Fichier `commun/assets/logo-tcapclub.png` (PNG transparent, 760 × 166), recomposé à partir des deux images de la diapo 1. Le texte alternatif porte le nom.
+- Assets repris d'Educare dans `commun/assets/` : `logo-paulo.svg`, `logo-paulo-blanc.svg` (plus utilisés : le site affiche le logo Tcap’Club du deck, `logo-tcapclub.png`) et 15 poses du capybara en WebP (`mascotte/`). Le designer pourra les remplacer.
 - Toujours décorative : `alt=""` et `aria-hidden`.
 - Placements suggérés :
 
 | Écran | Pose |
 |---|---|
-| Site : hero de l'accueil | `accueil` |
+| Site : couverture (héros) | `accueil` |
+| Site : cartes du concept | `encouragement`, `idee`, `reussite` |
+| Site : cartes des zones | `encouragement`, `dialogue`, `recherche` |
 | Site : mission | `bienveillance` |
 | Site : tarifs et Paulo Pass | `reussite` |
 | App : accueil | `accueil` |
@@ -67,4 +85,4 @@ Les poses du capybara datent du projet harcèlement. Le designer dira s'il faut 
 - **Site** : responsive avec une bascule à 900 px (`md`).
 
 ## 5. À recevoir du designer
-Charte définitive (palette, typographies) pour remplacer la DA provisoire, logo Tcap, éventuelles nouvelles poses du capybara, illustrations et photos du parc, style des badges, icônes des niveaux.
+Éventuelle charte définitive (palette, typographies) pour remplacer la DA du deck, logo Tcap’Club en SVG, éventuelles nouvelles poses du capybara, illustrations et photos du parc, style des badges, icônes des niveaux.
